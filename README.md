@@ -207,7 +207,11 @@ positronic eval run --eval=molmo.franka_pick_mini_strict --policy=.remote \
 
 ## 링크
 
-- 자주 묻는 질문: [FAQ.md](FAQ.md)
+- 자주 묻는 질문: [FAQ.md](Docs/FAQ.md)
+- Positronic 플랫폼 조사: [POSITRONIC.md](Docs/POSITRONIC.md)
+- 모델 비교: [MODELS.md](Docs/MODELS.md)
+- 팀 OPG 전략: [STRATEGY.md](Docs/STRATEGY.md)
+- GPU 서버 실행 절차: [SETUP.md](Docs/SETUP.md)
 - 홈: <https://competition.phail.ai>
 - 시작하기: <https://competition.phail.ai/start.html>
 - 규칙: <https://competition.phail.ai/rules.html>

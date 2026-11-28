@@ -2,7 +2,7 @@
 
 *공식 사이트 [FAQ](https://competition.phail.ai/index.html#faq-section)를 2026-11-28 기준으로 정리했습니다. 공식 FAQ에 없는 질문은 [Rules](https://competition.phail.ai/rules.html)와 [Get started](https://competition.phail.ai/start.html)에서 가져왔고, 질문 옆에 출처를 적었습니다.*
 
-대회 전체 개요는 [README.md](README.md)를 보세요.
+대회 전체 개요는 [README.md](../README.md)를 보세요.
 
 ---
 
