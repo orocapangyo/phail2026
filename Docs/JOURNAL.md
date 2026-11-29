@@ -27,8 +27,29 @@
 **다음 할 일**
 
 - [ ] 제출용 학습 경로 확정: positronic 래퍼(`train.py`)를 2-GPU로 고칠지 vs 래퍼 우회 산출물을 `test_policy_image.sh --gpu`로 검증해 쓸지 (정규화 일관성 주의).
-- [ ] 출발 모델(MolmoAct2, 11-29 결정)로 시연 데이터 확대 → 2-GPU 학습 → 서빙 이미지 빌드 → 로컬 strict 평가 회귀 확인 → 제출.
 - [ ] 11-30 제출 쿼터(하루 2회, 00:00 UTC 초기화) 활용 계획 수립. 11-29은 GR00T·MolmoAct2로 소진함.
+
+### 11-30 학습 대상 모델 변경: MolmoAct2 → π0.5 (openpi)
+
+**배경:** "MolmoAct2로 시연 데이터 확대·학습" 지시를 받고 확인한 결과, **MolmoAct2는 positronic에서 추론 전용이라 파인튜닝 경로가 없음**(vendor에 `train.py` 없음, README 명시: "inference-only — there is no convert or train step"). 이는 11-28 일지가 유보했던 리스크("MolmoAct2는 파인튜닝 절차를 확인한 뒤 전환 검토")가 확정된 것.
+
+**학습 가능 모델 비교** (채점 완료 baseline, `train.py` 보유: gr00t / openpi / lerobot / dreamzero):
+
+| 모델 | 학습 | Total | MolmoSpaces | RoboLab |
+|---|---|---|---|---|
+| **π0.5 (openpi)** | ✅ `train.py` + `pi05_positronic_lowmem` 설정 | 34.9% | 26.7% | **43.1%** |
+| GR00T N1.7 | ✅ (오늘 2×A5000 검증) | 29.1% | 24.8% | 33.4% |
+| MolmoAct2 | ❌ 추론 전용 | 35.1% | 39.0% | 31.2% |
+
+**결정(사용자 승인): 학습 대상 = π0.5 (openpi).**
+- 근거: 학습 가능 + 저메모리 설정 존재, Total이 MolmoAct2와 사실상 동률(34.9 vs 35.1)인데 **우리 강점축 RoboLab 최고(43.1%)**. MolmoSpaces 약점을 시연 학습으로 보강하면 두 축 모두 상위 잠재력. MolmoAct2의 보드 우위(MolmoSpaces)는 학습 불가라 추론 설정 조정으로만 가능해 상한이 제한적.
+- GR00T 파이프라인 검증 작업은 매몰비용이 아님 — 학습 환경·2GPU ZeRO-3·이미지 버그 우회 지식은 공통. 단 openpi는 JAX 기반이라 변환·stats·학습 경로가 GR00T와 다름(별도 셋업 필요).
+
+**다음 할 일 (π0.5 경로)**
+
+- [ ] openpi 파이프라인 셋업: 데이터 lerobot 변환(openpi recipe) → stats 계산(`openpi-stats`) → 학습(`openpi-train`, `pi05_positronic_lowmem`). `pi05_positronic_lowmem`의 A5000 단일/2장 메모리 확인.
+- [ ] 시연 데이터 확대: `molmo_pick_demos`(10개)에서 늘리는 방법 확인(`pick_mini_collect`/스크립트 전문가 정책 유무). 자동 생성기가 없으면 공개 데이터셋(`sim_pick_place` 등) 활용 검토.
+- [ ] 소규모 학습 → 서빙 이미지 빌드 → `test_policy_image.sh --gpu` → 로컬 strict 평가 회귀 확인 → 제출.
 
 ---
 
