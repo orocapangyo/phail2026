@@ -46,7 +46,7 @@
 | 로컬 strict (20개) | *(미실시)* |
 | 제출 transaction key / submission id | `gr00t-n17-droid-v1` / `39c6c2bcf6a84e0d` |
 | 제출 접수 시각 | 2026-11-29 00:19 UTC |
-| 보드 점수 (MolmoSpaces / RoboLab / Total) | *(채점 대기 중 — pending, 큐 14번째 / 11-29 00:19 UTC 기준)* |
+| 보드 점수 (MolmoSpaces / RoboLab / Total) | **24.8% / 33.4% / 29.1%** (채점 완료 11-29). 세부: molmo.stage_2 0.14, molmo.lab_v5 0.345, robolab.stage_2 0.422, robolab.lab_v5 0.255. [replay](https://app.positronic.ro/v/7d/J_otZecrfoRffPLjS194Fg/) |
 
 **메모 / 문제**
 
@@ -109,10 +109,27 @@ policy_preset: production
 | 이미지 digest | `sha256:27e7a7581a59b1c9aa0e292d8c4b3476700a83f14a7c9fa75f13e8159313a2a0` |
 | 이미지 크기 (압축 해제, 로컬 디스크) | 31.1GB (제한 55GB 이내) |
 | 제출 transaction key / submission id | `molmoact2-droid-v1` / `6b3ccdabaa371d0a` |
-| 보드 점수 (MolmoSpaces / RoboLab / Total) | *(채점 대기 중 — pending)* |
+| 보드 점수 (MolmoSpaces / RoboLab / Total) | **MolmoSpaces 39.0% 확정** / RoboLab·Total 미완 (robolab.lab_v5 채점 중). 세부: molmo.stage_2 0.22, molmo.lab_v5 0.545, robolab.stage_2 0.215, robolab.lab_v5 *(대기)* |
 
 - 오늘 하루 2회 쿼터를 모두 사용 (1회차 GR00T `39c6c2bcf6a84e0d`, 2회차 MolmoAct2 `6b3ccdabaa371d0a`)
 - 목적: MolmoAct2는 baseline 중 **MolmoSpaces 점수가 가장 높아**(신 보드 33.3%), 우리 최대 약점(표준 과제)에서 π0.5·GR00T보다 나은지 직접 비교
+
+**보드 채점 결과 — 3모델 비교 (11-29)**
+
+Total 공식: 파트 = (stage_2×50 + lab_v5×55) / 105 (에피소드 가중평균), Total = (MolmoSpaces + RoboLab) / 2. π0.5 재현값(34.9%)이 기존 기록과 일치해 공식 검증됨.
+
+| 모델 | molmo.std | molmo.lab | robo.std | robo.lab | **MolmoSpaces** | **RoboLab** | **Total** |
+|---|---|---|---|---|---|---|---|
+| π0.5 | 0.04 | 0.473 | 0.445 | 0.418 | 26.7% | 43.1% | **34.9%** |
+| GR00T N1.7 | 0.14 | 0.345 | 0.422 | 0.255 | 24.8% | 33.4% | **29.1%** |
+| MolmoAct2 | 0.22 | 0.545 | 0.215 | *(대기)* | **39.0%** | 미완 | *(미완)* |
+
+분석 (MolmoAct2 Total은 robolab.lab_v5 채점 후 확정):
+
+1. **MolmoAct2가 MolmoSpaces(약점축)에서 압도적 1위 (39.0% vs π0.5 26.7%, GR00T 24.8%).** 로컬 strict 20개에서 MolmoAct2가 앞섰던 상대 순위가 **보드에서도 재현** → "로컬 상대 비교는 믿을 만하다"가 보드로 확인됨. 특히 표준 과제 molmo.std 0.22는 π0.5 0.04의 5.5배
+2. **그러나 MolmoAct2는 RoboLab이 약함** (robo.std 0.215 vs π0.5 0.445, GR00T 0.422). **모델이 MolmoSpaces↔RoboLab을 맞바꾸는 양상.** Total은 robolab.lab_v5 결과에 달림: robo.lab이 0.25면 Total ≈ 31%, 0.40이면 ≈ 35%로 π0.5와 비슷해짐
+3. **GR00T는 예제 그대로는 π0.5보다 낮음 (29.1% < 34.9%).** molmo.std는 π0.5보다 높지만(0.14 vs 0.04) lab 두 파트가 크게 낮아 Total이 역전됨. GR00T baseline 29.7%를 우리 환경에서 재현한 셈(분산 내)
+4. **함의**: 약점(MolmoSpaces)만 보면 MolmoAct2가 확실한 출발점이나, RoboLab 손실 때문에 **예제 그대로의 Total로는 π0.5를 못 넘을 수 있음.** → MolmoAct2를 베이스로 RoboLab 회귀를 막으면서 MolmoSpaces 강점을 살리는 방향, 또는 π0.5 유지하며 MolmoSpaces만 끌어올리는 방향 중 선택. robolab.lab_v5 확정 후 결정
 
 **일지 검토와 다음 계획 (11-29)**
 
