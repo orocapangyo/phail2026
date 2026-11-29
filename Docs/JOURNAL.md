@@ -24,22 +24,26 @@
 
 | 항목 | 값 |
 |---|---|
-| 서버 사양 (GPU, 디스크) | |
-| 이미지 digest | |
-| 이미지 압축 크기 | |
-| GPU 메모리 사용량 | |
-| 로컬 strict smoke (5개) | |
-| 로컬 strict (20개) | |
-| 제출 transaction key / submission id | |
-| 보드 점수 (MolmoSpaces / RoboLab / Total) | |
+| 서버 사양 (GPU, 디스크) | 로컬 빌드 서버 NVIDIA RTX A5000 24GB ×2 |
+| 사용 모델 | **GR00T N1.7 DROID** (예제 이미지 `positro/gr00t-n17-droid:latest` 그대로) |
+| 이미지 | `robertchoi0631/gr00t-n17-droid:v1` |
+| 이미지 digest | `sha256:790b31959c8dc732f755aa06b5bceb406f25b468917b8649ebd504812f5a16c9` |
+| 이미지 크기 (압축 해제, 로컬 디스크) | 37.7GB (제한 55GB 이내) |
+| 로컬 strict smoke (5개) | *(미실시 — 예제 이미지라 생략하고 바로 제출)* |
+| 로컬 strict (20개) | *(미실시)* |
+| 제출 transaction key / submission id | `gr00t-n17-droid-v1` / `39c6c2bcf6a84e0d` |
+| 제출 접수 시각 | 2026-11-29 00:19 UTC |
+| 보드 점수 (MolmoSpaces / RoboLab / Total) | *(채점 대기 중 — pending, 큐 14번째 / 11-29 00:19 UTC 기준)* |
 
 **메모 / 문제**
 
--
+- π0.5(어제, 34.9%)와 GR00T baseline(11-29 리더보드 29.7%)을 같은 보드에서 직접 비교하려는 목적. GR00T는 공식 파인튜닝 절차가 있어 향후 파인튜닝 출발점 후보
+- 예제 이미지를 그대로 올린 것이므로 이번 점수는 "GR00T baseline을 우리 환경에서 재현"하는 성격. 분산 확인용
 
 **다음 할 일**
 
--
+- [ ] 채점 완료 후 MolmoSpaces/RoboLab/Total을 위 표와 baseline 비교표에 기록
+- [ ] π0.5 vs GR00T 중 어느 쪽을 파인튜닝 출발점으로 삼을지 결정
 
 ---
 
@@ -82,7 +86,10 @@
 | 팀 / 태그 | OPG#d23caa |
 | submission id | `6447053d8f86c5e3` |
 | 제출일 | 2026-11-28 |
-| 사용 모델 / 이미지 digest | *(기록 필요)* |
+| 사용 모델 | **π0.5 DROID** (예제 이미지 `positro/pi05-droid:latest`를 그대로 사용) |
+| 이미지 | `robertchoi0631/pi05-droid:v1` |
+| 이미지 digest | `sha256:7f371ad1548a7d09979cdde1a96c13c9d2ecefc32c5e1057ad66f97d2bcf289f` |
+| transaction key | `pi05-droid-v1` |
 | **Total** | **34.9%** (0.34879) |
 | MolmoSpaces | 26.7% |
 | RoboLab | 43.1% |
@@ -112,6 +119,7 @@
 | 1위 (syouya_tobita) | 66.7% | 75.2% | 58.2% |
 
 - **최고 baseline(π0.5 39.2%)보다 4.3%p 낮음.** 결선은 최고 baseline을 이긴 팀만 진출하므로 지금 상태로는 진출 불가
+- **주의: 이번 제출물은 π0.5 baseline과 "같은" 예제 이미지(`positro/pi05-droid`)를 그대로 올린 것.** 그런데 π0.5 baseline(39.2% / MolmoSpaces 32.4%)보다 낮은 34.9% / 26.7%가 나옴. 같은 모델·같은 이미지인데 점수 차이가 난 이유를 확인해야 함 (유력: 에피소드 무작위성 + baseline이 더 많은 에피소드로 평가 / 또는 baseline 이미지의 체크포인트·설정이 공개 예제와 다름). 즉 "다른 모델에 뒤진 것"이 아니라 "같은 모델을 돌려 분산으로 밀린 것"에 가까움
 - strict 판정 도입 후 baseline 점수가 11/10 점검표보다 달라짐 (예: GR00T MolmoSpaces 25.3% → 29.5%, π0.5 17.8% → 32.4%). [MODELS.md](MODELS.md)의 수치는 구 기준
 
 **관찰**
