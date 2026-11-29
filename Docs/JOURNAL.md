@@ -131,8 +131,46 @@ policy_preset: production
 바로 할 일
 
 - [ ] 학습 GPU 결정 (A5000 축소 학습 / H100 대여)
-- [ ] 로컬 strict 평가 구축과 세 모델 지연 측정
+- [x] 로컬 strict 평가 구축 (아래 "로컬 strict 평가 환경 구축" 참조). 세 모델 지연 측정은 아직
 - [ ] `positronic eval catalog`로 크레딧 과제와 가격 확인
+
+**로컬 strict 평가 환경 구축 (11-29)**
+
+보드와 같은 `strict_v1` 판정으로 로컬에서 점수를 내는 환경을 구축하고 검증 완료.
+
+- **구성**: Docker GPU 접근 확인(A5000 24GB ×2) → 자산 디렉터리 생성 → 정책 서버 컨테이너 기동 → `positronic eval run --policy=.remote`로 평가
+- **포트 주의**: 호스트 포트 **8000은 무관한 서비스(`mdbot-mdbot-1`)가 점유 중**. 정책 서버를 **8001**에 매핑하고 평가도 `--policy.address.port=8001`로 실행함. (SETUP.md 문서는 8000 기준이므로 이 서버에서는 8001로 읽을 것)
+- **자산**: 첫 실행 시 MolmoSpaces 소스·자산 다운로드. 캐시 약 7GB가 `~/.cache/positronic/molmospaces`에 저장됨 (`MLSPACES_ASSETS_DIR=~/molmospaces/assets`, `MLSPACES_CACHE_DIR=~/molmospaces/cache`)
+- **버전 경고**: 설치된 positronic `bba4e91` ≠ 플랫폼 실행 버전 `fcec6e5`. 로컬·보드 점수가 미세하게 다를 수 있음 (로컬은 순위용이 아니라 오류·지연 확인용)
+
+검증 결과 (π0.5 이미지, smoke 5개):
+
+| 항목 | 값 |
+|---|---|
+| eval | `molmo.franka_pick_mini_strict_smoke` (5 에피소드) |
+| 점수 | **0.000 / 5 (0 unscored)** |
+| policy_dt | 66.0 ms (eval config) / task_horizon 20초 = 303 스텝 |
+| 출력 | `~/evals/strict_smoke/` (에피소드 데이터 저장, dataset-viewer로 열람 가능) |
+
+- `0 unscored` = 크래시·지연 초과 없이 5개 모두 정상 채점됨 → **파이프라인 정상**
+- 점수 0/5는 π0.5 보드 MolmoSpaces 표준 4%(2/50) 기준 통계적으로 정상 범위 (기대 성공 약 0.2개). 즉 로컬 환경이 보드 동작을 재현
+
+재현 명령 (이 서버 기준, 포트 8001):
+
+```bash
+export MLSPACES_ASSETS_DIR=~/molmospaces/assets MLSPACES_CACHE_DIR=~/molmospaces/cache
+docker run --rm --name policy-server --gpus '"device=0"' -p 8001:8000 <image>   # 터미널 1
+positronic eval run --eval=molmo.franka_pick_mini_strict_smoke \
+  --policy=.remote --policy.address.host=localhost --policy.address.port=8001 \
+  --output_dir=~/evals/strict_smoke                                             # 터미널 2
+```
+
+**다음 할 일 (로컬 평가 관련)**
+
+- [ ] 본 평가 `molmo.franka_pick_mini_strict`(20개) 실행해 π0.5 로컬 점수 측정
+- [ ] GR00T·MolmoAct2 이미지로도 로컬 평가 (서버 포트 8001 재사용, GPU 0번)
+- [ ] 실패 에피소드를 dataset-viewer로 보고 원인 분류 (접근/잡기/1초 유지/시간 부족)
+- [ ] 추론 지연 측정 (표준 과제는 제한 시간이 짧아 지연이 점수에 직접 영향)
 
 ---
 
