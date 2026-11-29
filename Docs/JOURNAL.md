@@ -108,6 +108,14 @@ CACHE_ROOT=$HOME/openpi-cacheroot docker compose run --rm \
 
 환경 준비 상태: 변환 데이터 `~/openpi-data/molmo_pick_demos_lerobot`, stats `~/openpi-data/openpi_assets/assets`, pi05_base 캐시 `~/openpi-cacheroot/.cache/openpi`(12GB), 학습·변환 이미지(`positro/openpi:latest` 17GB, `positro/positronic:latest` 9GB) 모두 준비됨.
 
+**첫 본 학습 + 로컬 평가 결과 (2026-11-30): 0/20 — 회귀. 제출 안 함.**
+
+- 학습: `pick_ontarget_v1`, molmo_pick_demos 10개, `ee` 코덱, batch 8, 단일 A5000, **3000스텝 완주(2시간 2분), loss 0.90→0.009**.
+- 로컬 평가: 학습 체크포인트를 `openpi-server ee`(포트 8001, `--pipeline.ee_frame=@positronic.cfg.codecs.gripper_frame`)로 띄우고 `molmo.franka_pick_mini_strict`(20개) 실행. **score 0.000 / 20 (0 unscored)** — 크래시·타임아웃 없이 20개 완주했으나 전부 실패. 베이스라인 π0.5(로컬 strict 0.150, 3/20)보다 **−3건 회귀**.
+- 유력 원인: **(1) 10개 과적합** — loss 0.009는 10개 궤적 암기 신호. 20개 평가 장면(다른 물체·집)에 일반화 실패. **(2) 코덱/컨벤션 차이** — 베이스라인은 `droid`/`droid_jointpos` 서빙, 우리는 `ee`. 학습·서빙을 둘 다 바꿔 교란요인이 섞임. 0/20(베이스라인 3/20)은 둘 중 어느 쪽과도 양립.
+- 교훈: **자동 시연 생성기 없이 10개만으로는 π0.5 파인튜닝이 오히려 해가 됨.** 데이터 확대가 실제 병목인데 생성기가 없다는 제약이 결정적. 파이프라인·환경은 완전히 검증됐으므로, 데이터·스텝수·코덱 전략을 바꿔 재시도하는 것은 저비용.
+- 다음 후보: (a) 과적합 완화(스텝↓ 예 300~500, LR↓) + 공개 대규모셋(`sim_pick_place` 214 등) 혼합, (b) 리플레이로 정책 거동 확인(물체로 접근하는지 vs 엉뚱/그립 반전 → 과적합 대 컨벤션 버그 구분), (c) 전략 재검토 — 생성기가 없으니 실제 최고 모델 MolmoAct2(35.1%, 학습 불가)의 추론 설정 튜닝이 더 나은 단기 레버일 수 있음.
+
 **⚠️ 코덱 정합성 (제출 전 반드시 결정):** 학습을 `ee` 코덱(EE 포즈+절대위치)으로 했는데, 베이스라인 π0.5 제출은 `droid`/`droid_jointpos`(관절) 서빙이었다. RoboLab 리더보드는 `droid_jointpos` 정책을 평가한다(openpi README). 학습 코덱과 서빙 코덱·평가 과제가 맞아야 점수가 나오므로, 제출용 학습의 코덱 선택은 평가 경로에 맞춰 재검토해야 한다.
 
 ---
