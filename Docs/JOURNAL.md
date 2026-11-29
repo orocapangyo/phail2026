@@ -1,0 +1,165 @@
+# 연구일지 (팀 OPG, PhAIL 2026)
+
+날짜별로 한 일, 확인한 사실, 결정, 다음 할 일을 적습니다. 새 날짜는 위에 추가합니다.
+
+- 최종 제출 마감: **2026-12-13 23:59 UTC** (하루 1회 제출, 00:00 UTC 초기화)
+- 팀 병합 마감: 2026-12-06
+- 관련 문서: [STRATEGY.md](STRATEGY.md) · [SETUP.md](SETUP.md) · [MODELS.md](MODELS.md) · [POSITRONIC.md](POSITRONIC.md) · [FAQ.md](FAQ.md)
+
+---
+
+## 2026-11-29 (일)
+
+**계획** ([STRATEGY.md](STRATEGY.md) 일정의 11/28–29 항목)
+
+- [ ] GPU 서버 준비물 확인 ([SETUP.md](SETUP.md) 0단계)
+- [ ] positronic 설치, 팀 등록(`OPG`), 대회 참가
+- [ ] GR00T N1.7 DROID 예제 이미지 빌드, push, `test_policy_image.sh --gpu` 통과
+- [ ] 로컬 strict 평가 환경 구축 (`molmo.franka_pick_mini_strict_smoke` → `molmo.franka_pick_mini_strict`)
+- [x] 약관 동의 후 첫 제출 (11-28에 완료, Total 34.9%)
+- [ ] 첫 제출에 쓴 모델, 이미지 digest, transaction key를 11-28 항목에 기록
+- [ ] MolmoSpaces 표준 과제 실패 영상 분석
+
+**결과**
+
+| 항목 | 값 |
+|---|---|
+| 서버 사양 (GPU, 디스크) | |
+| 이미지 digest | |
+| 이미지 압축 크기 | |
+| GPU 메모리 사용량 | |
+| 로컬 strict smoke (5개) | |
+| 로컬 strict (20개) | |
+| 제출 transaction key / submission id | |
+| 보드 점수 (MolmoSpaces / RoboLab / Total) | |
+
+**메모 / 문제**
+
+-
+
+**다음 할 일**
+
+-
+
+---
+
+## 2026-11-28 (토): 대회 조사, 문서화, 첫 제출 (Total 34.9%)
+
+**한 일**
+
+- 공식 사이트(홈, Get started, Rules, FAQ)를 읽고 대회 개요를 정리 → [README.md](../README.md), [FAQ.md](FAQ.md) (커밋 `713fda9`)
+- positronic 저장소 문서(README, evaluation, local-molmospaces-eval, connect-your-model, model-selection)와 positronic.ro(pricing, docs) 조사 → [POSITRONIC.md](POSITRONIC.md), [MODELS.md](MODELS.md)
+- 상위권 전략과 남은 일정 수립 → [STRATEGY.md](STRATEGY.md)
+- GPU 서버에서 따라 할 실행 절차 작성 → [SETUP.md](SETUP.md) (위 네 문서는 커밋 `20d81f4`)
+- GPU 서버에서 첫 제출 → 아래 "첫 제출 결과"
+
+**확인한 사실**
+
+- 결선 진출은 보드 점수가 아니라 마감 후 **비공개 과제 재실행** 결과로 정하고, 우승은 실제 Franka 로봇 결과로 정함. 보드 과적합보다 일반화가 중요
+- 최종 제출물은 **마지막으로 점수가 나온 Stage 2 제출물**. 이전에 더 높은 점수가 있어도 마지막 것이 기준
+- 11/25부터 엄격 판정 `strict_v1` 적용 (집기: 3cm 이상 들고 1초 유지 / 놓기: 손을 떼야 함)
+- 실행 제약: GPU는 RTX PRO 6000의 1g.24gb MIG(연산 1/4, `sm_120`, cu128 필요), 추론 1회 15초를 넘기면 제출 전체 0점, 동시 에피소드 최대 12개, 네트워크 없음
+- 추론 중에도 시뮬레이션 시간이 흐르므로 속도가 점수에 영향
+- baseline(11/10 점검표, strict 이전): MolmoSpaces 기준 MolmoAct2 30.6%, GR00T 25.3%, π0.5 17.8%. 상위 팀은 약 64~74%
+- FLUX 3, Cosmos 3는 실물·RoboLab 성적이 좋지만 약 35GB가 필요해 그대로는 제출 불가
+- 공개 시뮬레이터 데이터와 스크립트 정책으로 학습하는 것은 허용. 대회 평가 실행 데이터(자기 팀 결과 제외)는 학습 금지
+
+**결정**
+
+- 출발 모델: **GR00T N1.7 DROID** (24GB에 들어가고, 공식 파인튜닝 절차가 있음). MolmoAct2는 파인튜닝 절차를 확인한 뒤 전환을 검토
+- 핵심 전략: MolmoSpaces에서 **스크립트 전문가 정책으로 성공 시연을 대량 생성**하고 GR00T를 파인튜닝. 시작 자세, 장면, 조명, 카메라 시점, 어깨 카메라 좌우 순서를 무작위화
+- 제출 원칙: 로컬 strict 평가에서 이긴 후보만 제출. 12/13에는 새 실험을 하지 않음
+- 보조 목표: 오픈소스 write-up 상 (마감 후 7일 안, 12/20까지 공개)
+
+### 첫 제출 결과 (GPU 서버)
+
+- Replay: <https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=6447053d8f86c5e3>
+- 에피소드 데이터: 각 파트 replay.json (아래 링크)
+
+| 항목 | 값 |
+|---|---|
+| 보드 | `competition.sim_stage_2_v5` (`strict_v1` 판정) |
+| 팀 / 태그 | OPG#d23caa |
+| submission id | `6447053d8f86c5e3` |
+| 제출일 | 2026-11-28 |
+| 사용 모델 / 이미지 digest | *(기록 필요)* |
+| **Total** | **34.9%** (0.34879) |
+| MolmoSpaces | 26.7% |
+| RoboLab | 43.1% |
+| 순위 | 23위 (공유 문구 기준 52팀 중, 11-29 확인) |
+
+**파트별 결과** (에피소드 205개)
+
+| 파트 | 에피소드 | 성공 | 시간 초과 | 실패 | 성공률 | 데이터 |
+|---|---|---|---|---|---|---|
+| MolmoSpaces 표준 | 50 | 2 | 0 | 48 | 4.0% | [json](https://app.positronic.ro/v/kLCLAzcvmAonyfKXmZPceA/replay.json) |
+| MolmoSpaces lab | 55 | 26 | 6 | 23 | 47.3% | [json](https://app.positronic.ro/v/5w1VlymZLDkqC9w-Ayoy3w/replay.json) |
+| RoboLab 표준 | 50 | 14 | 0 | 36 | 28.0% (부분 점수 포함 약 44.5%) | [json](https://app.positronic.ro/v/V3yD1rHVwG0ffvfGaUytnA/replay.json) |
+| RoboLab lab | 55 | 23 | 17 | 15 | 41.8% | [json](https://app.positronic.ro/v/pk9CVfzAPHuzFDEb85zzyQ/replay.json) |
+
+- 점수 계산 확인: MolmoSpaces = (2 + 26) / 105 = 26.7%. RoboLab 43.1%에서 lab 23점을 빼면 표준 과제 부분 점수 합이 약 22.3점(50개 평균 약 44.5%). Total = (26.7 + 43.1) / 2 = 34.9%
+- RoboLab 표준 과제의 에피소드별 부분 점수는 replay.json에 없어 위 44.5%는 역산한 값
+
+**같은 보드의 baseline과 비교** (11-29 리더보드 기준)
+
+| | Total | MolmoSpaces | RoboLab |
+|---|---|---|---|
+| π0.5 baseline | **39.2%** | 32.4% | 46.1% |
+| MolmoAct2 baseline | 34.1% | 33.3% | 34.9% |
+| **OPG (이번 제출)** | **34.9%** | 26.7% | 43.1% |
+| GR00T N1.7 baseline | 29.7% | 29.5% | 29.8% |
+| Galaxea G0.5 baseline | 18.8% | 14.3% | 23.4% |
+| 1위 (syouya_tobita) | 66.7% | 75.2% | 58.2% |
+
+- **최고 baseline(π0.5 39.2%)보다 4.3%p 낮음.** 결선은 최고 baseline을 이긴 팀만 진출하므로 지금 상태로는 진출 불가
+- strict 판정 도입 후 baseline 점수가 11/10 점검표보다 달라짐 (예: GR00T MolmoSpaces 25.3% → 29.5%, π0.5 17.8% → 32.4%). [MODELS.md](MODELS.md)의 수치는 구 기준
+
+**관찰**
+
+- **MolmoSpaces 표준 과제가 가장 큰 약점 (2/50)**
+  - 집기만 하는 과제 1/18, 집어서 놓기 0/24, 문·서랍 열고 닫기 1/8
+  - 성공 2개: "close the table"(12.4초), "pick up the bowl"(22.8초)
+  - 실패 에피소드는 모두 과제 제한 시간(20/30/40/45초)을 끝까지 씀. 표준 과제는 lab 과제(최대 240초)보다 시간이 훨씬 짧음 → 추론 속도와 동작 속도가 직접 점수에 걸림
+- **lab 과제는 단순 이동·집기에 강하고 복합 조작에 약함** (MolmoSpaces lab, RoboLab lab 합계)
+  - "Move ... to the left/right" 13/20
+  - 서랍 관련 1/14, 쌓기·뒤집기 0/9
+  - 시간 초과 23건: 물체를 다루다 끝내지 못한 경우가 많음
+- RoboLab 표준은 "A 또는 B", "하나 넣기" 같은 단일 물체 과제는 성공, 여러 물체를 모두 옮기는 과제(pack, sort, stack)는 실패
+
+**다음에 볼 것**
+
+- MolmoSpaces 표준 실패 영상 몇 개를 보고 원인 분류: 접근 실패 / 잡기 실패 / 들어 올린 뒤 1초 유지 실패 / 시간 부족
+- 추론 지연 측정 (`--timing`). 표준 과제 제한 시간이 짧아 지연의 영향이 큼
+- 시연 데이터 생성 우선순위: MolmoSpaces 표준의 pick, pick+place, open/close
+
+**열린 질문**
+
+- `positronic eval catalog`의 에피소드 시작 상태를 데이터 생성에 참고해도 되는지 (Discord에 확인 필요)
+- strict 판정 도입 후 새 보드에서 baseline과 상위 팀 점수가 얼마인지
+- GR00T 학습용 GPU(H100 80GB급)를 어디서 확보할지
+
+---
+
+## 기록 양식
+
+```markdown
+## YYYY-MM-DD (요일): 한 줄 요약
+
+**한 일**
+-
+
+**결과** (실험이면 설정과 점수: 모델/체크포인트, 데이터 수, 학습 스텝, chunk 길이, 로컬 strict 점수, 추론 지연 p50/p99)
+-
+
+**제출** (있을 때: transaction key, digest, submission id, 상태, 보드 점수, 남은 제출 계획)
+-
+
+**결정 / 이유**
+-
+
+**문제와 해결**
+-
+
+**다음 할 일**
+-
+```

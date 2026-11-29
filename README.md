@@ -212,6 +212,7 @@ positronic eval run --eval=molmo.franka_pick_mini_strict --policy=.remote \
 - 모델 비교: [MODELS.md](Docs/MODELS.md)
 - 팀 OPG 전략: [STRATEGY.md](Docs/STRATEGY.md)
 - GPU 서버 실행 절차: [SETUP.md](Docs/SETUP.md)
+- 연구일지: [JOURNAL.md](Docs/JOURNAL.md)
 - 홈: <https://competition.phail.ai>
 - 시작하기: <https://competition.phail.ai/start.html>
 - 규칙: <https://competition.phail.ai/rules.html>
