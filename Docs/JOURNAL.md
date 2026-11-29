@@ -47,9 +47,68 @@
 
 **다음 할 일 (π0.5 경로)**
 
-- [ ] openpi 파이프라인 셋업: 데이터 lerobot 변환(openpi recipe) → stats 계산(`openpi-stats`) → 학습(`openpi-train`, `pi05_positronic_lowmem`). `pi05_positronic_lowmem`의 A5000 단일/2장 메모리 확인.
-- [ ] 시연 데이터 확대: `molmo_pick_demos`(10개)에서 늘리는 방법 확인(`pick_mini_collect`/스크립트 전문가 정책 유무). 자동 생성기가 없으면 공개 데이터셋(`sim_pick_place` 등) 활용 검토.
+- [x] openpi 파이프라인 셋업: 변환 → stats → 학습 전부 검증 완료 (아래 「openpi π0.5 파이프라인 — 검증 완료」).
+- [ ] 시연 데이터 확대: **자동 생성기 없음 확인**(스크립트/오라클 정책 부재, `pick_mini_collect`는 사람 teleop). → 공개 데이터셋 활용만 가능: `sim_pick_place`(214) / `sim_stack_cubes`(317) / `phail.v1_0.ds.teleop`(352). 단 모두 MolmoSpaces pick-mini와 과제 분포가 달라 전이 여부는 미지수. **데이터 확대 방식은 사용자 결정 필요**.
 - [ ] 소규모 학습 → 서빙 이미지 빌드 → `test_policy_image.sh --gpu` → 로컬 strict 평가 회귀 확인 → 제출.
+
+### openpi π0.5 파이프라인 — 검증 완료 (2026-11-30)
+
+**결론: π0.5 LoRA 파인튜닝이 단일 A5000 24GB에서 batch 8로 동작. 변환→stats→학습→체크포인트 전 과정 검증 완료.** GR00T보다 가벼워 1장으로 충분(GR00T는 2장 필요).
+
+파이프라인 (compose 서비스, 모두 `CACHE_ROOT` 시드 필요 — 아래 핵심 수정 참조):
+
+| 단계 | 서비스 | 결과 |
+|---|---|---|
+| 1. 변환 | `lerobot-0_3_3-convert` (`--dataset.codec=@positronic.vendors.openpi.codecs.ee`) | molmo_pick_demos 10개 → lerobot, exit 0 |
+| 2. stats | `openpi-stats` | 114개 통계 계산, `assets/pi05_positronic_lowmem/lerobot`, exit 0 |
+| 3. 학습 | `openpi-train` (`pi05_positronic_lowmem`, LoRA) | **batch 8, 단일 A5000, 30스텝 완주, 체크포인트 저장, exit 0. GPU0 peak 21989 MiB** |
+
+**메모리 (batch 크기별, 단일 A5000):**
+- **batch 32(기본): OOM** — 모델·옵티마이저로 ~22GB 찬 뒤 첫 스텝에서 활성값 11.5GB 할당 실패(RESOURCE_EXHAUSTED).
+- **batch 8: 성공** — peak 21989 MiB(24564 한계 내). loss=0.90에서 학습 시작, step 29 체크포인트(params/assets/train_state, 8.9GB).
+- 2장(fsdp_devices=2)은 아직 불필요. 더 큰 batch가 필요하면 그때 시도.
+
+**실행 중 발견한 이미지 문제와 핵심 수정 (재현 필수):**
+
+1. **`CACHE_ROOT` 시드 (가장 중요):** compose가 호스트 `~/.local/share/uv`를 `/root/.local/share/uv`로 마운트해 **이미지의 managed Python(cpython-3.11.18)을 가림**. openpi `/.venv`가 3.11.18에 의존하는데 호스트엔 3.11.15만 있어 `/.venv/bin/cmake` 셰뱅이 깨지고 → `uv run`이 ruckig(scikit-build, cmake 필요)를 빌드하다 `//.venv/bin/cmake` 없음으로 실패. **해결:** 이미지의 uv 디렉터리를 별도 CACHE_ROOT로 복사해 시드하고 그걸 마운트.
+   ```bash
+   mkdir -p ~/openpi-cacheroot/.cache ~/openpi-cacheroot/.aws ~/openpi-cacheroot/.local/share/uv
+   cid=$(docker create positro/openpi:latest)
+   docker cp "$cid":/root/.local/share/uv/. ~/openpi-cacheroot/.local/share/uv/
+   docker cp "$cid":/root/.cache/.            ~/openpi-cacheroot/.cache/   # pi05_base 캐시 보존용
+   docker rm "$cid"
+   # 이후 모든 openpi compose 명령에 CACHE_ROOT=$HOME/openpi-cacheroot 접두
+   ```
+2. **wandb:** `-e WANDB_MODE=disabled -e WANDB_DISABLED=true` (없으면 `api_key not configured (no-tty)`로 실패).
+3. **LR 스케줄:** 기본 warmup 1000스텝. 짧은 테스트 시 `--num_train_steps`가 warmup보다 작으면 `cosine_decay_schedule decay_steps 음수` 에러. → `--extra_args='["--lr-schedule.warmup-steps=5"]'` 또는 스텝을 warmup보다 크게.
+4. **batch:** 기본 32는 A5000 OOM → `--extra_args`에 `"--batch-size=8"`.
+
+**재현 명령 (검증된 학습, 단일 A5000):**
+```bash
+cd ~/git/positronic/docker
+# 1) 변환
+CACHE_ROOT=$HOME/openpi-cacheroot docker compose run --rm -v "$HOME/openpi-data:/data" \
+  lerobot-0_3_3-convert convert \
+  --dataset.dataset=@positronic.cfg.ds.sim.molmo_pick_demos \
+  --dataset.codec=@positronic.vendors.openpi.codecs.ee \
+  --output_dir=/data/molmo_pick_demos_lerobot
+# 2) stats
+CACHE_ROOT=$HOME/openpi-cacheroot docker compose run --rm -v "$HOME/openpi-data:/data" \
+  openpi-stats --input_path=/data/molmo_pick_demos_lerobot --output_path=/data/openpi_assets
+# 3) 학습
+CACHE_ROOT=$HOME/openpi-cacheroot docker compose run --rm \
+  -v "$HOME/openpi-data:/data" -v "$HOME/openpi-ckpt:/checkpoints" \
+  -e CUDA_VISIBLE_DEVICES=0 -e WANDB_MODE=disabled -e WANDB_DISABLED=true \
+  openpi-train \
+  --input_path=/data/molmo_pick_demos_lerobot --stats_path=/data/openpi_assets/assets/ \
+  --output_path=/checkpoints/openpi --exp_name=<name> --num_train_steps=<N> \
+  --extra_args='["--batch-size=8","--lr-schedule.warmup-steps=5"]'
+```
+서빙은 `openpi-server ee --model.checkpoints_dir=/checkpoints/openpi/pi05_positronic_lowmem/<name>/ --pipeline.ee_frame=@positronic.cfg.codecs.gripper_frame` (제출 코덱 정합성은 별도 검토 필요 — 베이스라인 π0.5는 `droid`/`droid_jointpos` 서빙).
+
+환경 준비 상태: 변환 데이터 `~/openpi-data/molmo_pick_demos_lerobot`, stats `~/openpi-data/openpi_assets/assets`, pi05_base 캐시 `~/openpi-cacheroot/.cache/openpi`(12GB), 학습·변환 이미지(`positro/openpi:latest` 17GB, `positro/positronic:latest` 9GB) 모두 준비됨.
+
+**⚠️ 코덱 정합성 (제출 전 반드시 결정):** 학습을 `ee` 코덱(EE 포즈+절대위치)으로 했는데, 베이스라인 π0.5 제출은 `droid`/`droid_jointpos`(관절) 서빙이었다. RoboLab 리더보드는 `droid_jointpos` 정책을 평가한다(openpi README). 학습 코덱과 서빙 코덱·평가 과제가 맞아야 점수가 나오므로, 제출용 학습의 코덱 선택은 평가 경로에 맞춰 재검토해야 한다.
 
 ---
 
