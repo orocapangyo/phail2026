@@ -15,7 +15,7 @@
 - [x] GPU 서버 준비물 확인 ([SETUP.md](SETUP.md) 0단계)
 - [x] positronic 설치, 팀 등록(`OPG`), 대회 참가 (11-28 π0.5 제출로 확인)
 - [x] GR00T N1.7 DROID 예제 이미지 빌드, push, 제출 (`test_policy_image.sh --gpu` 통과 여부는 기록 없음)
-- [x] 로컬 strict 평가 환경 구축 (smoke 5개로 검증 완료, 20개 본 평가는 남음)
+- [x] 로컬 strict 평가 환경 구축 (smoke 5개 + 본 평가 20개 × 3모델 완료)
 - [x] 약관 동의 후 첫 제출 (11-28에 완료, Total 34.9%)
 - [ ] 첫 제출에 쓴 모델, 이미지 digest, transaction key를 11-28 항목에 기록
 - [ ] MolmoSpaces 표준 과제 실패 영상 분석
@@ -165,10 +165,26 @@ positronic eval run --eval=molmo.franka_pick_mini_strict_smoke \
   --output_dir=~/evals/strict_smoke                                             # 터미널 2
 ```
 
+**로컬 strict 20개 결과 (`molmo.franka_pick_mini_strict`, 11-29)**
+
+3모델을 **GPU 2장에 병렬로** 평가. 모델 서버 메모리가 작아(π0.5 ~8.4GB, GR00T ~6.5GB) 한 장(24GB)에 sim까지 올려도 여유. 포트/GPU/output_dir만 분리하면 동시 실행 가능.
+
+| 모델 | GPU / 포트 | 로컬 strict 20개 | unscored | 비고 |
+|---|---|---|---|---|
+| π0.5 | 0 / 8001 | **0.150 (3/20)** | 0 | 완료 |
+| GR00T N1.7 | 1 / 8002 | **0.150 (3/20)** | 0 | 완료 (π0.5와 동일) |
+| MolmoAct2 | 0 / 8003 | **0.400 (8/20)** | 0 | 완료 — **3모델 중 최고** |
+
+- **MolmoAct2가 뚜렷이 앞섬 (0.40 vs 0.15).** 셋 다 `0 unscored`(크래시·지연 초과 없음). 이 격차 25%p는 **보드 baseline 순위(MolmoSpaces에서 MolmoAct2가 최고)와 방향이 일치** → 우리 최대 약점인 MolmoSpaces pick 과제에서 MolmoAct2가 π0.5·GR00T보다 낫다는 신호
+- **단, 통계적으로 아직 확정은 아님.** 20개 기준 0.40 vs 0.15 차이는 약 1.8σ(표준오차 ±10%p대)라 "강하게 시사하나 결론은 이르다" 수준. 확증하려면 반복 실행이나 더 많은 에피소드(크레딧 활용) 필요
+- π0.5·GR00T가 정확히 같은 0.150인 것은 우연의 일치일 뿐, 둘의 우열은 20개로는 판단 불가
+- **로컬 ↔ 보드 직접 비교는 금지**: 로컬 `franka_pick_mini_strict`(20개)는 보드와 과제 셋·표본이 달라 절대값 비교 무의미. 어디까지나 **모델 간 상대 비교와 오류·지연 확인용**
+- 3모델 병렬 평가 성공: GPU 메모리 GPU0 ~11GB / GPU1 ~9GB (각 24GB). 서버가 가벼워(π0.5 8.4GB, GR00T 6.5GB, MolmoAct2 ~8.7GB) 2장으로 동시 평가 가능
+
 **다음 할 일 (로컬 평가 관련)**
 
-- [ ] 본 평가 `molmo.franka_pick_mini_strict`(20개) 실행해 π0.5 로컬 점수 측정
-- [ ] GR00T·MolmoAct2 이미지로도 로컬 평가 (서버 포트 8001 재사용, GPU 0번)
+- [x] 본 평가 `molmo.franka_pick_mini_strict`(20개) 실행해 π0.5 로컬 점수 측정 → 0.150
+- [x] GR00T·MolmoAct2 로컬 점수 채우기 (각 0.150 / 0.400)
 - [ ] 실패 에피소드를 dataset-viewer로 보고 원인 분류 (접근/잡기/1초 유지/시간 부족)
 - [ ] 추론 지연 측정 (표준 과제는 제한 시간이 짧아 지연이 점수에 직접 영향)
 
