@@ -2,7 +2,7 @@
 
 날짜별로 한 일, 확인한 사실, 결정, 다음 할 일을 적습니다. 새 날짜는 위에 추가합니다.
 
-- 최종 제출 마감: **2026-12-13 23:59 UTC** (하루 1회 제출, 00:00 UTC 초기화)
+- 최종 제출 마감: **2026-12-13 23:59 UTC** (하루 **2회** 제출, 00:00 UTC 초기화 — 11-29 주최측 공지로 1회 → 2회 상향)
 - 팀 병합 마감: 2026-12-06
 - 관련 문서: [STRATEGY.md](STRATEGY.md) · [SETUP.md](SETUP.md) · [MODELS.md](MODELS.md) · [POSITRONIC.md](POSITRONIC.md) · [FAQ.md](FAQ.md)
 
@@ -44,6 +44,62 @@
 
 - [ ] 채점 완료 후 MolmoSpaces/RoboLab/Total을 위 표와 baseline 비교표에 기록
 - [ ] π0.5 vs GR00T 중 어느 쪽을 파인튜닝 출발점으로 삼을지 결정
+
+**주최측 공지 (이메일 수신, 11-29)**
+
+- **평가셋 교체 초기 불안정 해소**: 새 평가셋에서 스케일링 문제와 새 채점 로직 버그가 있어 에러·긴 큐가 발생했음. 그로 인해 실패한 시도는 모두 환불 또는 재실행 처리함. 현재는 수정됐다고 보며, 여전히 문제가 보이면 알려달라고 함
+- **하루 제출 한도 2회로 상향** (until further notice)
+- **활성 팀에 Positronic 플랫폼 크레딧 20개 지급**: 시뮬레이션 또는 실물 로봇 실험용. "활성 팀" = 최근 7일 내 baseline 모델 하나 이상을 이긴 제출이 있는 팀. 매주 추가 지급 예정이며, 이번 주 자격 팀은 오늘(11-29) 이메일로 바우처 수령
+- **피드백 요청**: 이메일 회신 또는 Discord `#competition` 채널
+- **오피스아워 추가 예정**: 참가자 시간대 조율 중이며, 다음 세션은 일본 친화적 시간대로 진행 예정
+
+> 참고: 우리(OPG)가 20 크레딧 자격을 얻으려면 "최근 7일 내 baseline 하나 이상을 이긴 제출"이 필요. 어제 π0.5 제출(34.9%)은 최고 baseline(π0.5 39.2%)에는 못 미쳤으나, GR00T(29.7%)·MolmoAct2(34.1%)·Galaxea(18.8%) baseline보다는 높아 자격 조건(하나 이상 상회)을 충족. → 아래 바우처 수령으로 확정
+
+**바우처 수령 (20 크레딧, 이메일 수신 11-29)**
+
+- Stage 2 활성 팀 자격으로 **Positronic 플랫폼 크레딧 20개** 지급받음 (시뮬레이션 평가 또는 실물 로봇 실험용)
+- 바우처 코드: **`.env`의 `VOUCHER_CODE` 참조** (보안상 일지에 평문 기록 안 함. 1회용, **2027-02-26 만료**)
+- 수령: `positronic account redeem --code=<VOUCHER_CODE>` → **11-29 redeem 완료**, org `user-7e5a230cefc0868a`에 20.00 크레딧 적립
+- 사용 시 `--org=<수령 시 출력되는 org>` 플래그를 붙이면 **일일 대회 제출 쿼터가 아니라 크레딧을 소모** (positronic 0.4.6 이상 필요)
+
+**크레딧으로 할 수 있는 실험 (이메일 예시)**
+
+| 용도 | 명령 | 비용 |
+|---|---|---|
+| RoboLab 12개 과제 시뮬 평가 | `positronic eval run --eval=robolab.subset_12 --policy-image=<img> --org=<org>` | 최대 3 크레딧 |
+| **실물 Franka 로봇** 2개 과제 × 2 에피소드 | `positronic eval run --from-file=robot.yaml --org=<org>` | 최대 14 크레딧 |
+| 크레딧으로 가능한 전체 과제·가격 목록 | `positronic eval catalog` | — |
+
+`robot.yaml` 예시 (실물 로봇):
+
+```yaml
+rig_shape: franka
+tasks: [marker-in-mug, sponge-in-bowl]
+endpoints:
+  - name: my-policy
+    kind: image
+    wire: websocket
+    image: <your image>
+episodes_per_endpoint: 2
+cap_per_episode_sec: 90
+policy_preset: production
+```
+
+> 활용 메모: 20 크레딧은 **대회 제출 쿼터와 별개**다. 실물 로봇 1회(최대 14 크레딧)는 비싸니, 결선 진출 가능성이 있는 후보가 나왔을 때 아껴 쓰는 게 합리적. 당장은 `robolab.subset_12`(최대 3 크레딧) 같은 저비용 시뮬 평가로 제출 쿼터를 아끼며 후보를 거르는 용도로 쓰는 것을 검토
+
+**2번째 제출: MolmoAct2 DROID (11-29)**
+
+| 항목 | 값 |
+|---|---|
+| 사용 모델 | **MolmoAct2 DROID** (예제 이미지 `positro/molmoact2-droid:latest` 그대로) |
+| 이미지 | `robertchoi0631/molmoact2-droid:v1` |
+| 이미지 digest | `sha256:27e7a7581a59b1c9aa0e292d8c4b3476700a83f14a7c9fa75f13e8159313a2a0` |
+| 이미지 크기 (압축 해제, 로컬 디스크) | 31.1GB (제한 55GB 이내) |
+| 제출 transaction key / submission id | `molmoact2-droid-v1` / `6b3ccdabaa371d0a` |
+| 보드 점수 (MolmoSpaces / RoboLab / Total) | *(채점 대기 중 — pending)* |
+
+- 오늘 하루 2회 쿼터를 모두 사용 (1회차 GR00T `39c6c2bcf6a84e0d`, 2회차 MolmoAct2 `6b3ccdabaa371d0a`)
+- 목적: MolmoAct2는 baseline 중 **MolmoSpaces 점수가 가장 높아**(신 보드 33.3%), 우리 최대 약점(표준 과제)에서 π0.5·GR00T보다 나은지 직접 비교
 
 ---
 
