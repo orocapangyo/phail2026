@@ -359,7 +359,9 @@ docker compose run --rm -v "$HOME/groot-data:/data" \
 
 학습 시험 결과 (2026-11-29 실행 완료)
 
-**결론: 단일 A5000 24GB로는 GR00T N1.7 파인튜닝 불가. bf16·gradient checkpointing 패치를 적용해도 OOM. → 본 학습은 클라우드(H100 80GB)로 확정.**
+**최종 결론: 단일 A5000는 불가하지만, A5000 2장을 DeepSpeed ZeRO-3로 묶으면 GR00T N1.7 파인튜닝이 자체 하드웨어로 가능. 클라우드 불필요.** (아래 「2× A5000 DeepSpeed ZeRO-3 — 성공」 참조)
+
+**(단일 GPU) 결론: 단일 A5000 24GB로는 GR00T N1.7 파인튜닝 불가. bf16·gradient checkpointing 패치를 적용해도 OOM.**
 
 파이프라인은 끝까지 검증됨(데이터 변환 → 가중치 → 이미지 → venv → 모델 로드 → 학습 스텝 진입). 실패 지점은 항상 **첫 optimizer step 전후의 CUDA OOM**이며, 설정과 무관하게 peak가 카드 한계(24.56GB)를 꽉 채운다.
 
@@ -404,6 +406,49 @@ docker compose run --rm --entrypoint uv \
 
 환경 준비 상태(이 서버): 변환 데이터 `~/groot-data/datasets/molmo_pick_demos`(10 에피소드), GR00T 가중치 `~/.cache/huggingface`(11GB), 학습 이미지 `positro/gr00t:latest`(26GB), 패치 파일 `~/groot-data/patch/launch_finetune.py` 모두 준비됨.
 
+**2× A5000 DeepSpeed ZeRO-3 — 성공 (2026-11-30, 결정적 결과)**
+
+단일 GPU 불가 판정 후 "2장은 못 쓰나?" 검토 → GR00T 학습 스택이 **DeepSpeed ZeRO(1/2/3)·FSDP 샤딩을 지원**함을 확인(`experiment.py`: `num_gpus>1 and not use_ddp` → DeepSpeed 경로; `use_ddp` 기본 False; `deepspeed_stage` 기본 2). 단순 DDP는 전체 모델을 각 GPU에 복제해 소용없지만, **ZeRO-3는 파라미터·그래디언트·옵티마이저를 두 장에 쪼개** 2×24GB=48GB처럼 쓸 수 있다. → **성공**.
+
+| 항목 | 값 |
+|---|---|
+| 구성 | 2× A5000, torchrun `--nproc_per_node=2`, **DeepSpeed ZeRO-3**, bf16 로드, gradient checkpointing, global_batch 8 (per-device 4) |
+| 결과 | **200/200 스텝 완주, exit 0**, `checkpoint-200` + 병합 safetensors(5.9GB) 정상 저장 |
+| 스텝 속도 | 약 1.2~1.6 it/s (200스텝 ≈ **2분 45초**, 시연 10개) |
+| GPU 피크 | **GPU0 24043 MiB / GPU1 23955 MiB** (24564 한계에 빠듯) |
+| 체크포인트 | checkpoint-200 27GB(옵티마이저 포함) / 최종 모델 5.9GB |
+
+- **핵심: `deepspeed_stage`를 기본 2 → 3으로 바꿔야 함.** stage 2는 파라미터를 복제해 가중치 메모리를 못 줄인다. stage 3가 파라미터까지 샤딩. (positronic 래퍼/FinetuneConfig에 노출 안 돼 있어 `launch_finetune.py` 패치로 설정)
+- **런처: positronic 래퍼(`train.py`)는 `--num_gpus 1`을 고정하고 torchrun 없이 단일 프로세스로 실행**하므로 2장을 못 쓴다. 래퍼를 우회해 `launch_finetune.py`를 torchrun 2랭크로 직접 실행하고, dataset은 이미 변환된 로컬 경로를 넘긴다.
+- **메모리 여유가 얇음(양쪽 ~24.0GB).** 시연 10개·batch 8에서 겨우 들어갔다. 데이터량은 스텝 메모리에 큰 영향 없지만, batch를 더 키우거나 시퀀스가 길면 OOM 위험. 본 학습은 batch 8(또는 그 이하 + gradient accumulation)로 고정하고 `nvidia-smi` 모니터 권장.
+- **분업 수정:** 본 학습도 A5000 2장으로 수행 가능 → 클라우드 자비 결제 불필요. (더 큰 batch/빠른 학습이 필요하면 선택적으로 클라우드 고려)
+
+2× A5000 재현 명령 (래퍼 우회, torchrun 직접 실행):
+```bash
+cd ~/git/positronic/docker
+docker compose run --rm \
+  --entrypoint /opt/gr00t-venv/bin/torchrun \
+  -w /gr00t \
+  -v "$HOME/groot-data:/data" \
+  -v "$HOME/groot-data/patch/launch_finetune.py:/gr00t/gr00t/experiment/launch_finetune.py:ro" \
+  -e PYTHONPATH=/gr00t -e CUDA_VISIBLE_DEVICES=0,1 \
+  -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+  -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e GROOT_PATCH_MISTRAL=1 -e WANDB_MODE=offline \
+  groot-train \
+  --nproc_per_node=2 --master_port=29501 gr00t/experiment/launch_finetune.py \
+  --base-model-path nvidia/GR00T-N1.7-DROID \
+  --dataset_path /data/datasets/molmo_pick_demos \
+  --video-keys exterior_image_1_left wrist_image_left \
+  --embodiment-tag oxe_droid_relative_eef_relative_joint \
+  --global-batch-size 8 --output_dir /data/checkpoints/<name> \
+  --num_gpus 2 --save_total_limit 9999 \
+  --max_steps <steps> --learning_rate 2e-5 --save_steps <n> \
+  --override-pretraining-statistics --use-wandb
+```
+패치 파일(`~/groot-data/patch/launch_finetune.py`)에 적용된 3줄: `config.model.load_bf16 = True`, `config.training.gradient_checkpointing = True`, `config.training.deepspeed_stage = 3`.
+
+> 주의: 위 재현은 래퍼를 우회하므로 정규화·모델 설정(`model_settings.json`/`positronic_normalization.json`) 기록을 건너뛰고 `--override-pretraining-statistics`로 데이터셋 통계를 쓴다. **실제 제출용 학습**은 정규화 일관성을 위해 positronic 래퍼(`train.py`) 경로를 2-GPU로 쓰도록 고치는 편이 안전(train.py의 `command`를 torchrun+`--num_gpus 2`로, launch_finetune 패치로 stage 3). 또는 래퍼 우회 결과물로도 서빙 이미지가 되는지 `test_policy_image.sh --gpu`로 검증 후 결정.
+
 권장 분업
 
 - **A5000 서버:** 로컬 평가, 시연 데이터 생성, 학습 파이프라인 검증, 이미지 빌드와 제출
@@ -412,10 +457,11 @@ docker compose run --rm --entrypoint uv \
 
 **다음 할 일 (학습 관련)**
 
-- [x] A5000 배치 16 학습 시험, 위 표 기록 (bs16/8/4 + bf16/gc 패치까지 전부 OOM)
-- [x] 결과에 따라 학습 GPU 확정 → **단일 A5000 불가, 본 학습은 클라우드 H100 80GB**
-- [ ] 클라우드 선택·결제 결정 (Nebius H100 자비 결제 / 유료 Colab A100·H100 / Runpod·Vast 등). Nebius GPU 크레딧은 우리에게 없음(상금·얼리버드만 지급, 얼리버드는 11-02 종료)
-- [ ] 클라우드에서 molmo_pick_demos 소규모 학습 → 체크포인트 → 로컬 A5000에서 이미지 빌드·`test_policy_image.sh --gpu` → 제출. (출발 모델 결정은 11-29 「결정: 출발 모델 = MolmoAct2」 참고 — GR00T는 파인튜닝 절차가 공식화돼 있어 학습 파이프라인 검증용으로 먼저 돌림)
+- [x] A5000 배치 16 학습 시험, 위 표 기록 (단일 GPU는 bs16/8/4 + bf16/gc 패치까지 전부 OOM)
+- [x] 결과에 따라 학습 GPU 확정 → **단일 A5000 불가, 그러나 A5000 2장 + DeepSpeed ZeRO-3로 자체 학습 가능 확인(200스텝 완주). 클라우드 불필요.**
+- [ ] 제출용 학습 경로 확정: positronic 래퍼(`train.py`)를 2-GPU(torchrun+`--num_gpus 2`, launch_finetune 패치 stage 3)로 고칠지, 래퍼 우회 결과물을 `test_policy_image.sh --gpu`로 검증해 쓸지 결정 (정규화 일관성 주의)
+- [ ] 소규모 시연 학습 → 체크포인트 → 서빙 이미지 빌드 → `test_policy_image.sh --gpu` → 로컬 strict 평가로 회귀 확인 → 제출. (출발 모델: 11-29 「결정: 출발 모델 = MolmoAct2」. GR00T는 파인튜닝 절차가 공식화돼 파이프라인 검증을 먼저 완료한 상태)
+- [ ] 2-GPU 메모리 여유가 얇으므로(양쪽 ~24GB), 더 큰 batch가 필요하면 gradient accumulation 또는 선택적 클라우드 검토
 
 ---
 
