@@ -8,6 +8,30 @@
 
 ---
 
+## 2026-11-30 (월): GR00T 학습 GPU 확정 — 2× A5000 ZeRO-3로 자체 학습 가능 (클라우드 불필요)
+
+**한 줄 요약:** 임계 경로였던 "학습 GPU 결정"을 끝냄. 단일 A5000는 OOM으로 불가하지만, **A5000 2장을 DeepSpeed ZeRO-3로 묶어 GR00T N1.7 파인튜닝 200스텝 완주에 성공**. 본 학습에 클라우드 자비결제 불필요.
+
+**한 일**
+
+- GR00T 학습 파이프라인 전체 검증: 데이터 변환(molmo_pick_demos→lerobot, 10 에피소드) → 가중치 복사(HF 캐시 11GB) → 학습 이미지 pull(`positro/gr00t:latest` 26GB) → 학습 실행 → 체크포인트 저장.
+- 단일 A5000: batch 16/8/4 + bf16·gradient checkpointing 패치까지 전부 ~24GB OOM. peak가 배치와 무관 → 모델 상주(2B backbone+diffusion)가 메모리 지배.
+- **2× A5000 + DeepSpeed ZeRO-3 성공**: torchrun 2랭크, `deepspeed_stage=3`(기본 2→3이 핵심), bf16, gradient checkpointing, global_batch 8. 200스텝 2분 45초, 양쪽 GPU 피크 ~24GB, 체크포인트 정상 저장.
+- 실행 중 이미지 버그 발견·우회 기록: compose `uv run`의 dev 그룹 evdev 빌드 실패 → `--no-dev`; positronic 래퍼 `--num_gpus 1` 고정 → 래퍼 우회 torchrun 직접 실행.
+- 상세 결과표·재현 명령·패치 3줄·주의사항은 11-29 「학습 시험 결과」 및 「2× A5000 DeepSpeed ZeRO-3 — 성공」 절 참조.
+
+**결정**
+
+- **학습 GPU = 자체 A5000 2장(ZeRO-3).** 클라우드 자비결제 보류(더 큰 batch·빠른 학습이 필요할 때만 선택적 검토).
+
+**다음 할 일**
+
+- [ ] 제출용 학습 경로 확정: positronic 래퍼(`train.py`)를 2-GPU로 고칠지 vs 래퍼 우회 산출물을 `test_policy_image.sh --gpu`로 검증해 쓸지 (정규화 일관성 주의).
+- [ ] 출발 모델(MolmoAct2, 11-29 결정)로 시연 데이터 확대 → 2-GPU 학습 → 서빙 이미지 빌드 → 로컬 strict 평가 회귀 확인 → 제출.
+- [ ] 11-30 제출 쿼터(하루 2회, 00:00 UTC 초기화) 활용 계획 수립. 11-29은 GR00T·MolmoAct2로 소진함.
+
+---
+
 ## 2026-11-29 (일)
 
 ### 순위 개선 검토 — 공개 보드와 다음 실험
