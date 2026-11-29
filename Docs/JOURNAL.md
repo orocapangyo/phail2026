@@ -141,7 +141,13 @@ policy_preset: production
 - **구성**: Docker GPU 접근 확인(A5000 24GB ×2) → 자산 디렉터리 생성 → 정책 서버 컨테이너 기동 → `positronic eval run --policy=.remote`로 평가
 - **포트 주의**: 호스트 포트 **8000은 무관한 서비스(`mdbot-mdbot-1`)가 점유 중**. 정책 서버를 **8001**에 매핑하고 평가도 `--policy.address.port=8001`로 실행함. (SETUP.md 문서는 8000 기준이므로 이 서버에서는 8001로 읽을 것)
 - **자산**: 첫 실행 시 MolmoSpaces 소스·자산 다운로드. 캐시 약 7GB가 `~/.cache/positronic/molmospaces`에 저장됨 (`MLSPACES_ASSETS_DIR=~/molmospaces/assets`, `MLSPACES_CACHE_DIR=~/molmospaces/cache`)
-- **버전 경고**: 설치된 positronic `bba4e91` ≠ 플랫폼 실행 버전 `fcec6e5`. 로컬·보드 점수가 미세하게 다를 수 있음 (로컬은 순위용이 아니라 오류·지연 확인용)
+- **버전 정합 (11-29 조치)**: 최초 설치는 핀 없이 main HEAD를 받아 `bba4e91`(11-28)이 깔렸고, 플랫폼 채점판 `fcec6e5`(11-26)보다 **17개 커밋 최신**이라 채점 로직이 다를 수 있었음. → **플랫폼 커밋으로 고정 재설치해 정합 완료**:
+  ```bash
+  uv tool install --force --managed-python --python 3.13 \
+    'positronic @ git+https://github.com/Positronic-Robotics/positronic@fcec6e5812cd93a2d0ed568edece887486e42ea7'
+  ```
+  이제 로컬 평가의 strict_v1 판정·harness가 보드와 동일. 단 **플랫폼이 채점판을 업데이트하면 다시 벌어질 수 있으니**, eval 실행 시 경고에 찍히는 플랫폼 커밋을 주기적으로 확인해 맞출 것. (버전을 맞춰도 과제 셋·하드웨어 차이는 남으므로 로컬 절대값≠보드 원칙은 유지)
+  - 주의: 이 재설치는 **버전 정합 전에 측정한 로컬 strict 20개 결과(π0.5 0.150 / GR00T 0.150 / MolmoAct2 0.400)가 구 버전(`bba4e91`) 기준**임을 뜻함. 엄밀한 비교가 필요하면 새 버전으로 재측정
 
 검증 결과 (π0.5 이미지, smoke 5개):
 
