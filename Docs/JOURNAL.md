@@ -15,7 +15,7 @@
 - [x] GPU 서버 준비물 확인 ([SETUP.md](SETUP.md) 0단계)
 - [x] positronic 설치, 팀 등록(`OPG`), 대회 참가 (11-28 π0.5 제출로 확인)
 - [x] GR00T N1.7 DROID 예제 이미지 빌드, push, 제출 (`test_policy_image.sh --gpu` 통과 여부는 기록 없음)
-- [ ] 로컬 strict 평가 환경 구축 (`molmo.franka_pick_mini_strict_smoke` → `molmo.franka_pick_mini_strict`)
+- [x] 로컬 strict 평가 환경 구축 (smoke 5개로 검증 완료, 20개 본 평가는 남음)
 - [x] 약관 동의 후 첫 제출 (11-28에 완료, Total 34.9%)
 - [ ] 첫 제출에 쓴 모델, 이미지 digest, transaction key를 11-28 항목에 기록
 - [ ] MolmoSpaces 표준 과제 실패 영상 분석
@@ -171,6 +171,82 @@ positronic eval run --eval=molmo.franka_pick_mini_strict_smoke \
 - [ ] GR00T·MolmoAct2 이미지로도 로컬 평가 (서버 포트 8001 재사용, GPU 0번)
 - [ ] 실패 에피소드를 dataset-viewer로 보고 원인 분류 (접근/잡기/1초 유지/시간 부족)
 - [ ] 추론 지연 측정 (표준 과제는 제한 시간이 짧아 지연이 점수에 직접 영향)
+
+**학습 GPU 검토: A5000에서 GR00T 파인튜닝이 가능한가 (11-29)**
+
+출처: positronic [nebius-competition.md](https://github.com/Positronic-Robotics/positronic/blob/main/docs/nebius-competition.md) "Fine-tune GR00T on demonstrations", `positronic/vendors/gr00t/README.md`, `positronic/vendors/gr00t/train.py`, `docker/docker-compose.yml`
+
+크레딧 확인
+
+- 받은 20 크레딧은 **Positronic 플랫폼 크레딧**이라 평가와 실물 로봇에만 쓸 수 있음. Nebius GPU(H100 등) 대여에는 못 씀
+- Nebius GPU 크레딧은 상금과 얼리버드($100, 11-02 종료)로만 지급되므로 우리에게 없음. Nebius H100을 쓰려면 자비 결제 (계정에 카드 등록 필요, Terms 8.4절)
+
+확인한 사실
+
+- 공식 가이드: 기본 배치 64에서 GPU 메모리 약 50GB 필요. H100 80GB 권장, **L40S 48GB로도 부족**. A5000 24GB는 언급 없음
+- `groot-train` 옵션은 `--batch_size`(기본 64), `--learning_rate`, `--num_train_steps`, `--save_steps`, `--num_workers`, `--resume`, `--override_pretraining_statistics`
+- **LoRA, gradient accumulation 옵션은 래퍼에 없음.** NVIDIA `launch_finetune.py`에 있는지는 미확인
+- 래퍼가 `--num_gpus 1`을 고정 → **A5000 2장을 같이 쓰려면 `train.py` 수정 필요**
+- `--resume=True`로 이어서 학습 가능 (클라우드로 옮겨 이어 가기도 가능)
+- 체크포인트 1개 약 24GB (optimizer 상태 약 12GB 포함). `save_steps`를 너무 작게 잡지 말 것
+- 배치를 줄이면 24GB에 들어갈지는 문서로 판단 불가 (가중치와 optimizer 고정 메모리 크기를 모름) → **직접 시험**
+
+A5000 시험 절차 (30분~1시간, 예제 시연 10개로 파이프라인과 메모리만 확인. 성능 향상은 기대하지 않음)
+
+```bash
+# positronic 소스에서: 변환
+uv run --extra lerobot_0_3_3 python -m positronic.vendors.lerobot_0_3_3.to_lerobot convert \
+  --dataset=@positronic.cfg.ds.transform \
+  --dataset.base=@positronic.cfg.ds.sim.molmo_pick_demos \
+  '--dataset.transforms=["@positronic.vendors.gr00t.recipes.droid_molmo"]' \
+  --output_dir=$HOME/groot-data/datasets/molmo_pick_demos
+
+# 예제 이미지에서 가중치 복사 (HF 토큰 불필요)
+mkdir -p ~/.cache/huggingface
+cid=$(docker create positro/gr00t-n17-droid:latest)
+docker cp "$cid":/opt/hf/. ~/.cache/huggingface/ && docker rm "$cid"
+
+# positronic/docker 에서: GPU 1장, 배치 16, 짧게
+cd positronic/docker
+docker compose run --rm -v "$HOME/groot-data:/data" \
+  -e CUDA_VISIBLE_DEVICES=1 \
+  -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e GROOT_PATCH_MISTRAL=1 -e WANDB_MODE=offline \
+  groot-train \
+  --input_path=/data/datasets/molmo_pick_demos --output_path=/data/checkpoints \
+  --exp_name=a5000_bs16 --batch_size=16 \
+  --learning_rate=2e-5 --num_train_steps=200 --save_steps=200
+# 다른 터미널: watch -n 2 nvidia-smi
+```
+
+- 로컬 평가가 정책 서버로 GPU 0을 쓰므로 학습 시험은 GPU 1(`CUDA_VISIBLE_DEVICES=1`)로 잡음. compose의 GPU 설정 안에서 이 변수가 그대로 먹히는지는 미확인. 다른 GPU에 메모리가 잡히면 기록
+
+결과별 판단
+
+| 결과 | 판단 |
+|---|---|
+| 배치 16이 20GB 이하로 돎 | 배치 32도 시도. A5000 학습 가능 |
+| 배치 16에서 OOM | 8, 4로 축소. 4에서도 OOM이면 A5000 불가 → 클라우드 |
+| 배치 4~8에서만 돎 | 학습은 되지만 작은 배치로 불안정할 수 있음. 학습률을 낮추거나 본 학습만 클라우드 |
+
+학습 시험 결과 (기록용)
+
+| 항목 | 값 |
+|---|---|
+| 배치 크기 | |
+| 최대 GPU 메모리 | |
+| 스텝당 시간 | |
+| 200스텝 체크포인트로 이미지 빌드, `test_policy_image.sh --gpu` | |
+
+권장 분업
+
+- **A5000 서버:** 로컬 평가, 시연 데이터 생성, 학습 파이프라인 검증, 이미지 빌드와 제출
+- **본 학습:** A5000으로 부족하면 Nebius H100(또는 L40S + 작은 배치) 몇 시간 단위 대여, 또는 유료 Colab A100 80GB. 다 쓴 Nebius VM은 반드시 삭제
+- Colab은 Docker를 못 돌리므로 로컬 평가와 이미지 빌드에는 쓸 수 없음. 학습에만 쓸 수 있고, 세션 끊김에 대비해 Google Drive에 체크포인트를 저장하고 `--resume`으로 이어서 학습
+
+**다음 할 일 (학습 관련)**
+
+- [ ] A5000 배치 16 학습 시험, 위 표 기록
+- [ ] 결과에 따라 학습 GPU 확정 (A5000 / Nebius / Colab)
 
 ---
 
