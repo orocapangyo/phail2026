@@ -357,14 +357,52 @@ docker compose run --rm -v "$HOME/groot-data:/data" \
 | 배치 16에서 OOM | 8, 4로 축소. 4에서도 OOM이면 A5000 불가 → 클라우드 |
 | 배치 4~8에서만 돎 | 학습은 되지만 작은 배치로 불안정할 수 있음. 학습률을 낮추거나 본 학습만 클라우드 |
 
-학습 시험 결과 (기록용)
+학습 시험 결과 (2026-11-29 실행 완료)
 
-| 항목 | 값 |
-|---|---|
-| 배치 크기 | |
-| 최대 GPU 메모리 | |
-| 스텝당 시간 | |
-| 200스텝 체크포인트로 이미지 빌드, `test_policy_image.sh --gpu` | |
+**결론: 단일 A5000 24GB로는 GR00T N1.7 파인튜닝 불가. bf16·gradient checkpointing 패치를 적용해도 OOM. → 본 학습은 클라우드(H100 80GB)로 확정.**
+
+파이프라인은 끝까지 검증됨(데이터 변환 → 가중치 → 이미지 → venv → 모델 로드 → 학습 스텝 진입). 실패 지점은 항상 **첫 optimizer step 전후의 CUDA OOM**이며, 설정과 무관하게 peak가 카드 한계(24.56GB)를 꽉 채운다.
+
+| 실험 | 배치 | 설정 | peak GPU 메모리 | 결과 |
+|---|---|---|---|---|
+| bs16 | 16 | 기본(fp32) | — (OOM, 22.28GB alloc) | OOM @ optimizer.step |
+| bs8 | 8 | fp32 + expandable_segments | 24.1GB | OOM @ step |
+| bs4 | 4 | fp32 + expandable_segments | — (OOM, 22.90GB alloc) | OOM @ step |
+| bs8_bf16 | 8 | **load_bf16=True** 패치 | 24.1GB | OOM @ step (22.87GB) |
+| bs8_bf16_gc | 8 | bf16 + **gradient_checkpointing=True** 패치 | 24.1GB | OOM @ step (22.87GB) |
+
+- **스텝당 시간: 측정 불가** (어느 설정도 첫 optimizer step을 통과하지 못함).
+- **배치 16→8→4 모두 ~22.9GB에서 OOM.** peak가 배치에 거의 무관 → 메모리 지배 요인이 활성값이 아니라 **모델 상주(2B Cosmos backbone + diffusion 헤드)**. 기본 설정도 이미 `tune_llm=False, tune_visual=False`(projector+diffusion 헤드만 학습)인데도 부족.
+- **bf16·gc 패치 효과 거의 없음** (24107 → 24085 MiB, ~22MiB 감소). 패치가 컨테이너에 반영된 것은 확인함(bind-mount로 `grep`). `backbone_trainable_params_fp32=True` 등으로 bf16 이득이 상쇄된 것으로 보임.
+- NVIDIA 공식 가이드와 일치(배치 64 기준 ~50GB, L40S 48GB도 부족). 단일 24GB는 구조적으로 불가.
+- A5000 2장을 합쳐도 래퍼가 `--num_gpus 1` 고정이고 FSDP/모델 병렬 설정이 없어 즉시 활용 불가. 각 장 24GB로는 >24GB 작업세트를 샤딩 없이 못 담음.
+
+**실행 중 발견한 이미지 버그와 우회 (재현용)**
+
+1. **compose `groot-train`의 `uv run`이 dev 그룹을 기본 설치** → dev가 `positronic[scenes]`(robosuite→pynput→evdev)를 끌어오고, **evdev 1.9.3가 이미지의 구버전 커널 헤더로 컴파일 실패**(`KEY_LINK_PHONE` 미정의)로 학습이 시작도 못 함. 학습엔 scenes 불필요.
+   - **우회**: entrypoint를 `uv`로 덮어써 `--no-dev` 추가:
+     ```bash
+     docker compose run --rm --entrypoint uv ... groot-train \
+       run --no-dev --python 3.12 python -m positronic.vendors.gr00t.train <args>
+     ```
+   - 실제 GR00T 학습은 이미지 내장 `/opt/gr00t-venv`로 돌고, `uv run` venv는 얇은 오케스트레이션(train.py)용이라 dev/scenes 없이도 동작.
+2. **메모리 패치(참고)**: `/gr00t/gr00t/experiment/launch_finetune.py:120`의 `config.model.load_bf16 = False`와 `config.training.gradient_checkpointing`(기본 False)을 bind-mount로 덮어 True로 바꿔 시험함. → 효과 없었음(위 표).
+
+재현 명령(마지막 패치본):
+```bash
+cd ~/git/positronic/docker
+docker compose run --rm --entrypoint uv \
+  -v "$HOME/groot-data:/data" \
+  -v "$HOME/groot-data/patch/launch_finetune.py:/gr00t/gr00t/experiment/launch_finetune.py:ro" \
+  -e CUDA_VISIBLE_DEVICES=1 -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+  -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e GROOT_PATCH_MISTRAL=1 -e WANDB_MODE=offline \
+  groot-train \
+  run --no-dev --python 3.12 python -m positronic.vendors.gr00t.train \
+  --input_path=/data/datasets/molmo_pick_demos --output_path=/data/checkpoints \
+  --exp_name=<name> --batch_size=8 --learning_rate=2e-5 --num_train_steps=200 --save_steps=200
+```
+
+환경 준비 상태(이 서버): 변환 데이터 `~/groot-data/datasets/molmo_pick_demos`(10 에피소드), GR00T 가중치 `~/.cache/huggingface`(11GB), 학습 이미지 `positro/gr00t:latest`(26GB), 패치 파일 `~/groot-data/patch/launch_finetune.py` 모두 준비됨.
 
 권장 분업
 
@@ -374,8 +412,10 @@ docker compose run --rm -v "$HOME/groot-data:/data" \
 
 **다음 할 일 (학습 관련)**
 
-- [ ] A5000 배치 16 학습 시험, 위 표 기록
-- [ ] 결과에 따라 학습 GPU 확정 (A5000 / Nebius / Colab)
+- [x] A5000 배치 16 학습 시험, 위 표 기록 (bs16/8/4 + bf16/gc 패치까지 전부 OOM)
+- [x] 결과에 따라 학습 GPU 확정 → **단일 A5000 불가, 본 학습은 클라우드 H100 80GB**
+- [ ] 클라우드 선택·결제 결정 (Nebius H100 자비 결제 / 유료 Colab A100·H100 / Runpod·Vast 등). Nebius GPU 크레딧은 우리에게 없음(상금·얼리버드만 지급, 얼리버드는 11-02 종료)
+- [ ] 클라우드에서 molmo_pick_demos 소규모 학습 → 체크포인트 → 로컬 A5000에서 이미지 빌드·`test_policy_image.sh --gpu` → 제출. (출발 모델 결정은 11-29 「결정: 출발 모델 = MolmoAct2」 참고 — GR00T는 파인튜닝 절차가 공식화돼 있어 학습 파이프라인 검증용으로 먼저 돌림)
 
 ---
 
