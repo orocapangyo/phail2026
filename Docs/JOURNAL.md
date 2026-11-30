@@ -758,3 +758,21 @@ docker compose run --rm \
 - **한계:** 로컬 20개 평가는 노이즈가 커 추론 튜닝의 작은 개선을 신뢰성 있게 못 가림. 지연도 로컬에서 깔끔히 못 재. 신뢰성 있는 튜닝엔 (a) 보드 제출(실점수+실지연 동시 측정, 하루 2회), 또는 (b) 20 크레딧으로 더 큰 sim 평가 필요.
 - **제출한 것 없음.** 기본 num_steps=10은 보드 검증됨(기존 35.1%). num_steps=20은 로컬 개선이 노이즈 범위이고 보드 지연 미확인이라 신중.
 - **다음 판단 필요:** num_steps=20을 보드에 1회 제출해 실점수·실지연을 직접 측정할지(타임아웃이면 무득점이나 최종 후보로 안 삼으면 손실 제한), 아니면 크레딧으로 더 큰 평가를 먼저 돌릴지.
+
+**보드 제출: MolmoAct2 num_steps=20 (2026-11-30)**
+
+사용자 승인으로 num_steps=20을 보드 1회 제출(로컬 20개 노이즈+지연을 보드 실측으로 해소 목적).
+
+| 항목 | 값 |
+|---|---|
+| 베이스 | `positro/molmoact2-droid:latest` (droid_3cam, allenai/MolmoAct2-DROID) |
+| 변경 | `CMD ["--model.num_steps=20"]` (기본 10→20). entrypoint 배열 끝 `"--"`가 sh -c의 $0라 CMD가 "$@"로 정상 전달됨(프로세스 cmdline으로 검증) |
+| 이미지 | `robertchoi0631/molmoact2-droid-steps20:v1` |
+| digest | `sha256:8c966ad23b5b075a60f525bdfda7886ba09e7f6828422bcbb4971d5d528f0d56` |
+| transaction key / submission id | `molmoact2-steps20-v1` / `20de0cdcdbe06963` |
+| 제출 시각 | 2026-11-30 ~05:30 UTC (오늘 쿼터 2회 중 1회 사용) |
+| 상태 | **pending (채점 대기)** |
+| 로컬 strict 20개 | 0.300 (6/20) vs 기본 0.200 (4/20) — 노이즈 범위 |
+
+- 확인 포인트: (1) Total이 기존 MolmoAct2 35.1%를 넘는가, (2) MolmoSpaces(우리 강점)가 39%에서 오르는가, (3) **15초 타임아웃으로 무득점 나는가**(num_steps 2배의 보드 지연 검증). 채점 완료 후 기록.
+- `positronic eval status --id=20de0cdcdbe06963`로 상태 확인(API 키는 `.env`에서 로드).
