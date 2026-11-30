@@ -172,7 +172,7 @@ CACHE_ROOT=$HOME/openpi-cacheroot docker compose run --rm \
 | **num_steps=20** | **0.300 (6/20)** |
 | flip_grip=true | 0.000 (0/20) |
 
-- **주의:** 같은 기본 설정이 11-29 로컬 strict(v2 `fcec6e5`)에서는 0.400 (8/20)이었다. 같은 이미지·같은 평가에서 4건 차이 = 로컬 20개의 노이즈 크기.
+- **주의:** 같은 기본 설정이 11-29 로컬 strict(v2 `fcec6e5`)에서는 0.400 (8/20)이었다. 동일 기본 설정의 두 실행에서 성공 건수가 4건 달랐다.
 - **flip_grip=true는 역효과** (0/20). 쿼리 적용은 서버 로그로 확인(`?codec.flip_grip=true`). → **기본 그립 convention이 이미 맞음**, README의 "#456 sim grips backwards"는 이 평가엔 해당 없음. flip_grip 레버 제외.
 - **num_steps=20은 +2 에피소드**(4→6/20)이나 **20개 기준 ±10%p 노이즈 범위**라 확정 불가. 또한 추론 연산 ~2배 → 보드(RTX PRO 6000 MIG 1/4, 더 느림)에서 15초 제한 초과 위험. **로컬 지연 측정 실패**: `--timing`은 호스트 positronic 툴에 `telemetry` extra가 없어 미동작.
 - **한계:** 로컬 20개 평가는 노이즈가 커 추론 튜닝의 작은 개선을 신뢰성 있게 못 가림. 지연도 로컬에서 깔끔히 못 재. 신뢰성 있는 튜닝엔 (a) 보드 제출(실점수+실지연 동시 측정, 하루 2회), 또는 (b) 20 크레딧으로 더 큰 sim 평가 필요.
@@ -256,9 +256,9 @@ submission 20de0cdcdbe06963의 molmo.stage_2 result.json(per_task) + policy.log 
 
 - **하드 타임아웃 아님:** policy.log에 timeout/terminate 에러 0건, 제출이 `finished`(종료 아님). 즉 **단일 호출 15초 제한은 안 넘김**(넘었으면 전체 무득점 종료됐을 것).
 - **과제유형별 (molmo.stage_2 = 3/50):** 집어서 놓기(Pick&Place) 계열 **0/24 전멸**(DroidMini 0/9, Hard 0/9, Color 0/3, NextTo 0/3), 단순 집기 ~1~2/18, 열기/닫기 ~2/8.
-- **차등 붕괴가 핵심 단서:** 균일한 품질 저하라면 전 과제가 비례해 떨어져야 하는데, **시간 많이 드는 다단계 과제(집어서 놓기)만 전멸**하고 단순 과제는 일부 생존. 이는 **"추론 중 시뮬 시간 경과" 소프트 패널티**의 특징 — num_steps 2배로 추론이 느려져, 짧은 제한시간(20~45초)에 pick→place 2단계를 끝내야 하는 과제가 시간 부족으로 실패. RoboLab/lab_v5는 시간 여유가 커 품질 향상 이득(+)만 드러남.
-- **결론:** num_steps=20이 기본(10)보다 Total 낮은 이유 = **하드 타임아웃이 아니라, 느린 추론이 시간제한 다단계 MolmoSpaces 과제(집어서 놓기 24개)를 시간 부족으로 실패시킴.** (품질 저하도 일부 기여 가능하나, 차등 붕괴 패턴은 시간 메커니즘을 강하게 시사.)
-- 미확정: 에피소드별 horizon 소진 데이터(S3)는 미다운로드라 시간 100% 단정은 유보. 2차 num_steps=5(더 빠름)가 집어서 놓기를 회복하면 시간 가설이 확증됨.
+- num_steps=20에서는 집어서 놓기 24건이 모두 실패했고 단순 과제 일부는 성공했다. 짧은 제한 시간(20~45초)이 다단계 과제에 영향을 주었을 가능성이 있다.
+- num_steps를 바꾸면 추론 시간과 정책이 출력하는 행동이 함께 달라진다. 두 효과를 구분하려면 동일한 정책 출력 조건에서 지연만 바꾼 대조 실험이 필요하다.
+- 이 분석에서는 에피소드별 제한 시간 소진 기록(S3)을 확인하지 않았다.
 
 **보드 채점 결과: MolmoAct2 num_steps=5 (2026-11-30, submission 5809af64ff081c89) — 팀 최고 38.6%**
 
@@ -275,7 +275,7 @@ submission 20de0cdcdbe06963의 molmo.stage_2 result.json(per_task) + policy.log 
 | **Total** | **38.6%** | 35.1% | 33.8% |
 
 - **팀 최고 점수: Total 38.6%** — 기존 최고(MolmoAct2 기본 35.1%) 대비 **+3.5%p**, 최고 베이스라인 π0.5 39.2%에 근접. 모든 예제 모델(π0.5 34.9, MolmoAct2 35.1, GR00T 29.1)을 상회.
-- **시간 가설 지지(num_steps=20 악화 원인):** num_steps=5 molmo.stage_2의 **집어서 놓기 0/24(20때) → 5/24 회복**(Pick&Place DroidMini 2/9, Hard 2/9, NextTo 1/3). molmo.stage_2 합계 3/50→10/50. 빠른 추론이 시간제한 다단계 과제를 회복시킴 → num_steps=20의 악화는 "추론 중 시뮬 시간 경과" 패널티로 설명된다.
+- **집어서 놓기**는 num_steps=20에서 0/24, num_steps=5에서 5/24였다(Pick&Place DroidMini 2/9, Hard 2/9, NextTo 1/3). molmo.stage_2 전체 성공은 3/50에서 10/50으로 늘었다. 이 차이는 시간 부족 가설과 일치하며, 추론 지연의 기여도는 미확인이다.
 - **주의(노이즈):** 기본(10) 대비 +3.5%p는 11-29에 정한 두 제출 차이 표준오차(약 ±4.5%p) 안이다. molmo.stage_2는 기본보다 오르지 않았고(11/50 → 10/50), 상승분은 전부 RoboLab(31.2 → 38.2, num_steps에 비단조)에서 나왔다. "5가 10보다 낫다"는 미확정이며, 같은 이미지 재제출로 분산 확인이 필요하다.
 - **MolmoSpaces는 기본과 동급 유지(39.0%)**, RoboLab은 오히려 상승(31.2→38.2). num_steps를 10→5로 낮춰도 MolmoSpaces 품질 손실 없이 RoboLab이 올라 Total 순증.
 - RoboLab이 5·20 둘 다 10보다 높음(38.2/37.2 vs 31.2) — 비단조. 기본 10의 RoboLab 측정이 약했거나 비단조 관계. 추가 확인 여지(예: num_steps=3·7 비교).
@@ -347,7 +347,7 @@ OPG **22위 / 59팀, Total 0.386** (MolmoSpaces 0.390 / RoboLab 0.383). num_step
 MolmoSpaces 내장 데이터 생성 파이프라인을 소량 실행 → **성공**.
 
 - 실행: `FrankaPickDroidDataGenConfig`(오라클 `PickPlannerPolicy`), house_inds=[0,1,2], samples_per_house=4, `save_lerobot=True`, `end_on_success=True`. molmo venv python + `MLSPACES_ASSETS_DIR`+`MUJOCO_GL=egl`. 런처 `~/demo_gen/run_pick_datagen.py`.
-- **결과: 성공 8/8 (100%)** *(확인 필요: 설정상 house 3개 × 4 = 12개인데 분모가 8. `end_on_success`로 실패가 기록에서 빠졌는지 확인)*, 에피소드당 ~3-4초(일부 22초). 다양한 물체(atomizer, boiler, tennisracket…)·하우스·시작자세 자동 무작위화. Warp(NVIDIA 모션플래너) CUDA 사용, cuRobo 불필요.
+- **결과: 성공 8/8 (100%)** — 집 3곳 중 house 2는 유효한 과제를 생성하지 못해 건너뛰었고, 나머지 두 곳에서 각 4건을 실행했다. 에피소드당 ~3-4초(일부 22초). 다양한 물체(atomizer, boiler, tennisracket…)·하우스·시작자세 자동 무작위화. Warp(NVIDIA 모션플래너) CUDA 사용, cuRobo 불필요.
 - **출력: LeRobot 포맷 직접 생성**(`house_N/lerobot_batch_1_of_1/{data,videos,meta}`) + HDF5 + mp4. 변환 재롤아웃 불필요.
 - **데이터 병목 해소:** 이제 성공·다양 집기 시연을 **무제한 생성 가능**. 획기적 상승(파인튜닝)의 핵심 재료 확보.
 
@@ -364,9 +364,9 @@ MolmoSpaces 내장 데이터 생성 파이프라인을 소량 실행 → **성�
 
 datagen 대량 생성 → 변환 → stats → 학습까지 연결(로컬 평가 완주 목표).
 
-- **대량 생성**: `FrankaPickDroidDataGenConfig`, num_workers=4(main 가드 필수), house_inds=range(0,50)×samples_per_house=4 → **186 성공 / 236 (79%)** *(확인 필요: 설정상 50 × 4 = 200개와 분모 불일치)*, 다양한 물체 38종. `~/demo_gen/pick_big`. (멀티프로세싱은 `if __name__=='__main__':` 가드 없으면 forkserver 재귀 실패.)
-- **변환기** `~/demo_gen/convert_datagen_to_openpi.py`: house별 lerobot 병합 + 카메라 키 리네임(`exo_camera_1`→`observation.images.side`, `wrist_camera`→`left`) + **state 9→8**(arm7+grip0, 중복 grip1 제거) + **action 그립 255→{0,1}**. openpi `LeRobotPositronicDataConfig`가 기대하는 키(`observation.images.side/left`, `observation.state`, `action`, task)와 정합. → 186 ep, 10553 프레임. *(확인 필요: 서빙 시 시뮬 그립 상태는 `qpos[0] / 0.824033`로 0~1 정규화된다(positronic `simulator/molmo_spaces/mapping.py` `normalize_grip_qpos`). 변환기가 raw qpos(0~0.824)를 그대로 넣었다면 학습·서빙 스케일이 다르다)*
-- **서빙 코덱 정합**: openpi 서버 `joints_traj` 서브커맨드가 우리 체크포인트 서빙(관절7+그립1 상태, 절대관절+이진그립 액션). datagen(관절 액션)과 일치.
+- **대량 생성**: `FrankaPickDroidDataGenConfig`, num_workers=4(main 가드 필수), house_inds=range(0,50)×samples_per_house=4 → 수집 목표 200개. 로그에 집계된 rollout 236건 중 **186건 성공(78.8%)**, 다양한 물체 38종. `~/demo_gen/pick_big`. (멀티프로세싱은 `if __name__=='__main__':` 가드 없으면 forkserver 재귀 실패.)
+- **변환기** `~/demo_gen/convert_datagen_to_openpi.py`: house별 lerobot 병합 + 카메라 키 리네임(`exo_camera_1`→`observation.images.side`, `wrist_camera`→`left`) + **state 9→8**(arm7+grip0, 중복 grip1 제거) + **action 그립 255→{0,1}**. openpi `LeRobotPositronicDataConfig`가 기대하는 키(`observation.images.side/left`, `observation.state`, `action`, task)와 정합. → 186 ep, 10553 프레임.
+- **서빙 코덱** `joints_traj`는 관절 7개와 그립 1개를 상태로 받고 절대 관절과 이진 그립 명령을 출력한다. 상태 차원은 학습 데이터와 일치한다. 다만 변환기는 원시 그립 위치를 그대로 저장하고, 서빙의 `normalize_grip_qpos`는 같은 위치를 0.824033으로 나눈 뒤 [0, 1]로 제한한다. 이 스케일 차이가 집기 성공률에 미치는 영향은 미측정이다.
 - **stats 패치**: lerobot 비디오 타임스탬프 tolerance(기본 1e-4)를 fps 15.1515 누적 반올림이 초과 → `data_loader.py`의 `LeRobotDataset(..., tolerance_s=1.0)` bind-mount 패치(`~/openpi-data/patch/data_loader.py`). stats·학습 공통. *(주의: 1.0초는 영상·state 최대 약 15프레임 어긋남을 허용한다. 1프레임 절반(≈0.033초) 수준이나 fps 메타데이터 수정이 안전)*
 - **학습 중(진행)**: `datagen_pick_v1`, batch 8, 3000스텝, peak_lr 기본. ~2.5 s/it.
 - **다음**: 완료 후 `openpi-server joints_traj`로 서빙 → 로컬 strict 평가(집기)로 datagen 파인튜닝 효과 확인(기존 π0.5 0/20, MolmoAct2 baseline 4/20 대비).
@@ -427,7 +427,7 @@ datagen 대량 생성 → 변환 → stats → 학습까지 연결(로컬 평가
 **다음 할 일**
 
 - [x] 채점 완료 후 MolmoSpaces/RoboLab/Total을 위 표와 baseline 비교표에 기록
-- [x] π0.5 vs GR00T 중 어느 쪽을 파인튜닝 출발점으로 삼을지 결정 → 11-29 「결정: 출발 모델 = MolmoAct2」 (이후 변경은 11-30 참조)
+- [x] π0.5 vs GR00T 중 어느 쪽을 파인튜닝 출발점으로 삼을지 결정 → 11-30 「학습 대상 모델 변경: MolmoAct2 → π0.5 (openpi)」에서 π0.5로 확정.
 
 **주최측 공지 (이메일 수신, 11-29)**
 
