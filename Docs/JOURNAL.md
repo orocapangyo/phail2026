@@ -938,3 +938,14 @@ MolmoSpaces 내장 데이터 생성 파이프라인을 소량 실행 → **성�
 - [ ] 대량 생성(수백~수천, num_workers↑로 가속) — pick + pick-and-place
 - [ ] 포맷 매핑/학습 경로 확정(GR00T 관절 or openpi droid_jointpos) → 파인튜닝
 - [ ] 로컬 strict 평가 → 개선 확인 → 보드
+
+### 로컬 테스트 완주 진행 — datagen 데이터로 π0.5 파인튜닝 (2026-11-30)
+
+datagen 대량 생성 → 변환 → stats → 학습까지 연결(로컬 평가 완주 목표).
+
+- **대량 생성**: `FrankaPickDroidDataGenConfig`, num_workers=4(main 가드 필수), house_inds=range(0,50)×samples_per_house=4 → **186 성공 / 236 (79%)**, 다양한 물체 38종. `~/demo_gen/pick_big`. (멀티프로세싱은 `if __name__=='__main__':` 가드 없으면 forkserver 재귀 실패.)
+- **변환기** `~/demo_gen/convert_datagen_to_openpi.py`: house별 lerobot 병합 + 카메라 키 리네임(`exo_camera_1`→`observation.images.side`, `wrist_camera`→`left`) + **state 9→8**(arm7+grip0, 중복 grip1 제거) + **action 그립 255→{0,1}**. openpi `LeRobotPositronicDataConfig`가 기대하는 키(`observation.images.side/left`, `observation.state`, `action`, task)와 정합. → 186 ep, 10553 프레임.
+- **서빙 코덱 정합**: openpi 서버 `joints_traj` 서브커맨드가 우리 체크포인트 서빙(관절7+그립1 상태, 절대관절+이진그립 액션). datagen(관절 액션)과 일치.
+- **stats 패치**: lerobot 비디오 타임스탬프 tolerance(기본 1e-4)를 fps 15.1515 누적 반올림이 초과 → `data_loader.py`의 `LeRobotDataset(..., tolerance_s=1.0)` bind-mount 패치(`~/openpi-data/patch/data_loader.py`). stats·학습 공통.
+- **학습 중(진행)**: `datagen_pick_v1`, batch 8, 3000스텝, peak_lr 기본. ~2.5 s/it.
+- **다음**: 완료 후 `openpi-server joints_traj`로 서빙 → 로컬 strict 평가(집기)로 datagen 파인튜닝 효과 확인(기존 π0.5 0/20, MolmoAct2 baseline 4/20 대비).
