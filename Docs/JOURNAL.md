@@ -812,3 +812,20 @@ docker compose run --rm \
 - **유력 원인 = "추론 중 시뮬 시간 경과" 속도 패널티.** MolmoSpaces 표준 과제는 제한시간이 짧은데(20~45초) num_steps 2배로 추론이 느려져 시간 내 동작 수가 줄어 표준 픽이 급감(0.22→0.06). RoboLab/lab은 시간 여유가 커 품질 향상(더 많은 denoising)의 이득이 드러남.
 - **로컬 strict(20개)는 오도:** 로컬은 num_steps=20을 0.300>0.200으로 더 좋게 봤으나, 보드 풀해상도 molmo.stage_2는 반대로 급감. **로컬 20개는 보드 예측에 신뢰 불가** 재확인.
 - **추론: 시간제한 표준 과제엔 num_steps를 낮춰 더 빠르게(예 5)** 하면 MolmoSpaces가 오를 수 있음(반대 방향). 단 너무 낮으면 액션 품질 저하 위험. RoboLab과 trade-off.
+
+**보드 제출(2차): MolmoAct2 num_steps=5 (2026-11-30)**
+
+num_steps=20 결과(속도 패널티로 MolmoSpaces 표준픽 급감)의 역가설 검증: num_steps를 낮춰 더 빠르게 하면 시간제한 표준 픽이 더 성공해 MolmoSpaces↑ 기대.
+
+| 항목 | 값 |
+|---|---|
+| 변경 | `CMD ["--model.num_steps=5"]` (기본 10→5, 2배 빠름) |
+| 이미지 | `robertchoi0631/molmoact2-droid-steps5:v1` |
+| digest | `sha256:c996c7b59becc5e75c012b0992a13cf0eed5e3b999f0f6f99676c210879860b9` |
+| transaction key / submission id | `molmoact2-steps5-v1` / `5809af64ff081c89` |
+| 제출 | 2026-11-30 ~07:50 UTC (오늘 쿼터 2/2 소진) |
+| 상태 | pending |
+| 가설 | MolmoSpaces(특히 표준 stage_2 0.22→↑) 상승 → Total > 35.1%? 리스크: 너무 적은 denoising이 액션 품질 저하 → RoboLab trade-off |
+
+- 확인 포인트: molmo.stage_2가 0.22에서 오르는가, Total이 기본 35.1%를 넘는가. 채점 후 기록.
+- **결선 관리 메모:** 현재 최신 채점 제출이 num_steps=20(33.8%). 마감(12-13) 전 최선본을 마지막으로 재제출 필요.
