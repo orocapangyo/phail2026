@@ -900,3 +900,23 @@ OPG **22위 / 59팀, Total 0.386** (MolmoSpaces 0.390 / RoboLab 0.383). num_step
 **계획(단계적):** ① 어댑터 수정(물체 포즈 노출) + top-down 집기 스크립트 → ② 가장 단순 과제(FrankaPickDroidMiniBench)로 1일 PoC, 시간당 성공 시연 수 측정 → ③ 되면 확장·파인튜닝(GR00T 2×A5000/π0.5), 안 되면 추론 튜닝으로 20위권 유지.
 
 **관련 파일:** `positronic/simulator/molmo_spaces/{adapter,env}.py`, `positronic/policy/{base,harness}.py`, `positronic/cfg/eval/sim/molmo.py`(`pick_mini_collect`), `positronic/drivers/roboarm/ik.py`.
+
+### 시연 생성 — MolmoSpaces에 오라클 솔버+데이터생성 파이프라인 내장 발견 (2026-11-30, 중대)
+
+인프로세스 구동 조사 중 **MolmoSpaces 패키지(`~/.cache/positronic/molmospaces/src`)가 오라클 솔버와 완전한 데이터 생성 파이프라인을 이미 내장**함을 발견. 처음부터 작성 불필요.
+
+**발견:**
+- **오라클 솔버 정책** (`molmo_spaces/policy/solvers/object_manipulation/`): `PickPlannerPolicy`, `PickAndPlacePlannerPolicy`, `PickAndPlaceNextToPlannerPolicy`, `PickAndPlaceColorPlannerPolicy` + cuRobo판. 이들이 **privileged 물체 포즈 + 사전계산 grasp 라이브러리**로 집기/놓기를 계획.
+- `PickPlannerPolicy`: `get_pickup_grasps(obj, grasp_libraries)` + `select_grasp_pose(obj.pose)` → pregrasp→grasp→lift 궤적. **base 계보에 cuRobo import 없음 → cuRobo 불필요**(비-cuRobo 솔버).
+- **grasp 라이브러리 자산 보유**: `~/molmospaces/assets/grasps`.
+- **데이터 생성 파이프라인**: `molmo_spaces/data_generation/{main.py,pipeline.py}` + `config/object_manipulation_datagen_configs.py`(`PickBaseConfig`, `PickTaskSamplerConfig`, `PickPlannerPolicyConfig`). 출력 = **HDF5 궤적**(`trajectories*.h5`, `save_trajectories`).
+- **cuRobo 미설치**: cuRobo 기반 플래너(일부 pick-and-place)는 못 씀. 기본 집기는 비-cuRobo로 가능.
+
+**인프로세스 구동법 확인**: `parity_native.py`처럼 `ensure_molmo_venv()` python + `molmo_subprocess_env()`로 `task=JsonEvalTaskSampler(...).sample_task()` 직접 생성 → `task.env.current_robot.kinematics.ik`, `robot_view.base.pose`, `data.xpos[obj_id]`(물체 월드 포즈) 전부 접근. 프레임: EE는 arm-base, 물체는 월드.
+
+**판정 상향: GOOD (처음 추정 MODERATE/HARD보다 쉬움).** 오라클 솔버+datagen 파이프라인이 존재하므로 **① datagen으로 집기 시연 배치 생성 → ② HDF5→lerobot 변환 → ③ GR00T/π0.5 파인튜닝**이 경로. 남은 미지수: datagen exp_config 셋업, HDF5→lerobot 변환 매핑, pick-and-place의 cuRobo 필요 여부.
+
+**다음 할 일(획기적 상승 경로):**
+- [ ] `data_generation/main.py`를 pick exp_config로 실행해 소량(예 20 에피소드) HDF5 시연 생성 (PoC: 생성 성공률·속도 측정)
+- [ ] HDF5 궤적 포맷 확인 → positronic/lerobot 변환 매핑 작성
+- [ ] 변환 시연으로 파인튜닝(기존 파이프라인) → 로컬 strict → 보드
