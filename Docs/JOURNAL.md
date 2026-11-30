@@ -788,3 +788,27 @@ docker compose run --rm \
 
 - `horizon_sec`(청크 재계획 주기)를 0.5로 줄여 더 자주 재관측하게 했으나 **악화**(0.150). full-chunk 실행이 원 설계대로 나음. num_steps와 직교하는 레버지만 도움 안 됨.
 - **결론: 도움되는 추론 레버는 num_steps뿐.** flip_grip·horizon_sec 모두 역효과. 2차 제출은 num_steps 변형(타임아웃 헷지로 15, 또는 공격적으로 30)이 최선.
+
+**보드 채점 결과: MolmoAct2 num_steps=20 (2026-11-30, submission 20de0cdcdbe06963)**
+
+`finished`, **타임아웃 없음**(molmo.stage_2 50/50, molmo.lab_v5 55/55, robolab.stage_2 50/50, robolab.lab_v5 55/55 전부 채점). [replay](https://app.positronic.ro/v/7d/xs2cKcqqdC0J2mrmlZVCTg/)
+
+| 평가 키 | num_steps=20 | 기본(num_steps=10) |
+|---|---|---|
+| molmo.stage_2 | 0.06 | 0.22 |
+| molmo.lab_v5 | 0.5273 | 0.545 |
+| robolab.stage_2 | 0.2417 | 0.215 |
+| robolab.lab_v5 | 0.4909 | 0.40 |
+| **MolmoSpaces** | **30.5%** | 39.0% |
+| **RoboLab** | **37.2%** | 31.2% |
+| **Total** | **33.8%** | **35.1%** |
+
+집계식: 파트=(stage_2×50+lab_v5×55)/105, Total=(Molmo+Robo)/2.
+
+**해석(중요):**
+- **타임아웃 없음 → num_steps=20도 보드 15초 제한 내.** 지연 여유는 있음.
+- **그러나 Total 33.8% < 기본 35.1% (−1.3%p) — 오히려 악화.** 제출 안 할 후보.
+- **축 맞바꿈:** num_steps=20이 **MolmoSpaces를 크게 떨어뜨리고(39→30.5, 특히 표준 stage_2 0.22→0.06)** RoboLab은 올림(31→37).
+- **유력 원인 = "추론 중 시뮬 시간 경과" 속도 패널티.** MolmoSpaces 표준 과제는 제한시간이 짧은데(20~45초) num_steps 2배로 추론이 느려져 시간 내 동작 수가 줄어 표준 픽이 급감(0.22→0.06). RoboLab/lab은 시간 여유가 커 품질 향상(더 많은 denoising)의 이득이 드러남.
+- **로컬 strict(20개)는 오도:** 로컬은 num_steps=20을 0.300>0.200으로 더 좋게 봤으나, 보드 풀해상도 molmo.stage_2는 반대로 급감. **로컬 20개는 보드 예측에 신뢰 불가** 재확인.
+- **추론: 시간제한 표준 과제엔 num_steps를 낮춰 더 빠르게(예 5)** 하면 MolmoSpaces가 오를 수 있음(반대 방향). 단 너무 낮으면 액션 품질 저하 위험. RoboLab과 trade-off.
