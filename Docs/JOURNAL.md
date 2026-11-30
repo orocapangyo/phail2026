@@ -742,3 +742,19 @@ docker compose run --rm \
 **다음 할 일**
 -
 ```
+
+### MolmoAct2 추론 튜닝 (2026-11-30)
+
+π0.5 파인튜닝 종결 후, 실제 최고 모델 MolmoAct2(보드 35.1%)의 추론 설정을 학습 없이 튜닝. 예제 이미지 `positro/molmoact2-droid:latest`(자체 `.venv`, CACHE_ROOT 불필요)를 GPU0 서빙, 로컬 `molmo.franka_pick_mini_strict`(20개)로 비교. 코덱 파라미터는 `--policy.address.query`로 세션 튜닝(서버 재시작 불필요), `num_steps`는 서버 런치 인자.
+
+| 설정 | 로컬 strict (20개) |
+|---|---|
+| 기본 (num_steps=10, flip_grip=false, droid_3cam) | **0.200 (4/20)** |
+| **num_steps=20** | **0.300 (6/20)** |
+| flip_grip=true | 0.000 (0/20) |
+
+- **flip_grip=true는 역효과** (0/20). 쿼리 적용은 서버 로그로 확인(`?codec.flip_grip=true`). → **기본 그립 convention이 이미 맞음**, README의 "#456 sim grips backwards"는 이 평가엔 해당 없음. flip_grip 레버 제외.
+- **num_steps=20은 +2 에피소드**(4→6/20)이나 **20개 기준 ±10%p 노이즈 범위**라 확정 불가. 또한 추론 연산 ~2배 → 보드(RTX PRO 6000 MIG 1/4, 더 느림)에서 15초 제한 초과 위험. **로컬 지연 측정 실패**: `--timing`은 호스트 positronic 툴에 `telemetry` extra가 없어 미동작.
+- **한계:** 로컬 20개 평가는 노이즈가 커 추론 튜닝의 작은 개선을 신뢰성 있게 못 가림. 지연도 로컬에서 깔끔히 못 재. 신뢰성 있는 튜닝엔 (a) 보드 제출(실점수+실지연 동시 측정, 하루 2회), 또는 (b) 20 크레딧으로 더 큰 sim 평가 필요.
+- **제출한 것 없음.** 기본 num_steps=10은 보드 검증됨(기존 35.1%). num_steps=20은 로컬 개선이 노이즈 범위이고 보드 지연 미확인이라 신중.
+- **다음 판단 필요:** num_steps=20을 보드에 1회 제출해 실점수·실지연을 직접 측정할지(타임아웃이면 무득점이나 최종 후보로 안 삼으면 손실 제한), 아니면 크레딧으로 더 큰 평가를 먼저 돌릴지.
