@@ -776,3 +776,15 @@ docker compose run --rm \
 
 - 확인 포인트: (1) Total이 기존 MolmoAct2 35.1%를 넘는가, (2) MolmoSpaces(우리 강점)가 39%에서 오르는가, (3) **15초 타임아웃으로 무득점 나는가**(num_steps 2배의 보드 지연 검증). 채점 완료 후 기록.
 - `positronic eval status --id=20de0cdcdbe06963`로 상태 확인(API 키는 `.env`에서 로드).
+
+**MolmoAct2 추가 레버 로컬 테스트 (2026-11-30, 2차 제출용 탐색)**
+
+| 설정 | 로컬 strict (20개) | 판정 |
+|---|---|---|
+| num_steps=10 (기본) | 0.200 | 기준 |
+| num_steps=20 | 0.300 | 개선(노이즈 범위), 1차 제출됨 |
+| flip_grip=true | 0.000 | 역효과, 제외 |
+| horizon_sec=0.5 (더 반응적) | 0.150 | 역효과, 제외 |
+
+- `horizon_sec`(청크 재계획 주기)를 0.5로 줄여 더 자주 재관측하게 했으나 **악화**(0.150). full-chunk 실행이 원 설계대로 나음. num_steps와 직교하는 레버지만 도움 안 됨.
+- **결론: 도움되는 추론 레버는 num_steps뿐.** flip_grip·horizon_sec 모두 역효과. 2차 제출은 num_steps 변형(타임아웃 헷지로 15, 또는 공격적으로 30)이 최선.
