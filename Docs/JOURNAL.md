@@ -885,3 +885,18 @@ OPG **22위 / 59팀, Total 0.386** (MolmoSpaces 0.390 / RoboLab 0.383). num_step
 **다음 할 일**
 - [ ] 내일 쿼터로 RoboLab 공략 또는 num_steps 미세조정(3/7). 로컬은 보드 예측 불가이므로 보드로만 판단.
 - [ ] 결선 관리: 현재 최신 채점본=최고(num_steps=5, 38.6%). 마감(12-13) 전 최선본을 마지막 제출로 유지.
+
+### 시연 생성 가능성 조사 (2026-11-30) — 보통 난이도, 어댑터 수정으로 가능
+
+획기적 순위 상승(파인튜닝) 위한 스크립트 전문가 시연 생성 가능성 조사 결과.
+
+**핵심 걸림돌:** MolmoSpaces/RoboLab 시뮬이 ground-truth 물체 포즈를 **정책에 직접 안 줌**(privileged 신호로 기록만, 롤아웃 중 정책은 못 봄). 지시문→대상물체 매핑도 서버측(`cfg.pickup_obj_name`)에만 존재.
+
+**되는 것:** 커스텀 `Policy` 플러그인(`--policy=`), IK 솔버 `DLSIKSolverWithLimits`(`positronic/drivers/roboarm/ik.py:450`), 그리퍼·관절·CartesianDelta 명령, 에피소드 자동 기록(DatasetWriter)→`to_lerobot convert`.
+**막힌 것:** 물체 포즈 런타임 노출(어댑터 수정 필요), 대상물체 식별(서버측 노출 필요), Franka 모션플래너 없음(IK로 수동 작성).
+
+**판정: 보통 난이도.** 우리는 채점이 아니라 **데이터 생성**이므로 로컬 시뮬 코드를 수정해 물체 포즈·대상 식별자를 노출해도 무방 → 걸림돌 우회 가능.
+
+**계획(단계적):** ① 어댑터 수정(물체 포즈 노출) + top-down 집기 스크립트 → ② 가장 단순 과제(FrankaPickDroidMiniBench)로 1일 PoC, 시간당 성공 시연 수 측정 → ③ 되면 확장·파인튜닝(GR00T 2×A5000/π0.5), 안 되면 추론 튜닝으로 20위권 유지.
+
+**관련 파일:** `positronic/simulator/molmo_spaces/{adapter,env}.py`, `positronic/policy/{base,harness}.py`, `positronic/cfg/eval/sim/molmo.py`(`pick_mini_collect`), `positronic/drivers/roboarm/ik.py`.
