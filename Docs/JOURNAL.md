@@ -920,3 +920,21 @@ OPG **22위 / 59팀, Total 0.386** (MolmoSpaces 0.390 / RoboLab 0.383). num_step
 - [ ] `data_generation/main.py`를 pick exp_config로 실행해 소량(예 20 에피소드) HDF5 시연 생성 (PoC: 생성 성공률·속도 측정)
 - [ ] HDF5 궤적 포맷 확인 → positronic/lerobot 변환 매핑 작성
 - [ ] 변환 시연으로 파인튜닝(기존 파이프라인) → 로컬 strict → 보드
+
+### datagen PoC 성공 — 오라클이 100% 성공 집기 시연 생성 (2026-11-30, 돌파)
+
+MolmoSpaces 내장 데이터 생성 파이프라인을 소량 실행 → **성공**.
+
+- 실행: `FrankaPickDroidDataGenConfig`(오라클 `PickPlannerPolicy`), house_inds=[0,1,2], samples_per_house=4, `save_lerobot=True`, `end_on_success=True`. molmo venv python + `MLSPACES_ASSETS_DIR`+`MUJOCO_GL=egl`. 런처 `~/demo_gen/run_pick_datagen.py`.
+- **결과: 성공 8/8 (100%)**, 에피소드당 ~3-4초(일부 22초). 다양한 물체(atomizer, boiler, tennisracket…)·하우스·시작자세 자동 무작위화. Warp(NVIDIA 모션플래너) CUDA 사용, cuRobo 불필요.
+- **출력: LeRobot 포맷 직접 생성**(`house_N/lerobot_batch_1_of_1/{data,videos,meta}`) + HDF5 + mp4. 변환 재롤아웃 불필요.
+- **데이터 병목 해소:** 이제 성공·다양 집기 시연을 **무제한 생성 가능**. 획기적 상승(파인튜닝)의 핵심 재료 확보.
+
+**학습 전 남은 과제(포맷 매핑):** 생성 lerobot은 **관절 공간**(`observation.state`[9]=arm7+grip2, `action`[8]=arm7+grip1, 카메라 `observation.images.wrist_camera`/`exo_camera_1`, fps~15), molmo 자체 레이아웃. positronic openpi convert 포맷(`observation.images.left/side`, EE 포즈)과 키가 달라 **학습 경로 선택·매핑 필요**:
+- 옵션 A: 관절 액션 → **GR00T**(droid_molmo recipe, 관절 기반; 2×A5000 ZeRO-3 검증됨) 또는 **openpi `droid_jointpos`**(RoboLab 리더보드 코덱, 관절).
+- 옵션 B: 오라클 `PickPlannerPolicy`를 **positronic eval 하네스에 `--policy`로 끼워** positronic 포맷으로 기록 → 기존 `to_lerobot convert` 경로 재사용(어댑터에 privileged 노출 필요).
+
+**다음 할 일(로컬 테스트까지):**
+- [ ] 대량 생성(수백~수천, num_workers↑로 가속) — pick + pick-and-place
+- [ ] 포맷 매핑/학습 경로 확정(GR00T 관절 or openpi droid_jointpos) → 파인튜닝
+- [ ] 로컬 strict 평가 → 개선 확인 → 보드
