@@ -949,3 +949,9 @@ datagen 대량 생성 → 변환 → stats → 학습까지 연결(로컬 평가
 - **stats 패치**: lerobot 비디오 타임스탬프 tolerance(기본 1e-4)를 fps 15.1515 누적 반올림이 초과 → `data_loader.py`의 `LeRobotDataset(..., tolerance_s=1.0)` bind-mount 패치(`~/openpi-data/patch/data_loader.py`). stats·학습 공통.
 - **학습 중(진행)**: `datagen_pick_v1`, batch 8, 3000스텝, peak_lr 기본. ~2.5 s/it.
 - **다음**: 완료 후 `openpi-server joints_traj`로 서빙 → 로컬 strict 평가(집기)로 datagen 파인튜닝 효과 확인(기존 π0.5 0/20, MolmoAct2 baseline 4/20 대비).
+
+#### 학습 경과와 로컬 평가 대기 (2026-11-30 22:12 KST)
+
+- `datagen_pick_v1` 학습 로그에서 828/3000스텝(27.6%)을 확인했다. 경과 시간은 33분 32초, 처리 속도는 약 2.4초/스텝, 로그의 예상 잔여 시간은 1시간 28분이었다.
+- 학습 컨테이너의 종료를 기다리는 후속 프로세스를 확인했다. 학습이 정상 종료되면 최종 체크포인트를 `joints_traj`로 서빙하고, 모델 준비를 확인한 뒤 `molmo.franka_pick_mini_strict` 집기 20건을 실행하도록 설정했다.
+- 평가 서버 주소는 `127.0.0.1:8101`, 결과 저장 예정 경로는 `~/evals/datagen_pick_v1/`이다. 기록 시점에는 평가 시작 전으로, 성공률은 미측정이다.
