@@ -106,10 +106,10 @@ Lab 과제는 자체 검사를 쓰며, 검사를 처음 통과하는 스텝에�
 | 이미지 크기 | 압축 50 GB, 압축 해제 55 GB / 파일 330만 개 이하 |
 | 네트워크 | 없음 (warmup 포함 전 구간) |
 | Warmup | 30분 (이미지가 머신에 올라온 뒤 첫 readiness 응답까지) |
-| 추론 1회 | **15초** (한 번이라도 넘기면 제출 전체가 점수 없이 종료) |
+| 추론 1회 | 관측 전송 직전부터 **15초** (한 번이라도 넘기면 제출 전체가 점수 없이 종료) |
 | 세션 시작 | 시뮬레이터당 합계 20분 |
 | 로그 | 마지막 4 MiB만 보관 |
-| 동시 에피소드 | 최대 12개 (각각 별도 WebSocket 세션, 상태는 세션별로 분리해야 함) |
+| 동시 에피소드 | 복제본당 최대 12개. 한 제출의 에피소드가 여러 복제본에 분산되며 서로 다른 제출이 복제본을 공유할 수 있음 |
 
 ---
 
@@ -168,10 +168,12 @@ FLUX 3 Action DROID, Cosmos3-Nano DROID는 약 35 GB GPU 메모리가 필요해 
 - `molmo.franka_pick_mini_strict` (20개) / `molmo.franka_pick_mini_strict_smoke` (5개): 보드와 같은 `strict_v1` 판정. GitHub에서 설치한 positronic 필요 (PyPI 릴리스에는 아직 없음)
 
 ```bash
-positronic eval run --eval=molmo.franka_pick_mini_strict --policy=.remote \
+"$HOME/.local/share/uv/tools/positronic/bin/python" scripts/local_eval.py --eval=molmo.franka_pick_mini_strict --policy=.remote \
   --policy.address.host=localhost --policy.address.port=8000 \
   --output_dir=~/evals/molmo_strict
 ```
+
+시간 제한·시뮬레이터 버전·복제본별 시험과 점수 비교 기준은 [12월 2일 로컬 평가 기준](Docs/2026-12-02-simulator-updates.md)을 따릅니다.
 
 ### 빌드/학습 환경
 

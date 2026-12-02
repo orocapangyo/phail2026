@@ -96,11 +96,12 @@ mkdir -p "$MLSPACES_ASSETS_DIR" "$MLSPACES_CACHE_DIR"
 docker run --rm --gpus all -p 8000:8000 docker.io/<you>/<image>:v1
 curl -X POST http://localhost:8000/api/v1/keepalive     # {"alive_seconds": ...} 확인
 
-# 터미널 2: 보드와 같은 판정으로 평가 (smoke 5개 → 본 평가 20개)
-positronic eval run --eval=molmo.franka_pick_mini_strict_smoke \
+# 터미널 2: 저장소 루트에서 Positronic 설치 환경의 Python으로 실행 (smoke 5개 → 본 평가 20개)
+EVAL_PY="$HOME/.local/share/uv/tools/positronic/bin/python"
+"$EVAL_PY" scripts/local_eval.py --eval=molmo.franka_pick_mini_strict_smoke \
   --policy=.remote --policy.address.host=localhost --policy.address.port=8000 \
   --output_dir=~/evals/strict_smoke
-positronic eval run --eval=molmo.franka_pick_mini_strict \
+"$EVAL_PY" scripts/local_eval.py --eval=molmo.franka_pick_mini_strict \
   --policy=.remote --policy.address.host=localhost --policy.address.port=8000 \
   --output_dir=~/evals/strict
 
@@ -108,7 +109,7 @@ positronic eval run --eval=molmo.franka_pick_mini_strict \
 positronic-dataset-viewer --dataset.path=~/evals/strict --ep_table_cfg=@positronic.cfg.dataset_viewer.eval_table
 ```
 
-마지막 줄의 `score 0.xxx over N episodes`가 점수입니다. 첫 실행은 MolmoSpaces 자원 약 13GB를 내려받습니다.
+호출 제한과 로컬 성적의 비교 범위는 [12월 2일 기준](2026-12-02-simulator-updates.md)을 따릅니다. 마지막 줄의 `score 0.xxx over N episodes`가 점수입니다. 첫 실행은 MolmoSpaces 자원 약 13GB를 내려받습니다.
 
 ## 7. 제출
 
