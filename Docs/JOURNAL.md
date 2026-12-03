@@ -45,6 +45,8 @@
 
 12월 3일 08:17 KST에 `competition.sim_stage_2_v5`로 제출했다. 제출 ID는 **`35e5880f40dc13b4`**다. 이미지는 `docker.io/robertchoi0631/molmoact2-droid-steps5:molmobot-solo47-v1`이고, 제출 시 레지스트리 다이제스트 `sha256:220232df7c251d2ce7dc68f7f66f222a0d28ee0266f0e47d6311938cf39a5f23`로 고정했다. 08:18 KST 조회 기준 대기열 2번째였으며 MolmoSpaces와 RoboLab의 표준·lab 평가 네 건 모두 대기 중이었다.
 
+공식 210회 채점 완료 후 Total은 **19.25%**로 기존 최고 대비 **−19.40%p**였다. MolmoSpaces 표준은 10/50에서 20/50으로 늘었고, 두 lab의 성공 합계는 56/110에서 15/110으로 줄었다. 다음 실험은 MolmoAct2를 기본으로 유지하면서 MolmoBot의 집기·놓기 이득을 보존할 수 있는지 검증한다. [항목별 결과와 다음 연구 계획](stage2-35e5880f40dc13b4.md)
+
 
 ### Devin 제안: 학습 없는 개선 알고리즘 (12-03 검토)
 
