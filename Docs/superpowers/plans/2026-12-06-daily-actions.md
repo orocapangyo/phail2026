@@ -47,9 +47,9 @@
 
 원인 분석은 [연구일지](../../JOURNAL.md)의 「12월 6일 · FLUX 응답 기한 초과 원인 분석」에 있다. 수정 이미지는 시작할 때 알려진 지시문의 텍스트 인코딩을 캐시에 넣는다.
 
-- [ ] **지시문 목록 생성** — 팀 서버에서 공식 Stage 2 리플레이 지시 210개와 `robolab.subset_12` 지시를 모아 `python3 scripts/collect_flux_prompts.py <지시 파일·폴더…>`를 실행한다. 출력된 개수(230개 이하)를 기록하고 `docker/flux-fp8r/prompts.json`을 커밋한다. 빈 목록이면 이미지 빌드가 실패한다.
-- [ ] **이미지 빌드** — GitHub Actions `Build FLUX FP8r policy`를 `variant=sd-fp8r`로 실행하고 빌드 요약의 digest를 기록한다.
-- [ ] **비공개 재현 시험** — `scripts/submit_flux_fp8r.sh sha256:<digest>`로 `robolab.subset_12`에 접수한다. 이 평가는 기존 FLUX가 기한 초과로 실패한 조건이다. 통과 기준은 12/12회 채점, 기한 초과 없음이다. 정책 로그의 `Cached the text context of N prompts` 줄과 `timing.jsonl`의 최대 왕복 시간을 기록한다.
+- [x] **지시문 목록 생성** — 팀 공식 210개 에피소드와 비공개 12과제에서 중복 제거 후 지시문 193개를 저장했다. 커밋 `b15dab7`.
+- [x] **이미지 빌드** — [1스텝 캐시 이미지 빌드](https://github.com/orocapangyo/phail2026/actions/runs/47544349737) 성공. 검증에 사용한 digest는 `sha256:0c4c745622f812a4542cfdf9224185427237b7768929a311bec0eb63d963c04f`다.
+- [ ] **비공개 재현 시험** — 02:03 KST 팀 크레딧으로 `robolab.subset_12` 전체에 접수했다. 실행 ID `434f2411cf300e4f`, 접수 직후 대기 1번, 예약 2.9218크레딧, 가용 잔액 40.6642크레딧. 종료 후 12/12 채점·기한 초과 여부, 캐시 적재 개수와 호출별 최대 지연, 실제 차감액을 기록한다.
 - [ ] **공식 제출** — 재현 시험을 통과하면 09:00 KST 한도 초기화 후 `positronic eval run --eval=competition.sim_stage_2_v5 --policy-image=docker.io/robertchoi0631/molmoact2-droid-steps5@sha256:<digest> --transaction-key=opg-flux-sd-fp8r-prewarm-<digest 앞 12자>`로 접수한다. 제출 ID와 digest를 기록한다.
 - [ ] **복구 판단** — FLUX 공식 Total이 43.33% 미만이거나 무점수가 아니면서 기존 최고보다 낮으면, 같은 날 `7779620e87e38fda`의 digest `sha256:b679f1d95038036bb4ac474d1c3ff677c55f12b3aaa2259938d13696f4dff53a`로 복구 제출한다.
 
