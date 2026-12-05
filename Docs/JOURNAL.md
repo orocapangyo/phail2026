@@ -1427,6 +1427,22 @@ FLUX FP8r는 3차 외부 빌드에 성공해 15:52에 팀 크레딧 평가에 �
 
 팀 크레딧 0.2330을 사용해 기본 24GB에서 녹색 물체 집기를 체크포인트별로 한 번씩 평가했다. 기존 4스텝은 부분 점수 0.5, 1스텝은 0.0이었다. 첫 호출 이후 왕복 지연 중앙값은 각각 1.159초와 0.323초였고, 총 18회 중 15초를 넘긴 호출은 없었다. 다음 검증은 4스텝에서 동시 요청 수를 늘려 대기 시간을 측정하는 것이다. [실행 ID·측정값·정산](flux-latency-review-2026-12-05.md)
 
+### 12월 5일 · OpenPI π0.5 체크포인트 백업 및 복원 검증
+
+비공개 Hugging Face 모델 저장소에 체크포인트 5개를 보존했다. 원본은 총 143개 파일, 44.45 GiB다. 파일 수와 용량은 각 디렉터리에 추가한 검증 목록 `SHA256SUMS`를 제외한 값이다.
+
+| 체크포인트 / 저장 스텝 | 학습 이력과 용도 | 원본 파일 | 크기(GiB) | 복원용 고정 커밋 |
+|---|---|---:|---:|---|
+| `pick_lowlr_v2/699` | 시연 10개로 저학습률 700스텝 학습. 로컬 집기 0/20회 | 27 | 8.89 | [d42c8af0](https://huggingface.co/robert0631/phail2026-openpi-checkpoints/tree/d42c8af08a9707e4bb1685e5fa5dd404e9c8797a/pick_lowlr_v2/699) |
+| `pick_combined_v3/2999` | 시연 224개를 혼합해 3,000스텝 학습. 로컬 집기 0/20회 | 28 | 8.89 | [bb56ffbc](https://huggingface.co/robert0631/phail2026-openpi-checkpoints/tree/bb56ffbcc14dff281b4f85e09b3ac2c8af80d4ca/pick_combined_v3/2999) |
+| `datagen_pick_v1/2999` | 기본 시연으로 3,000스텝 학습. 아래 대조군과 교정 시연 혼합 모델의 공통 출발점 | 28 | 8.89 | [bf1ec6f6](https://huggingface.co/robert0631/phail2026-openpi-checkpoints/tree/bf1ec6f6dbe750888df6b8abfd12669ca2a8a191/datagen_pick_v1/2999) |
+| `recovery_control_v1_200/199` | 오라클 시연 186개로 200스텝 추가 학습한 대조군 | 29 | 8.89 | [e8fc4008](https://huggingface.co/robert0631/phail2026-openpi-checkpoints/tree/e8fc4008559520e72c8b25431c34d50e461db677/recovery_control_v1_200/199) |
+| `recovery_mixed_v1_200/199` | 오라클 시연 186개와 교정 시연 6개로 200스텝 추가 학습. 공식 제출에 사용 | 31 | 8.89 | [84cbabd9](https://huggingface.co/robert0631/phail2026-openpi-checkpoints/tree/84cbabd9a08dcdfa4eefeba771d8c02f89dda044/recovery_mixed_v1_200/199) |
+
+각 백업에는 정책 파라미터(`params/`), 학습 상태(`train_state/`), 정규화 통계 등 에셋(`assets/`), 체크포인트 메타데이터(`_CHECKPOINT_METADATA`)가 들어 있다. 복원할 때는 표의 고정 커밋에서 해당 디렉터리를 내려받고, 그 안에서 `sha256sum --check SHA256SUMS`를 실행한다.
+
+다섯 체크포인트 모두 고정 커밋에서 새 디렉터리로 복원해 원본 파일 전체의 SHA-256 일치를 확인했다. 네트워크를 차단한 A5000에서 `pi05_positronic_lowmem` 설정으로 각 정책을 로딩한 뒤 로컬 원본과 검증용 복사본을 정리했다. 검증 범위는 파일 무결성과 정책 로딩까지이며, 정리 직후 로컬 디스크 여유는 73.15 GiB였다.
+
 ---
 
 ## 기록 양식
