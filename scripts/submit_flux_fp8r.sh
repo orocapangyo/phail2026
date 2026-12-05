@@ -10,7 +10,8 @@ image="docker.io/robertchoi0631/molmoact2-droid-steps5@$1"
 config=$(docker buildx imagetools inspect --format '{{json .Image}}' "$image")
 jq -e '
     .architecture == "amd64" and .os == "linux" and
-    (.config.Cmd | index("--checkpoint=/opt/flux-gd-fp8r") != null) and
+    (.config.Entrypoint | index("flux3_prewarm") != null) and
+    (.config.Cmd | index("--checkpoint=/opt/flux-fp8r") != null) and
     (.config.Cmd | index("--offload_text_encoder=True") != null)
 ' <<< "$config" >/dev/null || { echo "Unexpected FP8r image configuration" >&2; exit 1; }
 
