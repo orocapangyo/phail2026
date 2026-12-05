@@ -10,7 +10,7 @@ This is a **documentation-only** repository for the Physical AI Competition 2026
 |---|---|
 | `README.md` | Full competition overview: schedule, prizes, scoring rules, submission requirements, resource limits, and the 6-step participation guide |
 | `Docs/FAQ.md` | Korean-language FAQ compiled from the official site, Rules, and Get started pages (last synced 2026-11-28) |
-| `Docs/JOURNAL.md` | Team research journal (newest date first) |
+| `Docs/JOURNAL.md` | Team research journal (oldest date first; new dates go just before the record template) |
 | `Docs/STRATEGY.md`, `Docs/SETUP.md`, `Docs/MODELS.md`, `Docs/POSITRONIC.md` | Strategy, GPU server setup, model notes, positronic notes |
 
 ## Competition context
@@ -18,7 +18,7 @@ This is a **documentation-only** repository for the Physical AI Competition 2026
 - Participants submit an **amd64 Docker image** that implements the [Positronic policy API](https://github.com/Positronic-Robotics/positronic) on port 8000.
 - Scoring runs on Nebius GPUs (NVIDIA RTX PRO 6000 MIG slice, 24 GB, Blackwell `sm_120`) — requires PyTorch with CUDA 12.8+ (cu128) builds.
 - **Stage 1** (MolmoSpaces only) ended 2026-11-15. **Stage 2** (MolmoSpaces + RoboLab average) is active until the **final deadline: 2026-12-13 23:59 UTC**.
-- Two submissions per day (resets 00:00 UTC; raised from one on 2026-11-29). The final submission that matters is the last Stage 2 submission with a score before the deadline — not the highest-scoring one.
+- Three submissions per day (resets 00:00 UTC; raised to two on 2026-11-29 and to three on 2026-12-04). The final submission that matters is the last Stage 2 submission with a score before the deadline — not the highest-scoring one.
 - Inference must complete in **≤15 s per call**; exceeding it once terminates the entire submission with no score.
 
 ## Key CLI commands (from the positronic tool, not in this repo)
