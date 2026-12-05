@@ -1,5 +1,12 @@
 name: Build FLUX FP8r policy
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: DROID FP8r package (sd-fp8r = 1 step, gd-fp8r = 4 steps)
+        type: choice
+        options: [sd-fp8r, gd-fp8r]
+        default: sd-fp8r
 permissions:
   contents: read
 jobs:
@@ -30,7 +37,9 @@ jobs:
         with:
           context: docker/flux-fp8r
           platforms: linux/amd64
-          tags: ${{ env.IMAGE }}:flux-gd-fp8r-${{ github.run_id }}-${{ github.run_attempt }}
+          tags: ${{ env.IMAGE }}:flux-${{ inputs.variant }}-prewarm-${{ github.run_id }}-${{ github.run_attempt }}
+          build-args: |
+            VARIANT=${{ inputs.variant }}
           pull: true
           push: true
           provenance: false
