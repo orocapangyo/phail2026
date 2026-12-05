@@ -1372,6 +1372,43 @@ RoboLab 연습 환경에서 π0.5와 MolmoAct2의 평균 점수는 개발 8개�
 
 ---
 
+### 12월 5일 13:23 KST 쌓기 반복 비교 결과
+
+실행 순서를 뒤집어 두 차례 비교했다. 흰 머그 쌓기에서 π0.5는 2/2, 기존 분기 모델은 0/2였다. 지정 순서 블록 쌓기는 두 모델 모두 0/2였다. 앞선 비공개 12과제 평가에서는 π0.5가 노란 블록을 빨간 블록 위에 쌓는 과제에서 1점을 얻었지만, 다른 블록 쌓기 지시까지 우세가 이어지지는 않았다. 이에 따라 흰 머그 쌓기 지시만 π0.5로 보내는 후보를 골랐다. 로컬 채점 원본은 `~/demo_gen/robolab_dec05/stack-repeat/runs/probe/`에 있다. [비공개 평가의 과제별 점수](robolab-subset12-2026-12-05.md)
+
+### 12월 5일 15:15 KST 흰 머그 후보 검증과 FLUX 외부 실행 비용
+
+**흰 머그 후보.** 15:06부터 시뮬레이터가 제공한 자연어 지시로 기존 정책 이미지 둘 중 하나를 선택하는 로컬 비교를 시작했다. 첫 회차 4건에서 흰 머그는 기준 0점·후보 1점, 기존 성공 과제인 겨자 정리는 양쪽 모두 1점이었다. 15:15 확인 시 총 8건 중 4건이 채점됐고 역순 회차가 진행 중이었다. 이 실험은 과제별 정책 선택을 검증하며, 단일 제출 이미지의 메모리와 지연은 별도 측정 대상이다. 실행 경로는 `~/demo_gen/robolab_dec05/white-mug-route/runs/fresh/`다.
+
+**FLUX 빌드.** 로컬 GPU를 사용하는 동안 외부 CPU 빌더에서 공식 DROID FP8r 가중치(`variants/gd-fp8r`)를 담고 텍스트 인코더 오프로딩을 켠 이미지를 준비할 수 있다. Positronic의 기존 FLUX Dockerfile은 기본값이 BF16이다. 현재 환경에서 DROID와 공용 인코더 저장소에 접근했을 때 모두 HTTP 401을 받아, 빌드 전에 두 저장소를 읽을 수 있는 Hugging Face 인증이 필요하다. GitHub Team·Enterprise Cloud용 Linux x64 4코어 빌더의 정가는 분당 $0.012다. 빌드와 푸시에 60분이 걸리면 $0.72, 120분이면 $1.44다. 두 금액은 실행 시간에 따른 예시이며 실제 빌드 시간은 미측정이다. [공식 FP8r 체크포인트](https://github.com/black-forest-labs/flux-action) · [Positronic Dockerfile](https://github.com/Positronic-Robotics/positronic/blob/main/docker/Dockerfile.serve-flux3-action) · [GitHub 빌더 요금](https://docs.github.com/en/billing/reference/actions-runner-pricing)
+
+**FLUX 평가 예산.** 외부 빌드의 Positronic 크레딧 사용량은 0이다. 이미지가 준비되면 플랫폼 GPU에서 FLUX만 `robolab.subset_12`에 한 번 실행해 기존 두 모델의 점수와 비교할 수 있다. 이전 두 실행은 합산 5.8437크레딧을 예약했고, 종료 후 계정 잔액은 50에서 45.6058로 줄었다. 합산 차감액 4.3942를 기준으로 회당 평균은 약 2.2크레딧이다. FLUX 1회 예산은 3크레딧으로 추정하며 실제 금액은 과제별 시뮬레이션 시간에 따라 달라진다. 기록 시점에 FLUX 빌드·평가 지출은 0, 계정 예약액은 0이었다. [팀 평가 기록](robolab-subset12-2026-12-05.md) · [RoboLab 과금 기준](https://blog.positronic.ro/hardware-testing-criteria-for-third-party-robotic-policy-evaluation)
+
+
+### 12월 5일 15:20 KST FLUX 크레딧 평가 접수 준비
+
+확인한 팀 GitHub 조직은 Free 플랜이다. 위에서 비용을 예로 든 대형 빌더 대신 표준 Ubuntu CPU 러너를 사용하는 수동 빌드 워크플로를 작업 트리에 추가했다. Positronic 이미지의 인코더와 서버를 재사용하고, DROID의 공식 `variants/gd-fp8r`만 추가한다. 체크포인트 매니페스트의 SHA-256 검사를 거쳐 CPU 오프로딩을 기본값으로 설정한다. Dockerfile 정적 검사는 통과했다. 현재 DROID 가중치 조회는 HTTP 401이며 실제 이미지 빌드와 24GB 추론은 미검증이다. [빌드 레시피](../docker/flux-fp8r/Dockerfile) · [GitHub Actions 워크플로](../.github/workflows/build-flux-fp8r.yml)
+
+외부 빌드에는 GitHub Actions 시크릿 `HF_TOKEN`(DROID 읽기)과 `DOCKERHUB_TOKEN`(팀 이미지 쓰기)이 필요하다. 워크플로를 기본 브랜치에 반영한 뒤 `Build FLUX FP8r policy`를 실행하면 빌드 요약에 이미지 digest가 출력된다. Positronic 인증이 설정된 환경에서 `scripts/submit_flux_fp8r.sh sha256:<digest>`를 실행하면 팀 조직의 비공개 `robolab.subset_12` 평가를 요청한다. digest별 재시도 키를 고정했다. 시뮬레이터 카탈로그 평가는 사전 견적 API에서 지원하지 않아 3크레딧은 계획 예산이다. 15:20 기준 제출 ID와 신규 예약액은 없다. [접수 스크립트](../scripts/submit_flux_fp8r.sh)
+
+
+### 12월 5일 FLUX 외부 빌드 실행과 비공개 접수 대기
+
+`5042cf8`을 기본 브랜치에 반영하고 GitHub Actions 실행 `47489779087`을 시작했다. 첫 시도는 자격 증명 검사에서 종료됐다. 팀 Docker Hub 이미지의 쓰기 권한을 확인해 저장소 시크릿 `DOCKERHUB_TOKEN`을 등록했다. 남은 조건은 공식 DROID FP8r 가중치를 읽을 수 있는 저장소 시크릿 `HF_TOKEN`이다. 로컬 사용자 서비스 `phail-flux-fp8r-submit`은 시크릿 등록을 확인하면 같은 워크플로를 재시도한다. 성공한 실행의 digest를 확인해 팀 비공개 RoboLab 12과제에 접수하고 `~/demo_gen/robolab_dec05/flux-fp8r/receipt.log`에 응답을 저장한다. 현재 플랫폼 제출 ID와 신규 예약액은 없다. [외부 빌드 실행](https://github.com/orocapangyo/phail2026/actions/runs/47489779087)
+
+흰 머그 로컬 비교는 8건 채점을 완료했다. 흰 머그는 기준 0/2·후보 2/2, 겨자 정리는 양쪽 모두 2/2였다. 원본은 `~/demo_gen/robolab_dec05/white-mug-route/runs/fresh/`에 있다.
+
+
+### 12월 5일 15:55 KST 당일 실험 결론과 FLUX 비공개 평가 접수
+
+플랫폼 비교에서 점수가 갈렸던 네 과제의 손목·외부 영상과 물체 상태 신호를 대조했다. 노란 블록에서는 목표 파지, 흰 머그에서는 파지 후 세우기, 큐브·바나나에서는 그릇에 넣고 다음 물체로 넘어가는 단계까지 차이가 났다. 초록색 채소 블록에서 π0.5의 0.5점은 파지 조건에서 얻었고 높이 조건은 미달이었다. 따라서 π0.5의 이득에는 파지와 파지 이후 동작이 모두 포함된다. 로컬 흰 머그 쌓기 후보의 2/2와 플랫폼의 머그 세우기 ⅓점은 서로 다른 과제다. [네 과제의 영상 시각과 판정](robolab-subset12-2026-12-05.md#점수가-갈린-네-과제의-리플레이)
+
+FLUX FP8r는 3차 외부 빌드에 성공해 15:52에 팀 크레딧 평가에 한 번 접수했다. 제출 ID는 `704a196dd98db875`, 이미지 digest는 `sha256:735125dcc6cbe07a3c10d69ea5b895329bf5b16555ca925d192b38b229aa1cd1`, 재시도 키는 `opg-flux-fp8r-subset12-735125dcc6cbe07a3c10`이다. 접수 후 2.9218크레딧이 예약됐고 가용 잔액은 42.6840이었다. 15:54 조회 시 대기 1번, 채점 0건이었다. 앞선 두 모델의 합산 실제 차감액은 4.3942크레딧이며 실행별 차감액은 조회 응답에서 제공되지 않았다. [성공한 빌드](https://github.com/orocapangyo/phail2026/actions/runs/47489779087/attempts/3) · [FLUX 평가 상태와 결과](flux-robolab-subset12-2026-12-05.md)
+
+통 정리 재관측 후보는 목표 과제 순이득이 0이어서 동결·미사용 장면 검증 조건을 충족하지 못했다. 후속 흰 머그 후보는 개발 장면 두 회차에서 이득이 있었고 겨자 정리는 양쪽 모두 유지했다. 단일 이미지 서빙과 미사용 장면 평가는 후속 제출 계획에 남긴다. 현재 공식 기준은 43.33% 분기 모델이다. [12월 5일 액션플랜](superpowers/plans/2026-12-05-daily-actions.md)
+
+---
+
 ## 기록 양식
 
 ```markdown
