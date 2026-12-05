@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from huggingface_hub import snapshot_download
 
-folder = 'variants/gd-fp8r'
+folder = 'variants/sd-fp8r'
 root = Path(snapshot_download(
     'black-forest-labs/flux-3-action-droid',
     revision='3d0887bdc7acee1686b19afac267125d519ff4f1',
@@ -26,6 +26,6 @@ PY
 
 # Positronic bba4e91 includes the pinned encoders, offline runtime and model license.
 FROM positro/flux3-action@sha256:a27919c0437ef9e95c281ddd458f9d7796d801adae7286ff100ca1ad18a6e958
-COPY --link --from=checkpoint /weights/variants/gd-fp8r/ /opt/flux-gd-fp8r/
-LABEL org.opencontainers.image.description="FLUX 3 Action DROID guidance-distilled FP8r with text encoder CPU offload"
-CMD ["droid", "--checkpoint=/opt/flux-gd-fp8r", "--revision=None", "--subfolder=None", "--offload_text_encoder=True"]
+COPY --link --from=checkpoint /weights/variants/sd-fp8r/ /opt/flux-sd-fp8r/
+LABEL org.opencontainers.image.description="FLUX 3 Action DROID step-distilled FP8r with text encoder CPU offload"
+CMD ["droid", "--checkpoint=/opt/flux-sd-fp8r", "--revision=None", "--subfolder=None", "--offload_text_encoder=True"]

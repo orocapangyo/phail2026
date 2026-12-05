@@ -30,7 +30,7 @@ jobs:
         with:
           context: docker/flux-fp8r
           platforms: linux/amd64
-          tags: ${{ env.IMAGE }}:flux-gd-fp8r-${{ github.run_id }}-${{ github.run_attempt }}
+          tags: ${{ env.IMAGE }}:flux-sd-fp8r-${{ github.run_id }}-${{ github.run_attempt }}
           pull: true
           push: true
           provenance: false
