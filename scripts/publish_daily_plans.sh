@@ -14,8 +14,8 @@ cleanup() {
 trap cleanup EXIT
 git worktree add --quiet --detach "$checkout" origin/main
 plans=Docs/superpowers/plans
-python3 "$checkout/scripts/daily_plans.py" "$checkout/$plans"
-git -C "$checkout" add -- "$plans"
+python3 "$checkout/scripts/daily_plans.py" "$checkout/$plans" --journal "$checkout/Docs/JOURNAL.md"
+git -C "$checkout" add -- "$plans" Docs/JOURNAL.md
 if ! git -C "$checkout" diff --cached --quiet; then
     git -C "$checkout" diff --cached --check
     git -C "$checkout" commit -qm '한국시간 기준 일일 액션플랜 마감 및 이월'

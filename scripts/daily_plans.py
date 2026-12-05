@@ -1,5 +1,6 @@
 """Close and open the repository's daily action plans according to the Seoul calendar."""
 import argparse
+import os
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -27,11 +28,31 @@ def checkboxes(body):
             yield match
 
 
-def close(path):
+def update_journal(path, journal, tasks):
+    day = path.name[:10]
+    marker = f"<!-- daily-close:{day} -->"
+    body = journal.read_text()
+    if marker in body:
+        return
+    plan_link = os.path.relpath(path, journal.parent)
+    lines = [f"## {day} 연구 마감", "", marker, "", f"[당일 액션플랜]({plan_link})"]
+    for completed, heading in ((True, '완료 기록'), (False, '미완료 및 이월 대상')):
+        items = [m[3] for m in tasks if (m[2].lower() == 'x') == completed]
+        lines.extend(("", f"**{heading} · {len(items)}개**", ""))
+        for item in items:
+            # The plan link above retains access to the original supporting references.
+            lines.append("- " + re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", item))
+    before, separator, after = body.partition("---\n\n## 기록 양식")
+    journal.write_text(before.rstrip() + "\n\n" + "\n".join(lines).rstrip() + "\n\n" + separator + after)
+
+
+def close(path, journal=None):
     body = path.read_text()
+    tasks = [m for m in checkboxes(body) if HANDOFF not in m[3]]
+    if journal is not None:
+        update_journal(path, journal, tasks)
     if CLOSED in body:
         return
-    tasks = [m for m in checkboxes(body) if HANDOFF not in m[3]]
     done = sum(m[2].lower() == 'x' for m in tasks)
     path.write_text(body.rstrip() + f"\n\n## 23:00 KST 마감\n\n{CLOSED}\n"
                     f"마감 시 체크리스트 기준 완료 {done}개, 미완료 {len(tasks)-done}개. "
@@ -64,7 +85,7 @@ def open_next(previous, day):
     return target
 
 
-def reconcile(directory, now):
+def reconcile(directory, now, journal=None):
     today = now.date()
     paths = sorted(p for p in directory.glob('????-??-??-daily-actions.md')
                    if p.name <= filename(today))
@@ -74,15 +95,16 @@ def reconcile(directory, now):
     previous = next((p for p in reversed(paths) if NEXT in p.read_text()), paths[0])
     day = date.fromisoformat(previous.name[:10])
     while day < today:
-        close(previous)
+        close(previous, journal)
         day += timedelta(days=1)
         previous = open_next(previous, day)
     if now.hour >= 23:
-        close(previous)
+        close(previous, journal)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
+    parser.add_argument('--journal', type=Path)
     args = parser.parse_args()
-    reconcile(args.directory, datetime.now(SEOUL))
+    reconcile(args.directory, datetime.now(SEOUL), args.journal)
