@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish the PhAIL daily plan close or handoff
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/git/phail2026/scripts/publish_daily_plans.sh
+Restart=on-failure
+RestartSec=2min

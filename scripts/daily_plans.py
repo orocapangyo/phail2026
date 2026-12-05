@@ -1,0 +1,88 @@
+"""Close and open the repository's daily action plans according to the Seoul calendar."""
+import argparse
+import re
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+SEOUL = ZoneInfo("Asia/Seoul")
+CLOSED = "<!-- daily-plan:closed -->"
+NEXT = "<!-- daily-plan:next -->"
+IMPORTED = "<!-- daily-plan:imported -->"
+HANDOFF = "<!-- daily-plan:handoff -->"
+CHECK = re.compile(r"^(\s*)- \[([ xX])\] (.+)$")
+
+
+def filename(day):
+    return f"{day.isoformat()}-daily-actions.md"
+
+
+def checkboxes(body):
+    in_fence = False
+    for line in body.splitlines():
+        if line.lstrip().startswith(('```', '~~~')):
+            in_fence = not in_fence
+        match = CHECK.match(line)
+        if match and not in_fence:
+            yield match
+
+
+def close(path):
+    body = path.read_text()
+    if CLOSED in body:
+        return
+    tasks = [m for m in checkboxes(body) if HANDOFF not in m[3]]
+    done = sum(m[2].lower() == 'x' for m in tasks)
+    path.write_text(body.rstrip() + f"\n\n## 23:00 KST 마감\n\n{CLOSED}\n"
+                    f"마감 시 체크리스트 기준 완료 {done}개, 미완료 {len(tasks)-done}개. "
+                    "미완료 항목은 자정에 다음 날짜 계획으로 이월한다.\n")
+
+
+def open_next(previous, day):
+    body = previous.read_text()
+    target = previous.with_name(filename(day))
+    pending = [m for m in checkboxes(body) if m[2] == ' ' and HANDOFF not in m[3]]
+    if not target.exists():
+        title = f"# {day.month}월 {day.day}일({'월화수목금토일'[day.weekday()]}) 액션플랜"
+        items = '\n'.join(m[0] for m in pending) or '이월할 미완료 항목이 없다.'
+        target.write_text(f"{title}\n\n[전일 마감 기록]({previous.name})\n\n"
+                          f"## 이월 작업\n\n{IMPORTED}\n\n{items}\n\n## 오늘 작업\n\n"
+                          f"- [ ] **다음 날 액션플랜 문서 작성** 23시에 마감하고 자정에 미완료 작업을 이월한다. {HANDOFF}\n")
+    else:
+        existing = target.read_text()
+        if IMPORTED not in existing:
+            seen = {m[3] for m in checkboxes(existing)}
+            missing = [m[0] for m in pending if m[3] not in seen]
+            addition = f"\n\n{IMPORTED}\n[전일 마감 기록]({previous.name})\n"
+            if missing:
+                addition += "\n## 전일 미완료 작업\n\n" + "\n".join(missing) + "\n"
+            target.write_text(existing.rstrip() + addition)
+    if NEXT not in body:
+        body = '\n'.join(line.replace('- [ ]', '- [x]', 1) if HANDOFF in line else line
+                         for line in body.splitlines())
+        previous.write_text(body.rstrip() + f"\n\n{NEXT}\n[다음 날 액션플랜]({target.name})\n")
+    return target
+
+
+def reconcile(directory, now):
+    today = now.date()
+    paths = sorted(p for p in directory.glob('????-??-??-daily-actions.md')
+                   if p.name <= filename(today))
+    if not paths:
+        raise ValueError("시작할 기존 액션플랜이 필요합니다.")
+    # Start at the most recent linked handoff, including a manually written next plan.
+    previous = next((p for p in reversed(paths) if NEXT in p.read_text()), paths[0])
+    day = date.fromisoformat(previous.name[:10])
+    while day < today:
+        close(previous)
+        day += timedelta(days=1)
+        previous = open_next(previous, day)
+    if now.hour >= 23:
+        close(previous)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory', type=Path)
+    args = parser.parse_args()
+    reconcile(args.directory, datetime.now(SEOUL))
