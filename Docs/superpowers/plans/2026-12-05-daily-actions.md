@@ -47,9 +47,12 @@
 - [x] **대조군 체크포인트 원격 보존** `recovery_control_v1_200/199`를 비공개 저장소에 백업했다. 고정 커밋에서 복원해 원본 29개 파일 SHA-256 일치와 네트워크 차단 상태의 A5000 모델 로딩을 확인한 뒤 해당 로컬 사본과 검증용 복사본을 정리했다. 현재 디스크 여유는 37.63 GiB다. [복원용 커밋](https://huggingface.co/robert0631/phail2026-openpi-checkpoints/tree/e8fc4008559520e72c8b25431c34d50e461db677/recovery_control_v1_200/199)
 - [x] **잔여 체크포인트 4개 보존** `pick_lowlr_v2/699`, `pick_combined_v3/2999`, `datagen_pick_v1/2999`, `recovery_mixed_v1_200/199`를 비공개 저장소에 보존했다. 총 114개 파일의 SHA-256을 원본과 대조하고 A5000에서 네 정책을 각각 오프라인 로딩한 뒤 로컬 원본과 임시 복사본을 삭제했다. 작업 후 여유 공간은 73.15 GiB다. [복원용 고정 커밋](https://huggingface.co/robert0631/phail2026-openpi-checkpoints/tree/84cbabd9a08dcdfa4eefeba771d8c02f89dda044)
 - [ ] **학습용 디스크 확보** DROID BF16 정책 12.94 GiB, 영상 VAE 2.34 GiB, 텍스트 인코더 두 파일 8.27 GiB로 가중치만 약 23.54 GiB다. 21:14 KST에 재생성 가능한 모델·도구 캐시를 정리해 여유 공간을 13.67 GiB에서 28.76 GiB로 늘렸다. 가중치 적재 후 예상 여유는 5.22 GiB이며 데이터·체크포인트 경로 쓰기를 확인했다. 변환 데이터와 체크포인트 예상 크기까지 더한 뒤, 보존할 실험 자료를 옮길 볼륨 또는 추가 학습용 볼륨을 지정한다. 대상 경로에서 필요한 여유 용량과 쓰기 권한을 모두 확인하면 완료로 표시한다. [DROID 가중치](https://huggingface.co/black-forest-labs/flux-3-action-droid/tree/main) · [공용 인코더](https://huggingface.co/black-forest-labs/flux-3-action-base/tree/main)
-- [ ] **12월 6일(일) 액션플랜 문서 작성** 오늘 마감 시점의 미완료 작업, 공식 제출 결과 또는 대기 상태, 확보한 서버 자원을 확인한다. 이를 반영해 내일의 우선순위·실행 순서·완료 기준을 `Docs/superpowers/plans/2026-12-06-daily-actions.md`에 체크리스트로 작성하고, 오늘 문서 끝에 링크를 남긴다. <!-- daily-plan:handoff -->
+- [x] **12월 6일(일) 액션플랜 문서 작성** 오늘 마감 시점의 미완료 작업, 공식 제출 결과 또는 대기 상태, 확보한 서버 자원을 확인한다. 이를 반영해 내일의 우선순위·실행 순서·완료 기준을 `Docs/superpowers/plans/2026-12-06-daily-actions.md`에 체크리스트로 작성하고, 오늘 문서 끝에 링크를 남긴다. <!-- daily-plan:handoff -->
 
 ## 23:00 KST 마감
 
 <!-- daily-plan:closed -->
 마감 시 체크리스트 기준 완료 18개, 미완료 9개. 미완료 항목은 자정에 다음 날짜 계획으로 이월한다.
+
+<!-- daily-plan:next -->
+[다음 날 액션플랜](2026-12-06-daily-actions.md)
