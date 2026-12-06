@@ -1,3 +1,4 @@
+import logging
 from io import BytesIO
 from urllib.request import urlopen
 
@@ -7,10 +8,22 @@ import torch
 from accelerate import cpu_offload
 
 from hybrid import Hybrid
+from positronic import keys
 from positronic.offboard.server import serve
 from positronic.policy.codecs import ACTION, ResizeMode, TransformImages
+from positronic.vendors.molmoact2.codecs import MolmoAct2ObservationCodec
 from positronic.vendors.molmoact2.server import droid_3cam
 from route import use_pi
+
+DESCRIPTOR = 'descriptor'
+logger = logging.getLogger(__name__)
+
+
+class RoutingObservationCodec(MolmoAct2ObservationCodec):
+    """MolmoAct2 inputs plus the rig descriptor, so that the server can tell RoboLab from MolmoSpaces."""
+
+    def encode(self, inputs):
+        return {**super().encode(inputs), DESCRIPTOR: str(inputs.get(DESCRIPTOR) or '')}
 
 
 class YellowHybrid(Hybrid):
@@ -27,10 +40,18 @@ class YellowHybrid(Hybrid):
             pass
         self.bound = TransformImages(224, 224, mode=ResizeMode.BOUND)
         self.pad = TransformImages(224, 224, mode=ResizeMode.PAD)
+        self._logged = set()
 
     def __call__(self, obs, *, session_id):
+        obs = dict(obs)
+        descriptor = obs.pop(DESCRIPTOR, '')
         task = obs['task']
-        if not use_pi(task):
+        pi = use_pi(task, descriptor)
+        if session_id not in self._logged:
+            self._logged.add(session_id)
+            logger.info('session %s descriptor=%r images=%s route=%s', session_id, descriptor,
+                        [np.asarray(im).shape for im in obs['images']], 'pi05' if pi else 'hybrid')
+        if not pi:
             return super().__call__(obs, session_id=session_id)
         exterior, wrist = (self.pad.transform_frame(self.bound.transform_frame(im))
                            for im in (obs['images'][0], obs['images'][-1]))
@@ -44,4 +65,7 @@ class YellowHybrid(Hybrid):
 
 
 if __name__ == '__main__':
-    cfn.cli({'': serve.override(model=cfn.Config(YellowHybrid), pipeline=droid_3cam)})
+    logging.basicConfig(level=logging.INFO)
+    routing_obs = cfn.Config(RoutingObservationCodec, exterior_camera_2=keys.EXTERIOR_IMAGE_2)
+    pipeline = droid_3cam.override(**{'codec.obs': routing_obs})
+    cfn.cli({'': serve.override(model=cfn.Config(YellowHybrid), pipeline=pipeline)})
