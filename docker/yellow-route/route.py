@@ -1,4 +1,5 @@
-"""The three public instruction variants of the DROID yellow-on-red task."""
+"""Choose the π0.5 path: every RoboLab episode, or the yellow-on-red instructions when the simulator is unknown."""
+# The three public instruction variants of the DROID yellow-on-red task.
 TARGET = {
     'stack the yellow block on the red block',
     'stack blocks: yellow on red',
@@ -6,5 +7,7 @@ TARGET = {
 }
 
 
-def use_pi(task):
+def use_pi(task, descriptor=''):
+    if 'robolab' in (descriptor or '').lower():
+        return True
     return ' '.join(task.lower().split()).rstrip('.') in TARGET
