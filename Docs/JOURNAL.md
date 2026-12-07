@@ -4,7 +4,7 @@
 
 - 최종 제출 마감: **2026-12-13 23:59 UTC** (하루 **3회** 제출, 00:00 UTC 초기화 — [12월 4일 주최 측 공지](https://competition.phail.ai/updates))
 - 팀 병합 마감: 2026-12-06
-- 관련 문서: [STRATEGY.md](STRATEGY.md) · [SETUP.md](SETUP.md) · [MODELS.md](MODELS.md) · [POSITRONIC.md](POSITRONIC.md) · [FAQ.md](FAQ.md)
+- 관련 문서: [STRATEGY.md](STRATEGY.md) · [SETUP.md](SETUP.md) · [MODELS.md](MODELS.md) · [POSITRONIC.md](POSITRONIC.md) · [FAQ.md](FAQ.md) · [DEVIN-RESEARCH-PLAN.md](DEVIN-RESEARCH-PLAN.md)
 
 ---
 
