@@ -2328,6 +2328,18 @@ RoboLab 표준의 종이팩 분리수거(`RecycleCartonTask`)에서 팀 최고, 
 
 세 과제의 공식 점수도 확인했다. 종이팩·큐브와 블록·큐브 또는 바나나 순서로 팀 최고는 각각 0·⅓·0점, π0.5 단독의 첫 제출은 0.5·0.75·1점, 재평가는 1·0.875·1점이었다. 각 기록은 과제당 한 회다. 나머지 207회의 점수가 팀 최고와 정확히 같다고 가정하면, 두 단독 기록을 각각 대입할 때 종합은 44.24%와 44.54%다. 세 과제를 모두 만점으로 올릴 때의 상한은 44.60%(팀 최고 대비 +1.27%p)다. 이 계산에는 통합 이미지의 실측 점수가 들어가지 않았다. [팀 최고](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=7779620e87e38fda) · [π0.5 첫 제출](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=6447053d8f86c5e3) · [π0.5 재평가](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=c8c6e43fb08cd62)
 
-Docker Hub에 올린 태그는 `docker.io/robertchoi0631/molmoact2-droid-steps5:best-three-bin-bowl-dec08-d5eba699be2b`, 매니페스트 digest는 `sha256:2d9e31fe510d3a19f17994110f551b70a372efa9d3bd57fd629786f5f16c7385`다. 원격 매니페스트의 config가 로컬 이미지 `sha256:d5eba699be2bc0b257048d2cd02ea6ad7eb8ae5db3ed75dc00704387e047ed60`와 일치했다. 레이어 압축 합계는 40.34 GB다. 16:08 KST에 이 이미지로 A5000 24 GB 혼합 부하 검증을 마쳤다. 12세션에 3회씩 보낸 36건 모두 유효한 행동을 반환했고 정책 선택 오류와 15초 초과는 각각 0건이었다. 최장 응답은 8.53초, GPU 메모리 사용량의 관측 최댓값은 21,224 MiB였다. 예열·단독 요청 12건도 모두 유효했다. 종이팩·큐브와 블록·큐브 또는 바나나의 새 배치에서 통합 이미지의 실제 과제 점수를 별도로 측정 중이다. 공식 1회 접수는 사용자 승인 대기 중이다. 실행 기록은 팀 서버 `~/demo_gen/robolab_dec08/best-three-official-w02etnpj/`와 `best-three-behavior-6mk7sk1v/`에 있다.
+Docker Hub에 올린 태그는 `docker.io/robertchoi0631/molmoact2-droid-steps5:best-three-bin-bowl-dec08-d5eba699be2b`, 매니페스트 digest는 `sha256:2d9e31fe510d3a19f17994110f551b70a372efa9d3bd57fd629786f5f16c7385`다. 원격 매니페스트의 config가 로컬 이미지 `sha256:d5eba699be2bc0b257048d2cd02ea6ad7eb8ae5db3ed75dc00704387e047ed60`와 일치했다. 레이어 압축 합계는 40.34 GB다. 16:08 KST에 이 이미지로 A5000 24 GB 혼합 부하 검증을 마쳤다. 12세션에 3회씩 보낸 36건 모두 유효한 행동을 반환했고 정책 선택 오류와 15초 초과는 각각 0건이었다. 최장 응답은 8.53초, GPU 메모리 사용량의 관측 최댓값은 21,224 MiB였다. 예열·단독 요청 12건도 모두 유효했다. 종이팩·큐브와 블록·큐브 또는 바나나의 새 배치에서 통합 이미지의 실제 과제 점수를 별도로 측정 중이다. 16:08 당시 공식 1회 접수는 사용자 승인 대기 중이었다. 실행 기록은 팀 서버 `~/demo_gen/robolab_dec08/best-three-official-w02etnpj/`와 `best-three-behavior-6mk7sk1v/`에 있다.
 
 16:20 KST에 통합 이미지의 첫 미사용 배치 쌍을 채점했다. ‘큐브 또는 바나나를 그릇에 넣기’의 배치 `1900827772`에서 팀 최고는 물체 하나를 잡았지만 그릇에 넣지 못해 0점, 후보는 하나를 그릇에 놓아 1점이었다. 초기 물리 상태 6개 기록과 카메라 순서·시각이 같았다. 두 실행의 첫 RGB 이미지는 픽셀 단위로 일치하지 않았다. 후보의 실제 정책은 π0.5였고 응답 10건 중 최장은 4.94초였다.
+
+16:58 KST에 통합 이미지의 독립 검증 8회를 마쳤다. 목표 과제마다 새 배치 한 곳에서 팀 최고와 후보를 각각 실행했다. 큐브 또는 바나나를 그릇에 넣기, 종이팩 분리수거, 큐브·블록을 통에 넣기에서 각각 팀 최고 0점·후보 1점이었다. 마지막 배치 `1250243692`에서 통 안에 놓은 물체는 팀 최고 1/7개, 후보 7/7개였다. 기존에 팀 최고가 성공한 겨자 투입과 주전자 집기도 보존된 동일 배치에 후보를 실행해 각각 1점을 확인했다. 주전자 첫 실행은 측정 모듈 누락으로 모델 호출 전에 종료돼 동일 조건으로 재실행했다. 두 lab 부문에서 이 이미지의 점수는 미측정이다. 16:59에 GPU를 MolmoSpaces 비교 실험에 인계했다. 배치별 원본은 팀 서버 `~/demo_gen/robolab_dec08/best-three-behavior-6mk7sk1v/pair-results.csv`에 보존했다.
+
+### 12월 8일 MolmoSpaces Hard 집기·놓기 9쌍 비교
+
+17:14 KST에 로컬에서 실행 가능한 9장면의 18회를 모두 채점했다. 9쌍의 초기 물리 상태와 카메라 시각이 일치했다. 집기 4쌍은 두 실행 모두 MolmoBot을 호출했고 각각 2/4점이었다. 놓기 5쌍은 팀 최고 경로인 MolmoBot이 4/5점, 대체 MolmoAct2가 0/5점이었다. 포크·비누병·꽃병·컵은 MolmoBot만 성공했고, 감자는 양쪽 모두 실패했다. 이 다섯 장면의 결과는 기존 놓기 경로 유지를 지지한다. 추가 15장면은 배경 물체 파일 확보가 필요하다. 17:14:46에 GPU 두 장을 반환했다. 장면별 점수와 진단은 팀 서버 `~/demo_gen/robolab_dec08/molmo-hard-paired-TpRFHD/pairs.csv`와 `comparison.json`에 보존했다.
+
+### 12월 8일 17:25 · 투입 3과제 후보 공식 접수
+
+사용자가 투입 3과제 후보의 공식 1회를 승인해 17:25 KST에 `competition.sim_stage_2_v5`로 접수했다. 제출 ID는 `35081310145b249`, 접수 직후 상태는 `pending`이다. 공식 접수에서 확인한 digest `sha256:2d9e31fe510d3a19f17994110f551b70a372efa9d3bd57fd629786f5f16c7385`는 독립 검증을 마친 이미지와 일치했다. 오늘 09시 이후 공식 접수는 2회이며 1회가 남았다. [공식 제출](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=35081310145b249)
+
+같은 초기 배치에서 종이팩·큐브와 블록·큐브 또는 바나나의 점수는 팀 최고 0/3점, 후보 3/3점이었다. 후보는 겨자·주전자에서 기존 성공 2건을 유지했고, A5000 24 GB에서 동시 12세션 요청 36건에 모두 유효하게 응답했다(최장 8.53초). 이 결과를 근거로 제출했다. 두 lab 부문의 점수와 공식 종합은 채점 후 확인한다. [배치별 검증과 이전 공식 점수 비교](#12월-8일-투입-3과제-개선-후보)
