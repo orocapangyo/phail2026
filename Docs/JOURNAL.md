@@ -2248,3 +2248,23 @@ C2 대조에 사용한 배치와 겹치지 않는 두 학습 배치에서 후속
 알파마요 평가와 병렬로 팀 최고가 공식 1점, 후보 B가 0점을 받은 국자 집기 장면을 재현했다. 첫 로컬 시도는 두 모델 모두 집 63 장면 파일이 없어 정책 호출 전 초기화에서 중단됐다. 공개 장면 패키지 111,135바이트를 받아 73개 파일을 확인하고 설치했다. 1,557개 파일 참조를 검산하고 시뮬레이터 컴파일·초기화를 확인한 뒤 같은 장면을 다시 채점했다.
 
 로컬에서는 팀 최고와 B 모두 1점이었다. 두 모델의 시작 상태 값 3,248개와 세 카메라의 첫 디코딩 영상이 일치했다. B는 5.974초, 팀 최고는 6.040초에 처음 접촉했고, 두 모델 모두 8.218초에 국자를 잡아 9.208초에 성공했다. 이번 장면에서는 공식 B의 감점을 재현하지 못했다. 팀 서버의 `~/demo_gen/robolab_dec08/droid-ladle-592-caYm4A/audit.json`에 최초 미채점 사유를, `droid-ladle-592-resume-25zCp6/summary.json`에 재실행 결과를 보존했다.
+
+### 12월 8일 C2 노란 블록 후보 공식 최종 결과
+
+제출 `139fa4251f808cd2`은 13:21:31 KST에 마지막 부문까지 210회 채점을 마쳤다. 노란 블록을 빨간 블록 위에 쌓는 `StackYellowOnRedTask`는 공식 1회에서 완전 성공해 1점을 받았다. 기존 C2와 팀 최고는 같은 이름의 과제에서 각각 0점이었다. 네 부문을 회차 수로 가중한 종합은 **41.86%**로 기존 C2보다 0.63%p, 팀 최고보다 1.47%p 낮았다. 차이는 반올림 전 원점수로 계산했다. [이번 공식 리플레이](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=139fa4251f808cd2) · [기존 C2](#c2-공식-최종-결과) · [팀 최고](stage2-7779620e87e38fda.md)
+
+| 공식 부문 | 회차 | 노란 블록 후보 | 기존 C2 | 팀 최고 |
+|---|---:|---:|---:|---:|
+| MolmoSpaces 표준 | 50 | 40.00% | 38.00% | 42.00% |
+| MolmoSpaces lab | 55 | 52.73% | 56.36% | 60.00% |
+| RoboLab 표준 | 50 | 31.83% | 32.49% | 23.99% |
+| RoboLab lab | 55 | 41.82% | 41.82% | 45.45% |
+| **종합** | **210** | **41.86%** | **42.50%** | **43.33%** |
+
+기존 C2와 비교해 MolmoSpaces 표준은 19→20회 성공, lab은 31→29회 성공이었다. RoboLab lab은 둘 다 23/55회 성공했다. RoboLab 표준은 둘 다 9/50회 완전 성공했지만 부분점수 합계는 16.25점에서 15.91점으로 줄었다. 같은 과제명으로 맞춘 50회 중 7개에서 점수가 올랐고 7개에서 내렸으며 36개는 동점이었다. 노란 블록 쌓기, 그릇을 통에 넣기, 장난감을 통에 넣기에서 각각 1점을 더 얻었다. 반면 `RubiksCubeTask`, `RubiksCubeThenBananaTask`, `WoodSpatulaToBowlTask`에서 각각 1점, 바나나 먼저 넣기에서 0.5점을 잃었다.
+
+전체에서는 목표 과제 1회의 이득이 +1점, 나머지 209회의 순변화가 −2⅓점이었다. 후보는 두 로컬 배치와 이번 공식 회차에서 노란 블록 쌓기에 성공했고, 나머지 과제의 변동 원인은 이번 제출 간 점수 비교로 확인되지 않았다. 팀 서버의 `~/demo_gen/robolab_dec08/c2-yellow-official/`에 부문별 점수·완료 회차(`final-scores.json`)와 210개 과제별 성공·부분점수(`139fa4251f808cd2-per-task.json`)를 저장했다.
+
+13:22 KST 공개 종합 보드에서 OPG의 최고 제출은 43.33%로 순위가 매겨진 61개 팀 중 26위였다. 공개 기준 모델 4종은 순위 집계에서 제외된다. 당시 10위 Joki(57.32%)와 1위 syouya_tobita(69.44%)까지의 차이는 210회 점수 합계로 각각 29.38점과 54.83점이었다. [공식 종합 보드](https://platform.positronic.ro/v1/leaderboards.get?leaderboard=competition.sim_stage_2_v5)
+
+공개 리플레이에서 MolmoSpaces 표준의 `FrankaPickHardBench`·`FrankaPickandPlaceHardBench`(각 9회) 성공은 OPG 2/18회(1+1), Joki 15/18회(7+8), syouya_tobita 14/18회(8+6)였다. Joki가 이 부문 50회에서 OPG보다 더 성공한 17회 중 13회가 이 두 과제군에서 나왔다. RoboLab 표준의 완전 성공은 같은 순서로 5/50회, 20/50회, 25/50회였다. 리플레이의 지시문으로 묶으면 통에 물체를 넣는 17회에서 세 팀은 각각 1·5·9회 완주했다. 큐브·바나나를 그릇에 넣는 4회에서는 각각 0·3·3회 완주했다. [OPG 리플레이](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=7779620e87e38fda) · [Joki 리플레이](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=4e0e75dea007a3d4) · [syouya_tobita 리플레이](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=974724b23807164)
