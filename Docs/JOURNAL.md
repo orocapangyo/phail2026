@@ -2319,3 +2319,11 @@ RoboLab 표준의 종이팩 분리수거(`RecycleCartonTask`)에서 팀 최고, 
 | 큐브 또는 바나나를 그릇에 넣기 | 1 → 1 | 0 → 1 |
 
 6점 만점의 점수 합계는 팀 최고 2.0점, π0.5 4.5점이었다. π0.5가 3쌍에서 앞섰고 3쌍은 동점이었다. 각 과제에서 우위가 나온 배치는 두 개 중 하나이므로, 공식 후보에 적용하기 전에 추가 미사용 배치에서 같은 이득이 반복되는지 확인한다. 서버 원본은 `~/demo_gen/robolab_dec08/pi05-bin-bowl-pairs-hhpsdo0v/pair-results.csv`와 `outcome-counts.json`에 보존했다.
+
+### 12월 8일 투입 3과제 개선 후보
+
+팀 최고 제출 `7779620e87e38fda`(43.33%)의 MolmoBot·5스텝 MolmoAct2 선택 규칙을 유지하고, 종이팩 분리수거·큐브와 블록을 통에 넣기·큐브 또는 바나나를 그릇에 넣기의 기본 지시 3개에서만 π0.5를 선택하도록 이미지를 만들었다. C2에 상주하는 세 정책의 실행 환경을 재사용했다. 기존 바나나 먼저·노란 블록 쌓기 지시는 팀 최고 분기로 보낸다. 기존 최고 이미지와 추가 워커의 상주·교체 비용, 독립 실행과 통합 π0.5의 입력 처리와 시간 차이는 실측 대상이다.
+
+팀 최고 제출의 공개 리플레이에서 210개 지시를 대조했다. 새 선택기는 RoboLab 표준 3/50개를 π0.5로 보내고, MolmoSpaces 표준 0/50·MolmoSpaces lab 0/55·RoboLab lab 0/55개를 π0.5로 보냈다. 나머지 207개의 정책 선택이 같아도 최종 행동이나 점수까지 같다는 보장은 없다. 앞선 로컬 12회는 팀 최고와 π0.5 단독의 비교였고 6쌍 점수 합계는 각각 2.0점과 4.5점이었다. [팀 최고의 공식 지시문](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=7779620e87e38fda) · [로컬 점수](#robolab-투입-3과제-로컬-비교-완료)
+
+Docker Hub에 올린 태그는 `docker.io/robertchoi0631/molmoact2-droid-steps5:best-three-bin-bowl-dec08-d5eba699be2b`, 매니페스트 digest는 `sha256:2d9e31fe510d3a19f17994110f551b70a372efa9d3bd57fd629786f5f16c7385`다. 원격 매니페스트의 config가 로컬 이미지 `sha256:d5eba699be2bc0b257048d2cd02ea6ad7eb8ae5db3ed75dc00704387e047ed60`와 일치했다. 레이어 압축 합계는 40.34 GB다. 새 이미지의 24 GB 혼합 12세션 부하와 미사용 배치 점수, 공식 접수는 별도로 기록한다. 실행 기록은 팀 서버 `~/demo_gen/robolab_dec08/best-three-official-w02etnpj/`와 `best-three-behavior-6mk7sk1v/`에 있다.
