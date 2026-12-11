@@ -1,0 +1,3 @@
+# full-home with separate admission locks for MolmoBot and OpenPI.
+FROM sha256:538668e3817a41a7e4b833020a4fd85522f87893732f9bf0ec81afb7f2c2b9d2
+ENV H3_SHARE_WORKERS=0

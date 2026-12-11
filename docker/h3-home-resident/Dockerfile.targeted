@@ -1,0 +1,4 @@
+# Frozen H3 W4/W8 image. Keep all three resident workers and their serving settings.
+FROM sha256:3abd7cd2c144ee9a613d010eefc04ce33282dccf1403eb432860aa84fc51b0a7
+ENV H3_PI05_TWO_TASKS=1
+COPY session_routes.py /opt/molmobot/session_routes.py

@@ -8,6 +8,9 @@ TARGET = {
 
 
 def use_pi(task, descriptor=''):
-    if 'robolab' in (descriptor or '').lower():
+    simulator = (descriptor or '').strip().lower()
+    if simulator == 'remote.molmo_spaces.droid':
+        return False
+    if simulator == 'remote.robolab.droid':
         return True
     return ' '.join(task.lower().split()).rstrip('.') in TARGET

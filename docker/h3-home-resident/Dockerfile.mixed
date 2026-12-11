@@ -1,0 +1,5 @@
+ARG RESIDENT_BASE=sha256:3307adb65705ed5c9a4e20efb7df3452cebd9eb93d52df542132088c563484ba
+FROM ${RESIDENT_BASE}
+RUN mv /opt/molmobot/pi_worker.py /opt/molmobot/pi_worker_bf16.py
+COPY pi_mixed.py /opt/molmobot/pi_mixed.py
+COPY pi_worker_mixed.py /opt/molmobot/pi_worker.py

@@ -1,0 +1,9 @@
+# Official team-best config, matching registry manifest b679f1d9…f53a.
+FROM sha256:1ab56721a518c8f81cd980b22098a20d19533d161323f6e7afa0eb5ed6cc9642
+
+# Extend only the measured-open approach when all 12 predicted grasps are open.
+RUN echo '0ed440783238696a8af666f411217752e7a7c2d534875383378392da190fdcb5  /opt/molmobot/bot_worker.py' | sha256sum --check - \
+    && sed -i \
+       -e 's/^    # Requiring measured closure avoids lengthening the initial approach\.$/    # Keep the original transport window and extend stable open approach./' \
+       -e 's/^    end = 8$/    end = 12 if state[-1] < 0.20 and not closed[:12].any() else 8/' \
+       /opt/molmobot/bot_worker.py

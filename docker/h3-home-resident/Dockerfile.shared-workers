@@ -1,0 +1,4 @@
+# Keep the two-task resident package and serialize the workers that serve over loopback.
+FROM sha256:086714d1e956fde233a55e099027e13c39b9c1633baa35b56bf78a49bf9c5aaf
+ENV H3_SHARE_WORKERS=1
+COPY h3_server.py /opt/molmobot/h3_server.py
