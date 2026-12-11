@@ -1,0 +1,3 @@
+# Local MolmoSpaces test only: same flow-5 image, team-best entry (MolmoBot + MolmoAct2, no resident π0.5).
+FROM phail-local/h3-home-resident:bot-flow5-dec11
+RUN sed 's|h3_server.py "\$@"|hybrid.py "$@"|' /opt/molmobot/start.sh > /opt/molmobot/start_nopi.sh && chmod +x /opt/molmobot/start_nopi.sh && grep -q 'hybrid.py' /opt/molmobot/start_nopi.sh
