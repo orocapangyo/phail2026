@@ -67,6 +67,7 @@ def open_next(previous, day):
         title = f"# {day.month}월 {day.day}일({'월화수목금토일'[day.weekday()]}) 액션플랜"
         items = '\n'.join(m[0] for m in pending) or '이월할 미완료 항목이 없다.'
         target.write_text(f"{title}\n\n[전일 마감 기록]({previous.name})\n\n"
+                          f"공식·비공개 이미지 제출은 매 건 사용자 승인 후 접수한다. 신규 후보는 11:00, 복구 이미지는 22:00 KST에 승인을 요청한다. [제출 절차](../../SETUP.md#7-제출)\n\n"
                           f"## 이월 작업\n\n{IMPORTED}\n\n{items}\n\n## 오늘 작업\n\n"
                           f"- [ ] **다음 날 액션플랜 문서 작성** 23시에 마감하고 자정에 미완료 작업을 이월한다. {HANDOFF}\n")
     else:

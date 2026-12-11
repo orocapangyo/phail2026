@@ -1,0 +1,4 @@
+FROM sha256:086714d1e956fde233a55e099027e13c39b9c1633baa35b56bf78a49bf9c5aaf
+COPY two_slot_server.py /opt/molmobot/
+RUN sed -i 's/ -u h3_server.py / -u two_slot_server.py /' /opt/molmobot/start.sh \
+ && grep -Fq ' -u two_slot_server.py "$@"' /opt/molmobot/start.sh

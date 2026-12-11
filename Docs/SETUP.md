@@ -113,6 +113,8 @@ positronic-dataset-viewer --dataset.path=~/evals/strict --ep_table_cfg=@positron
 
 ## 7. 제출
 
+**팀 제출 승인 절차.** 공식·비공개, 신규·복구 이미지는 매 제출 전 후보명·digest·목적과 소모할 횟수 또는 예상 크레딧을 제시해 사용자에게 해당 건의 명시적 승인을 받는다. 일정 도래나 이전 승인은 새 접수의 승인으로 쓰지 않는다. 복구 이미지는 매일 서울 22:00에 승인을 요청하고, 승인 후 접수한다.
+
 ```bash
 docker buildx imagetools inspect docker.io/<you>/<image>:v1     # digest 확인
 

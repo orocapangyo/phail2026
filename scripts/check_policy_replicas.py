@@ -13,6 +13,15 @@ from positronic_wire.websocket import WebsocketClientConnection
 from websockets.sync.client import connect
 
 
+def observation(index, step, prompt):
+    rng = np.random.default_rng(1024 * index + step)
+    obs = {cam: rng.integers(0, 256, (352, 624, 3), dtype=np.uint8)
+           for cam in (keys.EXTERIOR_IMAGE, keys.EXTERIOR_IMAGE_2, keys.WRIST_IMAGE)}
+    obs.update({keys.JOINTS: np.array([0, -0.8, 0, -2.4, 0, 1.6, 0.8], dtype=np.float32),
+                keys.GRIP: 0.01, keys.TASK: prompt})
+    return obs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("replicas", nargs=2, metavar="HOST:PORT")
@@ -33,11 +42,8 @@ def main():
             barrier = Barrier(len(sessions), timeout=30)
 
             def infer(index):
-                rng = np.random.default_rng(1024 * index + step)
-                obs = {cam: rng.integers(0, 256, (352, 624, 3), dtype=np.uint8)
-                       for cam in (keys.EXTERIOR_IMAGE, keys.EXTERIOR_IMAGE_2, keys.WRIST_IMAGE)}
-                obs.update({keys.JOINTS: np.array([0, -0.8, 0, -2.4, 0, 1.6, 0.8], dtype=np.float32),
-                            keys.GRIP: 0.01, keys.TASK: "Pick up the cup" if index % 2 else "Open the drawer"})
+                prompt = "Pick up the cup" if index % 2 else "Open the drawer"
+                obs = observation(index, step, prompt)
                 barrier.wait()
                 started = time.monotonic()
                 actions = sessions[index].infer(obs)

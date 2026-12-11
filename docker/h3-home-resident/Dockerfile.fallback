@@ -1,0 +1,5 @@
+# Known BF16 mmap restore of the team's five-step Act2 blocks and original MolmoBot worker.
+FROM sha256:0f10fd1667464fb4a63eec77987d0a6d95d2c39c9e81c1cac0458d58d064357c
+COPY home_route.py session_routes.py h3_server.py install.py priority_queue.py fallback_server.py /opt/molmobot/
+RUN /positronic/.venv/bin/python /opt/molmobot/install.py \
+ && sed -i 's| -u carton_server.py$| -u fallback_server.py "$@"|' /opt/route-carton-start.sh

@@ -1,0 +1,4 @@
+# Submitted shared-workers image with OpenPI on every home-pose session (all RoboLab standard).
+# Labs start at a different pose and keep the team-best MolmoAct2/MolmoBot routes.
+FROM sha256:faf5d9a9ffca73828d4b3d01ff6b35790a2b0ef373a4582581da0e021c53a52e
+ENV H3_PI05_TWO_TASKS=0
