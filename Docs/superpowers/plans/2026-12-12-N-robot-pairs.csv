@@ -1,0 +1,12 @@
+idx,task,seed,gap,active,M2_native,N_native,delta_native,M2_progress,N_progress,delta_progress,instruction,end,calls_M2,calls_N,max_s_M2,max_s_N
+1,BowlInBinTask,2026124001,0.0,1,1.0,1.0,0.0,1.0,1.0,0.0,put the bowl in the grey bin,,13,18,0.29053214006125927,0.03532166965305805
+2,FruitsMovingOrangeOrLimeTask,2026124002,0.0,1,0.0,0.0,0.0,0.0,0.0,0.0,Move an orange or a lime to the wood bowl,lost_alignment,45,44,0.2848019693046808,0.2945045027881861
+3,MouseOnKeyboardTask,2026124003,0.0,1,1.0,1.0,0.0,1.0,1.0,0.0,Put the computer mouse on the keyboard,lost_alignment,36,37,0.2768345782533288,0.290436839684844
+4,MoveBananaToBagelPlateTask,2026124004,0.0,1,0.0,0.0,0.0,0.0,0.0,0.0,Move the bananas to the bagel plate,lost_alignment,68,70,0.283697790466249,0.3107600389048457
+5,OneBottleInSquarePailTask,2026124005,0.0,1,0.0,0.0,0.0,0.0,0.0,0.0,Put any white plastic bottle in the square pail,complete,45,45,0.28332093730568886,0.2919672727584839
+6,PhoneOrRemoteInBinTask,2026124006,0.0,1,0.0,1.0,1.0,0.0,1.0,1.0,Put the phone or the remote in the grey bin,,45,13,0.2838169112801552,0.0061144037172198296
+7,PlasticBottlesInSquarePailTask,2026124007,0.0,1,0.0,0.0,0.0,0.0,0.0,0.0,Put all the small plastic bottles in the square pail,lost_alignment,135,133,0.28866321593523026,0.2849792242050171
+8,RecycleCartonTask,2026124008,0.0,1,0.0,0.0,0.0,0.0,0.5,0.5,Put the recyclable cartons in the grey bin,lost_alignment,68,59,0.28577569872140884,0.2816763138398528
+9,ReorientJugTask,2026124009,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,Stand the jug upright,,45,45,0.2845018273219466,0.28558439295738935
+10,ReorientRedMugTask,2026124010,0.0,1,0.0,1.0,1.0,0.5,1.0,0.5,Put the red mug upright so that the opening is facing upwards.,complete,45,35,0.2857813471928239,0.28485175780951977
+11,RubiksCubeThenBananaTask,2026124011,0.0,1,0.0,1.0,1.0,0.0,1.0,1.0,Put the cube then the banana in the bowl,lost_alignment,45,46,0.2840517992153764,0.2862864574417472

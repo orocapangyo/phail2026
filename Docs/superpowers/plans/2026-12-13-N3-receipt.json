@@ -1,0 +1,17 @@
+{
+  "team": "OPG",
+  "board": "competition.sim_stage_2_v5",
+  "submission": "44e512c32845a30d",
+  "received": "2026-12-13T08:08:15.555001+09:00",
+  "image": "docker.io/robertchoi0631/molmoact2-droid-steps5@sha256:d77ff64e37afa5cdd05ebbcaae151f997123dd8df41dbd0628f547ef87112cef",
+  "digest": "sha256:d77ff64e37afa5cdd05ebbcaae151f997123dd8df41dbd0628f547ef87112cef",
+  "parent": "sha256:087238ccc09d87ec0e8f68180ed43aeb07900a621d2b8a4ca45d0a74a8dc1e94",
+  "compared_with": "573c063b0250eff4",
+  "initial_queue": 29,
+  "used_utc": 4,
+  "baseline_asof": "2026-12-13T08:04:51+09:00",
+  "baseline_rank": 17,
+  "baseline_total": 0.5136904766162236,
+  "cutoff15": 0.5259603179636456,
+  "replay": "https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=44e512c32845a30d"
+}

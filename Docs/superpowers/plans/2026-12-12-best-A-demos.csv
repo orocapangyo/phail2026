@@ -1,0 +1,12 @@
+group,suite,instruction,first,second,q0_max_difference_rad,grip0_difference,rgb_mae_of_255,shoulder_swap,command15_rmse_rad,first_grip_above_half_s,second_grip_above_half_s
+L01,molmo.lab_v5,Remove the blocks from the bowl and put them on the table,F2,F7,0.0,0.0,0.190884,0,0.019136,13.596,19.008
+L02,molmo.lab_v5,Pick up the bottle from the box and put it on the table,F2,F7,0.0,0.0,0.221593,0,0.020245,32.472,14.058
+L03,molmo.lab_v5,Put the marker beside the mug,F1,F7,0.0,0.0,0.193713,0,0.031145,8.514,18.414
+L04,molmo.lab_v5,Remove the sponge from the drawer,F1,F6,0.0,0.0,0.174192,0,0.027449,15.84,31.218
+L05,robolab.lab_v5,Remove the blocks from the bowl and put them on the table,F2,F7,0.0,0.0,0.569308,0,0.039952,114.1333,39.6
+L06,robolab.lab_v5,Remove the bottle from the bowl and put it on the table,F2,F6,0.0,0.0,6.537162,0,0.028476,28.6,6.4667
+L07,robolab.lab_v5,Move the box to the left,F2,F7,0.0,0.0,0.592804,0,0.033793,,
+L08,robolab.lab_v5,Move the pan to the left,F7,F6,0.0,0.0,1.463954,0,0.038548,16.7333,32.0
+L09,robolab.lab_v5,Move the pen to the right,F7,F6,0.0,0.0,0.567822,0,0.084066,75.2,60.4667
+L10,robolab.lab_v5,"Pick up the pen from the cup and put it on the table, then move the cup",F7,F6,0.0,0.0,0.594549,0,0.060348,8.7333,11.5333
+L11,robolab.lab_v5,Pick up the cup and put it on the plate,F1,F7,0.0,0.0,1.024301,0,0.022533,8.0667,12.0667

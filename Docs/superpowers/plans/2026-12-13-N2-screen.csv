@@ -1,0 +1,5 @@
+suite,original_inputs,M2_credited,N_active,new_active,retained,received_M2_positive,other_frames,other_N,other_guard
+molmo.stage_2,96,42,26,26,26,0,1225,0,0
+molmo.lab_v5,107,72,13,13,13,0,683,97,8
+robolab.stage_2,94,54,16,16,16,0,736,27,24
+robolab.lab_v5,104,60,11,11,11,0,612,88,8

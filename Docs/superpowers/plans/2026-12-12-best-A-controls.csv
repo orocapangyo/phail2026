@@ -1,0 +1,45 @@
+group,suite,instruction,archive,success,best_native,native_mae,best_64x36,scaled_mae,first_grip_above_half_s,packet30_warning,retrieval_22,warning_and_retrieval_22,retrieval_73,warning_and_retrieval_73
+L04,molmo.lab_v5,Remove the sponge from the drawer,A,0,F1,0.4120771,F1,0.1749214,60.192,1,1,1,1,1
+L10,robolab.lab_v5,"Pick up the pen from the cup and put it on the table, then move the cup",A,0,F6,0.9170508,F6,0.5579191,234.1333,1,1,1,1,1
+L04,molmo.lab_v5,Remove the sponge from the drawer,C,0,F6,0.4837833,F6,0.1977291,99.132,1,1,1,1,1
+L10,robolab.lab_v5,"Pick up the pen from the cup and put it on the table, then move the cup",C,0,F6,0.9560555,F6,0.6108836,10.3333,0,1,0,1,0
+L04,molmo.lab_v5,Remove the sponge from the drawer,R1,1,F6,0.4148105,F6,0.1741923,15.84,0,1,0,1,0
+L10,robolab.lab_v5,"Pick up the pen from the cup and put it on the table, then move the cup",R1,0,F7,7.0971347,F7,6.8268925,28.6,0,0,0,0,0
+L04,molmo.lab_v5,Remove the sponge from the drawer,R2,0,F1,0.3582181,F1,0.1563055,60.588,0,1,0,1,0
+L10,robolab.lab_v5,"Pick up the pen from the cup and put it on the table, then move the cup",R2,0,F6,0.9375936,F6,0.5802233,8.8667,0,1,0,1,0
+L01,molmo.lab_v5,Remove the blocks from the bowl and put them on the table,A,0,F7,0.3384148,F7,0.1388171,9.702,0,1,0,1,0
+L02,molmo.lab_v5,Pick up the bottle from the box and put it on the table,A,0,F7,0.4425844,F7,0.1846484,12.936,0,1,0,1,0
+L03,molmo.lab_v5,Put the marker beside the mug,A,0,F1,0.4074894,F1,0.1665384,6.138,0,1,0,1,0
+L05,robolab.lab_v5,Remove the blocks from the bowl and put them on the table,A,0,F7,0.9834856,F7,0.6049556,41.1333,1,1,1,1,1
+L06,robolab.lab_v5,Remove the bottle from the bowl and put it on the table,A,0,F6,1.0072795,F6,0.5937049,,1,1,1,1,1
+L07,robolab.lab_v5,Move the box to the left,A,0,F7,0.9268839,F7,0.5806554,,0,1,0,0,0
+L08,robolab.lab_v5,Move the pan to the left,A,0,F6,0.9911431,F6,0.6139134,35.8667,0,1,0,1,0
+L09,robolab.lab_v5,Move the pen to the right,A,0,F6,0.8806267,F6,0.547928,157.8,0,1,0,0,0
+L11,robolab.lab_v5,Pick up the cup and put it on the plate,A,0,F7,0.99517,F7,0.6118102,7.3333,0,1,0,1,0
+L01,molmo.lab_v5,Remove the blocks from the bowl and put them on the table,C,0,F2,0.3869724,F2,0.1618615,12.672,0,1,0,1,0
+L02,molmo.lab_v5,Pick up the bottle from the box and put it on the table,C,1,F7,0.4355237,F7,0.1813947,16.104,0,1,0,1,0
+L03,molmo.lab_v5,Put the marker beside the mug,C,0,F7,0.3375883,F7,0.1357499,9.9,0,1,0,1,0
+L05,robolab.lab_v5,Remove the blocks from the bowl and put them on the table,C,0,F2,1.7265482,F2,1.3540433,,1,0,0,0,0
+L06,robolab.lab_v5,Remove the bottle from the bowl and put it on the table,C,0,F6,0.9974725,F6,0.599831,10.2,0,1,0,1,0
+L07,robolab.lab_v5,Move the box to the left,C,1,F7,2.0347186,F7,1.7267155,,0,0,0,0,0
+L08,robolab.lab_v5,Move the pan to the left,C,0,F7,1.1969164,F7,0.82209,116.6,0,1,0,1,0
+L09,robolab.lab_v5,Move the pen to the right,C,1,F6,0.883091,F6,0.5444346,41.6667,0,1,0,0,0
+L11,robolab.lab_v5,Pick up the cup and put it on the plate,C,1,F7,1.0063956,F7,0.6185079,12.9333,0,1,0,1,0
+L01,molmo.lab_v5,Remove the blocks from the bowl and put them on the table,R1,1,F7,0.4087187,F7,0.1594546,10.956,0,1,0,1,0
+L02,molmo.lab_v5,Pick up the bottle from the box and put it on the table,R1,1,F7,0.4367612,F7,0.1774151,14.916,0,1,0,1,0
+L03,molmo.lab_v5,Put the marker beside the mug,R1,1,F7,0.5287105,F7,0.1937133,8.514,0,1,0,1,0
+L05,robolab.lab_v5,Remove the blocks from the bowl and put them on the table,R1,0,F7,1.5890133,F7,1.2108633,,1,0,0,0,0
+L06,robolab.lab_v5,Remove the bottle from the bowl and put it on the table,R1,1,F2,4.0372942,F2,3.6826382,8.0667,0,0,0,0,0
+L07,robolab.lab_v5,Move the box to the left,R1,1,F2,1.366183,F7,1.0199893,,0,0,0,0,0
+L08,robolab.lab_v5,Move the pan to the left,R1,0,F6,1.5165021,F6,1.1285254,36.4667,0,0,0,0,0
+L09,robolab.lab_v5,Move the pen to the right,R1,0,F7,2.9385938,F7,2.6111267,17.7333,0,0,0,0,0
+L11,robolab.lab_v5,Pick up the cup and put it on the plate,R1,1,F7,1.4222873,F7,1.0243014,8.0667,0,0,0,0,0
+L01,molmo.lab_v5,Remove the blocks from the bowl and put them on the table,R2,1,F7,0.4856424,F7,0.1908845,13.596,0,1,0,1,0
+L02,molmo.lab_v5,Pick up the bottle from the box and put it on the table,R2,1,F7,0.5622873,F7,0.2215928,32.472,0,1,0,0,0
+L03,molmo.lab_v5,Put the marker beside the mug,R2,0,F1,0.4514337,F1,0.1798847,8.712,0,1,0,1,0
+L05,robolab.lab_v5,Remove the blocks from the bowl and put them on the table,R2,1,F7,0.9636655,F7,0.5693084,114.1333,1,1,1,1,1
+L06,robolab.lab_v5,Remove the bottle from the bowl and put it on the table,R2,1,F6,6.8652859,F6,6.5371618,28.6,0,0,0,0,0
+L07,robolab.lab_v5,Move the box to the left,R2,1,F7,0.934107,F7,0.5928042,,0,1,0,0,0
+L08,robolab.lab_v5,Move the pan to the left,R2,0,F6,0.9932926,F6,0.6100223,45.1333,0,1,0,1,0
+L09,robolab.lab_v5,Move the pen to the right,R2,0,F7,7.4101209,F7,7.1652187,,0,0,0,0,0
+L11,robolab.lab_v5,Pick up the cup and put it on the plate,R2,0,F7,1.0013507,F7,0.5950036,9.1333,0,1,0,1,0

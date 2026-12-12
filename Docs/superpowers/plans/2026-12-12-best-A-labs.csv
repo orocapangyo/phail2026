@@ -1,0 +1,111 @@
+suite,instruction,group,prior21,prior7,pi2,act2,R1,R2,A,C,prior7_success_median_s,R12_success_command_count,A_remaining_quiet60_s,A_prefix15,C_prefix15,A_min_R12_success_rmse15_rad,A_also_protected_prompt
+MolmoSpaces,Remove the blocks from the bowl and put them on the table,priority11,14,6,2,1,1,1,0,0,159.82,1830,131.6,success,success,0.022696,0
+MolmoSpaces,Pick up the bottle from the box and put it on the table,priority11,10,4,0,2,1,1,0,1,43.99,764,140.05,abstain,abstain,0.034655,0
+MolmoSpaces,Put the marker beside the mug,priority11,11,5,0,2,1,0,0,0,56.1,285,52.34,failure,failure,0.038013,0
+MolmoSpaces,Remove the sponge from the drawer,priority11,7,3,0,0,1,0,0,0,109.49,690,92.0,success,failure,0.016921,0
+RoboLab,Remove the blocks from the bowl and put them on the table,priority11,11,5,0,2,0,1,0,0,141.73,1133,136.07,success,failure,0.105459,0
+RoboLab,Remove the bottle from the bowl and put it on the table,priority11,13,5,2,1,1,1,0,0,127.33,1502,49.73,abstain,abstain,0.014857,0
+RoboLab,Move the box to the left,priority11,16,5,2,2,1,1,0,1,55.93,1826,77.67,success,success,0.022406,1
+RoboLab,Move the pan to the left,priority11,6,3,2,0,0,0,0,0,125.8,0,6.27,abstain,abstain,,1
+RoboLab,Move the pen to the right,priority11,7,3,0,0,0,0,0,1,76.87,0,69.87,abstain,abstain,,0
+RoboLab,"Pick up the pen from the cup and put it on the table, then move the cup",priority11,9,4,2,1,0,0,0,0,92.83,0,137.53,abstain,abstain,,0
+RoboLab,Pick up the cup and put it on the plate,priority11,15,5,2,1,1,0,0,1,25.0,225,51.67,failure,failure,0.038789,0
+MolmoSpaces,Take the banana and put it on the table,protected55,18,7,2,2,1,1,1,1,29.24,383,,abstain,abstain,0.044934,1
+MolmoSpaces,Remove the banana from the bowl,protected55,20,7,2,2,1,1,1,1,26.07,300,,abstain,abstain,0.019484,1
+MolmoSpaces,Put the blue cup on the tray,protected55,17,5,2,2,1,1,1,1,26.8,368,,abstain,abstain,0.046663,1
+MolmoSpaces,Put the bottle on the tray,protected55,17,7,2,2,1,1,1,1,38.15,430,,abstain,abstain,0.018154,1
+MolmoSpaces,Pick a Rubik's cube from the storage box and put it on the table,protected55,10,5,0,2,1,0,1,0,56.63,276,,failure,failure,0.0204,1
+MolmoSpaces,Take the Rubik's cube out of the bowl and put it on the table,protected55,19,7,2,2,1,1,1,1,24.09,307,,abstain,abstain,0.021872,1
+MolmoSpaces,Place the cup on the notebook,protected55,15,7,0,2,1,1,1,1,27.46,330,,abstain,abstain,0.026804,1
+MolmoSpaces,Remove the red cup from the box,protected55,12,6,0,2,1,1,1,0,53.43,526,,abstain,abstain,0.016625,1
+MolmoSpaces,Put the fork inside the open drawer,protected55,5,2,1,1,0,0,1,0,75.37,0,,abstain,abstain,,1
+MolmoSpaces,Take the marker out of the mug and put it on the table,protected55,18,7,2,2,1,1,1,1,23.89,270,,abstain,abstain,0.020029,1
+MolmoSpaces,Pick up the marker and put it on the right side of the table,protected55,18,7,2,2,1,1,1,1,39.01,443,,abstain,abstain,0.030468,1
+MolmoSpaces,Move the basket to the right,protected55,7,4,0,0,1,1,1,0,175.56,2443,,abstain,abstain,0.03444,1
+MolmoSpaces,Move the bowl to the right,protected55,17,7,2,2,1,1,1,1,17.62,261,,abstain,abstain,0.040723,1
+MolmoSpaces,Move the box to the left,protected55,5,1,0,0,0,1,1,0,26.27,165,69.23,failure,success,0.025501,1
+MolmoSpaces,Move the marker to the left,protected55,19,7,2,2,1,1,1,1,28.45,446,,abstain,abstain,0.01559,1
+MolmoSpaces,Move the mug to the left,protected55,17,7,2,2,1,1,1,1,34.12,406,,abstain,abstain,0.022897,1
+MolmoSpaces,Move the mug to the right,protected55,16,7,2,2,1,1,1,1,26.86,496,,abstain,abstain,0.04811,1
+MolmoSpaces,Move the pan to the left,protected55,7,3,2,0,0,0,1,0,177.41,0,,abstain,abstain,,1
+MolmoSpaces,Move the spoon to the left,protected55,17,7,2,2,1,1,1,1,61.51,630,,abstain,abstain,0.034389,1
+MolmoSpaces,Move the spoon to the right,protected55,17,7,2,2,1,1,1,1,24.09,375,,abstain,abstain,0.04026,1
+MolmoSpaces,Move the toy to the left,protected55,14,7,0,2,1,1,1,1,25.48,345,,abstain,abstain,0.032424,1
+MolmoSpaces,Remove the mug from the box and put it on the table,protected55,16,7,1,2,1,1,1,1,53.59,868,,abstain,abstain,0.015231,1
+MolmoSpaces,Put the pen in the bowl,protected55,14,6,0,2,1,1,1,1,29.34,411,,abstain,abstain,0.039689,1
+MolmoSpaces,Take the pen out of the glass and put it on the table,protected55,7,3,0,2,0,1,1,1,68.97,1260,,success,success,0.022732,1
+MolmoSpaces,Place the cube on the table,protected55,18,7,2,2,1,1,1,1,27.72,356,,abstain,abstain,0.030042,1
+MolmoSpaces,Place the mug at the center of the table,protected55,16,7,2,1,1,1,1,1,45.94,540,,abstain,abstain,0.020315,1
+MolmoSpaces,Put the cube in the bowl,protected55,19,7,2,2,1,1,1,1,23.5,300,,success,success,0.042393,1
+MolmoSpaces,Pick up the screwdriver from the cup and put it on the table,protected55,14,7,1,2,1,1,1,1,26.33,345,,abstain,abstain,0.035151,1
+MolmoSpaces,Pick up the toy and put it on the plate,protected55,17,7,2,2,1,1,1,1,21.25,300,,abstain,abstain,0.021061,1
+MolmoSpaces,Put the yellow block in the blue cup,protected55,15,6,2,2,1,1,1,1,54.05,630,,abstain,abstain,0.026742,1
+MolmoSpaces,Put the yellow block in the cup,protected55,17,7,2,2,1,1,1,0,19.8,298,,abstain,abstain,0.016589,1
+RoboLab,Put the green block in the box,protected55,16,6,0,2,1,1,1,1,23.17,451,,abstain,abstain,0.028454,1
+RoboLab,Put the bottle on top of the book,protected55,6,2,1,1,1,1,1,0,48.3,713,,success,success,0.027695,1
+RoboLab,Close the drawer,protected55,14,6,1,2,1,1,1,1,56.0,1108,,abstain,abstain,0.01131,1
+RoboLab,Close the top drawer,protected55,8,4,0,0,1,0,1,1,37.03,975,,failure,failure,0.043469,1
+RoboLab,Take the Rubik's cube out of the bowl and put it on the table,protected55,17,7,2,2,1,1,1,1,19.6,407,,abstain,abstain,0.018476,1
+RoboLab,Pick up the cup and put it on the left side of the table,protected55,9,4,2,2,1,0,1,0,21.4,408,,success,failure,0.027196,1
+RoboLab,Put the green block in the bowl,protected55,8,3,0,1,0,1,1,1,63.33,376,,failure,success,0.047994,1
+RoboLab,Place the green block onto the tray,protected55,16,7,0,2,1,1,1,1,28.53,476,,abstain,abstain,0.026659,1
+RoboLab,Remove the lemon from the bowl and put it on the table,protected55,18,7,2,2,1,1,1,1,19.27,363,,abstain,abstain,0.040044,1
+RoboLab,Remove the marker from the glass and put it on the table,protected55,16,6,2,2,1,1,1,1,38.27,753,,abstain,abstain,0.029892,1
+RoboLab,Put the marker in the glass,protected55,4,2,0,0,1,0,1,0,39.47,320,,success,success,0.036151,1
+RoboLab,Put the marker on the tray,protected55,18,7,2,2,1,1,1,1,25.87,505,,abstain,abstain,0.058343,1
+RoboLab,Move the mug to the left,protected55,18,7,2,2,1,1,1,1,20.8,423,,abstain,abstain,0.029367,1
+RoboLab,Move the spoon to the right,protected55,16,7,2,1,1,1,1,1,20.6,423,,abstain,abstain,0.026483,1
+RoboLab,Put the mug on the plate,protected55,18,7,2,2,1,1,1,1,28.67,491,,abstain,abstain,0.025321,1
+RoboLab,Take the pen out of the bowl and put it on the table,protected55,19,7,2,2,1,1,1,1,26.6,502,,abstain,abstain,0.019347,1
+RoboLab,Pick up the pen and put it on the table,protected55,7,1,0,2,0,0,1,0,32.87,0,,abstain,abstain,,1
+RoboLab,Place the cube on the table,protected55,19,7,2,2,1,1,1,1,21.07,379,,abstain,abstain,0.0319,1
+RoboLab,Put the cube in the bowl,protected55,16,6,2,2,1,0,1,1,33.53,287,,success,failure,0.028656,1
+RoboLab,Put the screwdriver on the table,protected55,17,7,2,2,1,1,1,1,24.27,420,,abstain,abstain,0.03171,1
+RoboLab,Put the screwdriver on the tray,protected55,18,7,2,2,1,1,1,1,14.93,405,,abstain,abstain,0.042285,1
+RoboLab,Take the spoon from the plate and put it on the table,protected55,18,7,2,2,1,1,1,1,22.87,509,,abstain,abstain,0.023343,1
+RoboLab,Pick up the toy and put it on the plate,protected55,17,7,2,2,1,1,1,1,19.07,359,,abstain,abstain,0.056442,1
+RoboLab,Put the yellow block in the blue cup,protected55,14,7,1,0,1,1,1,1,26.0,452,,abstain,abstain,0.016668,1
+MolmoSpaces,Put the banana in the basket,remaining44,0,0,0,0,0,0,0,0,,0,142.16,abstain,abstain,,0
+MolmoSpaces,Put the blocks in the bowl,remaining44,0,0,0,0,0,0,0,0,,0,130.28,abstain,abstain,,0
+MolmoSpaces,Put the bottle on top of the book,remaining44,3,1,0,1,0,0,0,1,55.57,0,,failure,failure,,1
+MolmoSpaces,Close the top drawer,remaining44,1,0,1,0,0,0,0,0,,0,111.28,failure,failure,,1
+MolmoSpaces,Put the cube in the drawer and close the drawer,remaining44,0,0,0,0,0,0,0,0,,0,135.5,abstain,abstain,,0
+MolmoSpaces,Remove the cube from the basket,remaining44,0,0,0,0,0,0,0,0,,0,,abstain,abstain,,0
+MolmoSpaces,Put the cup in the drawer,remaining44,3,2,0,1,0,0,0,0,41.91,0,81.77,abstain,abstain,,0
+MolmoSpaces,Flip over the plate,remaining44,0,0,0,0,0,0,0,0,,0,57.82,abstain,abstain,,0
+MolmoSpaces,Flip the cup over,remaining44,3,1,0,0,1,0,0,0,90.29,720,133.25,failure,success,0.023004,0
+MolmoSpaces,Put the knife in the cup,remaining44,0,0,0,0,0,0,0,0,,0,87.38,abstain,abstain,,0
+MolmoSpaces,Put the knife in the drawer,remaining44,4,1,1,1,0,0,0,1,77.42,0,61.12,abstain,abstain,,0
+MolmoSpaces,Remove the lid from the pan,remaining44,3,1,2,0,0,0,0,0,30.82,0,140.65,abstain,abstain,,0
+MolmoSpaces,Put the marker in the bowl,remaining44,8,2,2,2,0,0,0,0,71.91,0,10.69,abstain,abstain,,0
+MolmoSpaces,Put the orange block on top of the green block,remaining44,0,0,0,0,0,0,0,0,,0,147.05,failure,failure,,0
+MolmoSpaces,Remove the pen from the cup and put the pen on the book,remaining44,2,1,0,1,1,0,0,0,93.46,810,70.36,success,failure,0.019249,0
+MolmoSpaces,Put the screwdriver in the drawer and close it,remaining44,0,0,0,0,0,0,0,0,,0,,abstain,abstain,,0
+MolmoSpaces,"Put the spoon in the cup, then put the spoon on the table",remaining44,0,0,0,0,0,0,0,0,,0,146.78,abstain,abstain,,0
+MolmoSpaces,Stack the cups,remaining44,0,0,0,0,0,0,0,0,,0,,abstain,abstain,,0
+MolmoSpaces,Turn the marker to the right,remaining44,3,0,1,0,0,0,0,0,,0,,abstain,abstain,,0
+MolmoSpaces,Unstack the boxes on the table,remaining44,0,0,0,0,0,0,0,0,,0,142.36,abstain,abstain,,0
+RoboLab,Pick a block from the box and place it on the table,remaining44,3,2,0,0,0,0,0,0,52.0,0,,abstain,abstain,,0
+RoboLab,Pick up the book from the box and put it on the table,remaining44,0,0,0,0,0,0,0,0,,0,71.07,abstain,abstain,,0
+RoboLab,Pick the bottle and put it in the drawer,remaining44,0,0,0,0,0,0,0,0,,0,111.8,abstain,abstain,,0
+RoboLab,Put the bottle on the table,remaining44,2,2,0,0,0,0,0,0,184.73,0,119.4,abstain,abstain,,0
+RoboLab,Put the cube in the drawer and close the drawer,remaining44,0,0,0,0,0,0,0,0,,0,141.2,abstain,abstain,,0
+RoboLab,Flip over the plate,remaining44,0,0,0,0,0,0,0,0,,0,124.0,abstain,abstain,,0
+RoboLab,Flip the cup over,remaining44,1,0,1,0,0,0,0,0,,0,139.2,failure,failure,,0
+RoboLab,Put the fork inside the open drawer,remaining44,0,0,0,0,0,0,0,0,,0,60.13,abstain,abstain,,1
+RoboLab,Put the Lego in the open drawer and then close the drawer,remaining44,1,0,1,0,0,0,0,0,,0,14.4,abstain,abstain,,0
+RoboLab,Remove the lid from the storage box and put it on the table,remaining44,0,0,0,0,0,0,0,0,,0,21.6,abstain,abstain,,0
+RoboLab,Remove the lid from the pan,remaining44,1,0,1,0,0,0,0,0,,0,82.13,abstain,abstain,,0
+RoboLab,Put the marker inside the drawer,remaining44,3,0,2,0,0,0,0,1,,0,,abstain,abstain,,0
+RoboLab,Remove the marker from the box and place it on the table,remaining44,3,0,1,0,0,0,0,0,,0,41.8,abstain,abstain,,0
+RoboLab,Move the blue cup forward,remaining44,1,0,1,0,0,0,0,0,,0,79.07,abstain,abstain,,0
+RoboLab,Move the cup to the right then place the marker in it,remaining44,0,0,0,0,0,0,0,0,,0,,abstain,abstain,,0
+RoboLab,Move the marker forward,remaining44,1,0,0,0,0,0,0,0,,0,138.0,abstain,abstain,,0
+RoboLab,Move the pen to the left,remaining44,3,0,1,0,0,0,0,0,,0,69.33,abstain,abstain,,0
+RoboLab,Move the yellow block forward,remaining44,1,0,0,0,0,0,0,0,,0,134.67,abstain,abstain,,0
+RoboLab,Open the book,remaining44,0,0,0,0,0,0,0,0,,0,132.07,abstain,abstain,,0
+RoboLab,Put the orange block on top of the green block,remaining44,6,2,0,1,0,1,0,1,57.97,362,139.93,success,success,0.049654,0
+RoboLab,Put the pen in the mug,remaining44,2,1,0,1,0,0,0,0,165.2,0,69.33,abstain,abstain,,0
+RoboLab,Stack the cups inside the bowl,remaining44,0,0,0,0,0,0,0,0,,0,129.07,abstain,abstain,,0
+RoboLab,Unstack the boxes on the table,remaining44,0,0,0,0,0,0,0,0,,0,132.6,abstain,abstain,,0
+RoboLab,Unstack the cups,remaining44,0,0,0,0,0,0,0,0,,0,47.0,abstain,abstain,,0

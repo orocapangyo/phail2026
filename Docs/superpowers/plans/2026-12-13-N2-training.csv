@@ -1,0 +1,6 @@
+index,instruction,mode,teacher_first,first,success,requests,actions,seconds,end,weights_sha256
+912,pick up the towel and place it on the bowl.,raw,left,right,0.0,42,598,45.012,lost_alignment|not admitted,a916465b11a061bb514c744be3f9f4522a8da6eae522ae182778ed87b5935660
+912,pick up the towel and place it on the bowl.,steady,left,right,1.0,42,584,44.088,,91cb775391a6ebff49d4d8a29051f97915850e391e1d02f928e0ec5d729528c6
+912,pick up the towel and place it on the bowl.,steady,left,left,1.0,42,584,44.088,,91cb775391a6ebff49d4d8a29051f97915850e391e1d02f928e0ec5d729528c6
+1648,pick up the mug and place it on the bowl.,raw,left,right,1.0,26,360,27.126,complete,fba2c91b9eafe24beb327142623c27f0c4bf5e907216d0b12d74abcb37d4c85e
+1648,pick up the mug and place it on the bowl.,raw,left,left,1.0,26,360,27.126,complete,fba2c91b9eafe24beb327142623c27f0c4bf5e907216d0b12d74abcb37d4c85e

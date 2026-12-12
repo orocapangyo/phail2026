@@ -1,0 +1,25 @@
+model,suite,layout,instruction,case,selected,score,success,end_progress,requests,source_gap,stop
+M,RoboLab practice,same,Put any white plastic bottle in the square pail,test1,1,1.0,1,1.0,15,0.0,none
+M,RoboLab practice,same,put the bowl in the grey bin,test2,1,0.0,0,0.0,55,0.0,complete
+M,RoboLab practice,same,Stack the rubiks cubes in a tower,test3,1,1.0,1,1.0,28,0.0,none
+M,RoboLab practice,same,Put all the small plastic bottles in the square pail,test4,1,0.0,0,0.6666666865348816,154,0.0,lost_alignment
+M,RoboLab practice,same,Put the recyclable cartons in the grey bin,test5,1,0.0,0,0.5,71,0.0,lost_alignment
+M2,RoboLab practice,same,Put any white plastic bottle in the square pail,test1,1,1.0,1,1.0,15,0.0,none
+M2,RoboLab practice,same,put the bowl in the grey bin,test2,1,1.0,1,1.0,12,0.0,none
+M2,RoboLab practice,same,Stack the rubiks cubes in a tower,test3,1,1.0,1,1.0,28,0.0,none
+M2,RoboLab practice,same,Put all the small plastic bottles in the square pail,test4,1,0.0,0,0.6666666865348816,156,0.0,lost_alignment
+M2,RoboLab practice,same,Put the recyclable cartons in the grey bin,test5,1,0.0,0,0.5,71,0.0,lost_alignment
+M2,RoboLab practice,changed,Put any white plastic bottle in the square pail,test6,1,1.0,1,1.0,15,0.027886420488357544,none
+M2,RoboLab practice,changed,put the bowl in the grey bin,test7,1,1.0,1,1.0,13,0.04343479871749878,complete
+M2,MolmoSpaces practice,same,pick up the bowl.,episode-561,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,same,pick up the spoon.,episode-909,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,same,pick up the shaker.,episode-173,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,same,pick up the ladle.,episode-592,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,same,pick up the spatula.,episode-985,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,same,pick up the bowl.,episode-895,1,1.0,1,,10,0.0,
+M2,MolmoSpaces practice,camera order reversed,pick up the bowl.,episode-561,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,camera order reversed,pick up the spoon.,episode-909,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,camera order reversed,pick up the shaker.,episode-173,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,camera order reversed,pick up the ladle.,episode-592,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,camera order reversed,pick up the spatula.,episode-985,1,1.0,1,,9,0.0,
+M2,MolmoSpaces practice,camera order reversed,pick up the bowl.,episode-895,1,1.0,1,,10,0.0,

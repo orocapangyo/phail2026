@@ -1,0 +1,14 @@
+example,task,primary,route,reason,dropped,replies,added_replies,other_replies,sent,executed,added_commands,other_commands,command_error
+211,molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/211,1.0,molmoact2,,0,6,6,0,162,162,162,0,0.0
+422,molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/422,1.0,molmoact2,,0,11,11,0,327,327,327,0,0.0
+574,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/574,1.0,molmobot,,0,3,3,0,69,69,69,0,0.0
+745,molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/745,1.0,molmoact2,,0,10,10,0,270,269,269,0,0.0
+772,molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/772,1.0,molmoact2,complete,0,4,3,1,105,90,90,0,0.0
+789,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/789,1.0,molmobot,,0,5,5,0,140,140,140,0,0.0
+927,molmospaces-bench-v1/holodeck-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/927,1.0,molmobot,complete,0,21,9,12,347,342,251,91,0.0
+1011,molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1011,1.0,molmoact2,,0,5,5,0,124,123,123,0,0.0
+1054,molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1054,1.0,molmoact2,,0,5,5,0,131,131,131,0,0.0
+1068,molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1068,1.0,molmoact2,,0,3,3,0,90,90,90,0,0.0
+1133,molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1133,1.0,molmoact2,,0,3,3,0,79,79,79,0,0.0
+1235,molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1235,1.0,molmobot,complete,0,8,7,1,190,182,182,0,0.0
+1621,molmospaces-bench-v1/holodeck-objaverse/FrankaOpenHardBench/FrankaOpenHardBench_20260206_json_benchmark/1621,1.0,molmoact2,,0,5,5,0,139,139,139,0,0.0

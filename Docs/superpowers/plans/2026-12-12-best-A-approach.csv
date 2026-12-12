@@ -1,0 +1,9 @@
+candidate,id,model,task,contacted,objects,first_touch_sec,peak_during_touch_cm,no_contact,contact_only_at_5cm,lift_only_at_3cm,lift_only_at_5cm,lift_only_at_8cm,placed
+F,D01,A,OneBottleInSquarePailTask,1,3,11.9667,26.7918,0.0,0.0,1.0,1.0,1.0,0.0
+F,D01,F,OneBottleInSquarePailTask,1,3,12.1,29.3366,0.0,0.0,1.0,1.0,1.0,0.0
+F,D02,A,PlasticBottlesInSquarePailTask,2,3,11.9667,30.7954,0.3333333333333333,0.0,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.0
+F,D02,F,PlasticBottlesInSquarePailTask,3,3,13.4333,26.046,0.0,0.3333333333333333,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.0
+F,D03,A,RecycleCartonTask,0,2,,,1.0,0.0,0.0,0.0,0.0,0.0
+F,D03,F,RecycleCartonTask,0,2,,,1.0,0.0,0.0,0.0,0.0,0.0
+G,D01,A,OneBottleInSquarePailTask,1,3,11.9667,26.7918,0.0,0.0,1.0,1.0,1.0,0.0
+G,D01,G,OneBottleInSquarePailTask,1,3,21.5667,35.7814,0.0,0.0,1.0,1.0,1.0,0.0

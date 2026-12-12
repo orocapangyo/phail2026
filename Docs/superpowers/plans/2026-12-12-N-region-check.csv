@@ -1,0 +1,9 @@
+source,suite,original,region_pass,mixed,accepted_mixed,region_mixed
+A2,molmo.stage_2,14,14,685,0,0
+A2,molmo.lab_v5,8,8,432,50,4
+A2,robolab.stage_2,11,11,539,19,18
+A2,robolab.lab_v5,9,9,486,71,6
+M2,molmo.stage_2,14,14,685,0,0
+M2,molmo.lab_v5,8,8,432,50,4
+M2,robolab.stage_2,10,9,539,14,14
+M2,robolab.lab_v5,5,5,486,40,5

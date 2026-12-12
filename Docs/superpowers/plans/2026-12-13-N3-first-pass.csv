@@ -1,0 +1,14 @@
+index,instruction,M2,official_max_25,confirmed,first_steps,replay_steps,command_count,width,replay_hash
+211,open the drawer.,0,0,1,173,173,162,28,12ec3537c1eef056b6845ca615a171aa053127f4e2f2f65dfc415522a5ae5fd2
+422,open the dresser.,0,0,1,357,348,325,28,8466869e7c189c8d59551aca576525d8a681f5922974020b98245f9b9d3b420f
+574,pick up the spatula.,0,0,1,74,74,69,28,453b5206124ba4cd2a3a758d7ca3d7ceb0bf23875b60836158dab5622fbda946
+745,Pick up the smooth brown chicken egg and place it next to the transparent soap bottle with bronze pump,0,0,1,289,289,270,28,35caea785527802020f47053ad5ad0663fe202b63b01a73d684fec7e4342785d
+772,pick up the wheel.,0,0,1,95,95,88,28,43310872a8cd01b76fb92db2b916b22125d6b5c3a71710951c31a23032838278
+789,pick up the spoon and place it on the rustic clay bowl.,0,0,1,149,149,140,28,96b78639529694d39d4acc7532aeae9fff856357d8be22406ec441d897476619
+927,pick up the metal component and place it on the metal tin.,0,0,1,247,268,247,24,0b778d5709009ecdabec20511e22ecbdd69b16eac6b9763545a87ca5e55fc106
+1011,pick up the metallic multi-tool.,0,0,1,132,133,119,19,c0a81f61ebf4f2e7954c1a3b563c779b7e8aeac8fa1705eaa75c99eda3d288ea
+1054,pick up the smooth light blue dolphin.,0,0,1,140,140,131,28,f36706c66a7deca4f304ab02bc247d078d83b62b4a6940b5ba18809de4458856
+1068,pick up the album.,0,0,1,94,95,87,28,892c60e7f633de9e0a6ff8aca8608248b5ff10241b69e12a2f296872627accd5
+1133,pick up the micrometer.,0,0,1,84,84,79,28,023ca68f4b31cc9bade22550b93d84767215f5f7483c8be51674e9b10fbab925
+1235,pick up the colorful mosaic and place it on the bowl.,0,0,0,,,,,
+1621,open the tall wooden shelf.,0,0,1,148,148,139,28,5cf1fbeb7cc64a67e3602503cbf627b11e4eb971a36db79c3d21907a769a26e4

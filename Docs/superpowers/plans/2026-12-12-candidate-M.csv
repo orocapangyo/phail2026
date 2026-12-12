@@ -1,0 +1,28 @@
+suite,instruction,A,A2,training_examples,retained,M_on_A,M_on_A2,error_A_jpeg90,error_A2_jpeg90,C,R1,R2,A2_task,M2_on_A,video_A,M2_on_A2,video_A2,M2_on_C,video_C,M2_on_R1,video_R1,M2_on_R2,video_R2
+molmo.lab_v5,Close the top drawer,0,0,1,1,1,1,0.26389,0.2608,0,0,0,droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Remove the pen from the cup and put the pen on the book,0,0,2,2,1,1,0.21836,0.2338,0,1,0,droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Put the marker beside the mug,0,0,3,3,1,1,0.22222,0.2037,0,1,0,droid-sim-v0/droid-marker-beside-the-mug/DroidTask_marker_beside_the_mug/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Put the cup in the drawer,0,0,3,3,1,1,0.26389,0.24769,0,0,0,droid-sim-v0/droid-cup-in-the-drawer/DroidTask_cup_in_the_drawer/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Remove the lid from the pan,0,0,3,3,1,1,0.2446,0.2284,0,0,0,droid-sim-v0/droid-lid-off-the-pan/DroidTask_lid_off_the_pan/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Turn the marker to the right,0,0,3,2,1,1,0.22531,0.22531,0,0,0,droid-sim-v0/droid-turn-the-marker-right/DroidTask_turn_the_marker_right/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Pick up the bottle from the box and put it on the table,0,0,3,3,1,1,0.23765,0.24228,1,1,1,droid-sim-v0/droid-bottle-from-box-to-table/DroidTask_bottle_from_box_to_table/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Put the knife in the drawer,0,0,3,3,1,1,0.27623,0.25694,1,0,0,droid-sim-v0/droid-knife-in-the-drawer/DroidTask_knife_in_the_drawer/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Put the bottle on top of the book,0,0,3,2,1,1,0.24306,0.2338,1,0,0,droid-sim-v0/droid-bottle-on-top-of-book/DroidTask_bottle_on_top_of_book/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Remove the sponge from the drawer,0,0,3,3,1,1,0.26466,0.26157,0,1,0,droid-sim-v0/droid-sponge-out-of-the-drawer/DroidTask_sponge_out_of_the_drawer/v10/0,1,1,1,1,1,1,1,1,1,1
+molmo.lab_v5,Put the marker in the bowl,0,0,3,3,1,1,0.22608,0.21836,0,0,0,droid-sim-v0/droid-marker-in-bowl/DroidTask_marker_in_bowl/v10/0,1,1,1,1,1,1,1,1,1,1
+robolab.lab_v5,Pick a block from the box and place it on the table,0,0,3,3,1,1,0.6196,0.46682,0,0,0,BlockFromBoxToTableTask,1,1,1,1,1,1,1,1,1,1
+robolab.lab_v5,Remove the bottle from the bowl and put it on the table,0,0,3,3,1,1,0.43827,0.46836,0,1,1,BottleFromBowlToTableTask,1,1,1,1,1,1,0,1,1,1
+robolab.lab_v5,Put the bottle on the table,0,0,2,2,1,1,0.48148,0.44059,0,0,0,BottleOntoTableTask,1,1,1,1,0,1,1,1,0,1
+robolab.lab_v5,Flip the cup over,0,0,1,0,0,0,,,0,0,0,FlipTheCupOverTask,0,1,0,1,0,1,0,1,0,1
+robolab.lab_v5,Put the Lego in the open drawer and then close the drawer,0,0,1,1,0,0,,,0,0,0,LegoInDrawerThenCloseTask,0,1,0,1,0,1,0,1,0,1
+robolab.lab_v5,Remove the lid from the pan,0,0,1,1,1,1,1.16898,1.15123,0,0,0,LidOffThePanTask,1,1,1,1,1,1,0,1,1,1
+robolab.lab_v5,Put the marker inside the drawer,0,0,3,3,1,1,2.32253,1.02546,1,0,0,MarkerInsideTheDrawerTask,1,1,1,1,0,1,1,1,1,1
+robolab.lab_v5,Move the blue cup forward,0,0,1,1,1,1,0.4429,0.44213,0,0,0,MoveBlueCupForwardTask,1,1,1,1,1,1,1,1,0,1
+robolab.lab_v5,Move the box to the left,0,0,3,3,1,1,0.40201,0.40972,1,1,1,MoveBoxLeftTask,1,1,1,1,1,1,1,1,1,1
+robolab.lab_v5,Move the marker forward,0,0,1,1,1,1,1.12886,1.14969,0,0,0,MoveMarkerForwardTask,1,1,1,1,1,1,1,1,0,1
+robolab.lab_v5,Move the pan to the left,0,0,3,3,1,1,0.48534,2.73843,0,0,0,MovePanLeftTask,1,1,1,1,1,1,1,1,1,1
+robolab.lab_v5,Move the pen to the left,0,0,3,3,1,1,0.43133,0.41127,0,0,0,MovePenLeftTask,1,1,1,1,1,1,1,1,0,1
+robolab.lab_v5,Move the pen to the right,0,0,3,3,1,1,0.42824,0.4784,1,0,0,MovePenRightTask,1,1,1,1,1,1,1,1,1,1
+robolab.lab_v5,Move the yellow block forward,0,0,1,1,0,0,,,0,0,0,MoveYellowBlockForwardTask,0,1,0,1,0,1,0,1,0,1
+robolab.lab_v5,Put the orange block on top of the green block,0,0,3,3,1,1,0.45293,0.46836,1,0,1,OrangeBlockOnGreenBlockTask,1,1,1,1,1,1,0,1,1,1
+robolab.lab_v5,Put the pen in the mug,0,0,2,2,1,1,0.44136,0.43287,0,0,0,PenInTheMugTask,1,1,1,1,1,1,1,1,1,1

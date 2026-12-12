@@ -1,0 +1,331 @@
+run,suite,task,instruction,actual_success,A,C,A2,priority,screen,trigger_s,record_left_s,reference_n,successes,median_success_s,time_fits,signal_lags,time_ok_all_3
+R1,molmo.lab_v5,droid-sim-v0/droid-banana-in-the-basket/DroidTask_banana_in_the_basket/v10/0,Put the banana in the basket,0,0,0,0,0,no_reference,38.478,201.498,20,0,,,3,0
+R1,molmo.lab_v5,droid-sim-v0/droid-marker-to-right-of-table/DroidTask_marker_to_right_of_table/v10/0,Pick up the marker and put it on the right side of the table,1,1,1,1,0,no_trigger,,,20,17,42.834,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0,Close the top drawer,0,0,0,0,0,no_trigger,,,20,1,159.258,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-banana-onto-table/DroidTask_banana_onto_table/v10/0,Take the banana and put it on the table,1,1,1,1,0,no_trigger,,,20,17,30.36,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-knife-in-the-cup/DroidTask_knife_in_the_cup/v10/0,Put the knife in the cup,0,0,0,0,0,no_trigger,,,20,0,,,2,0
+R1,molmo.lab_v5,droid-sim-v0/droid-cube-out-of-the-bowl/DroidTask_cube_out_of_the_bowl/v10/0,Take the Rubik's cube out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,18,31.284,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-place-mug-on-table/DroidTask_place_mug_on_table/v10/0,Place the mug at the center of the table,1,1,1,1,0,no_trigger,,,20,15,70.752,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-blocks-in-the-bowl/DroidTask_blocks_in_the_bowl/v10/0,Put the blocks in the bowl,0,0,0,0,0,no_reference,140.514,99.462,20,0,,,3,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-basket-right/DroidTask_move_basket_right/v10/0,Move the basket to the right,1,1,0,1,0,no_trigger,,,20,6,161.502,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-cube-in-drawer-close/DroidTask_cube_in_drawer_close/v10/0,Put the cube in the drawer and close the drawer,0,0,0,0,0,no_reference,79.86,160.116,20,0,,,3,0
+R1,molmo.lab_v5,droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0,Remove the blocks from the bowl and put them on the table,1,0,0,1,1,no_trigger,,,20,13,167.508,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-banana-out-of-bowl/DroidTask_banana_out_of_bowl/v10/0,Remove the banana from the bowl,1,1,1,1,0,no_trigger,,,20,19,26.862,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0,Remove the pen from the cup and put the pen on the book,1,0,0,0,0,no_trigger,,,20,1,38.676,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-marker-beside-the-mug/DroidTask_marker_beside_the_mug/v10/0,Put the marker beside the mug,1,0,0,0,1,no_trigger,,,20,10,95.865,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-toy-onto-the-plate/DroidTask_toy_onto_the_plate/v10/0,Pick up the toy and put it on the plate,1,1,1,1,0,no_trigger,,,20,16,23.694,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-blue-cup-on-the-tray/DroidTask_blue_cup_on_the_tray/v10/0,Put the blue cup on the tray,1,1,1,1,0,no_trigger,,,20,16,39.666,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-bowl-right/DroidTask_move_bowl_right/v10/0,Move the bowl to the right,1,1,1,1,0,no_trigger,,,20,16,19.437,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-cup-in-the-drawer/DroidTask_cup_in_the_drawer/v10/0,Put the cup in the drawer,0,0,0,0,0,no_trigger,,,20,3,37.752,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-lid-off-the-pan/DroidTask_lid_off_the_pan/v10/0,Remove the lid from the pan,0,0,0,0,0,no_trigger,,,20,3,30.822,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-pen-in-the-bowl/DroidTask_pen_in_the_bowl/v10/0,Put the pen in the bowl,1,1,1,1,0,no_trigger,,,20,13,34.122,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-marker-out-of-the-mug/DroidTask_marker_out_of_the_mug/v10/0,Take the marker out of the mug and put it on the table,1,1,1,1,0,no_trigger,,,20,17,28.05,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0,Flip the cup over,1,0,0,1,0,no_trigger,,,20,2,215.556,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-turn-the-marker-right/DroidTask_turn_the_marker_right/v10/0,Turn the marker to the right,0,0,0,0,0,no_trigger,,,20,3,61.644,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-bottle-from-box-to-table/DroidTask_bottle_from_box_to_table/v10/0,Pick up the bottle from the box and put it on the table,1,0,1,0,1,no_trigger,,,20,9,42.504,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-box-left/DroidTask_move_box_left/v10/0,Move the box to the left,0,1,0,0,0,enough,113.586,126.39,20,5,53.856,4,3,1
+R1,molmo.lab_v5,droid-sim-v0/droid-fork-inside-open-drawer/DroidTask_fork_inside_open_drawer/v10/0,Put the fork inside the open drawer,0,1,0,0,0,no_trigger,,,20,5,64.548,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-place-cube-on-table/DroidTask_place_cube_on_table/v10/0,Place the cube on the table,1,1,1,1,0,no_trigger,,,20,17,38.214,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0,Take the pen out of the glass and put it on the table,0,1,1,1,0,short,206.316,33.66,20,7,68.97,1,3,0
+R1,molmo.lab_v5,droid-sim-v0/droid-spoon-in-cup-then-table/DroidTask_spoon_in_cup_then_table/v10/0,"Put the spoon in the cup, then put the spoon on the table",0,0,0,0,0,no_reference,130.218,109.758,20,0,,,3,0
+R1,molmo.lab_v5,droid-sim-v0/droid-bottle-on-the-tray/DroidTask_bottle_on_the_tray/v10/0,Put the bottle on the tray,1,1,1,1,0,no_trigger,,,20,16,28.347,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-marker-left/DroidTask_move_marker_left/v10/0,Move the marker to the left,1,1,1,1,0,no_trigger,,,20,18,29.04,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-knife-in-the-drawer/DroidTask_knife_in_the_drawer/v10/0,Put the knife in the drawer,0,0,1,0,0,no_trigger,,,20,4,62.634,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-orange-block-on-green-block/DroidTask_orange_block_on_green_block/v10/0,Put the orange block on top of the green block,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-stack-the-cups/DroidTask_stack_the_cups/v10/0,Stack the cups,0,0,0,0,0,no_reference,116.688,123.288,20,0,,,3,0
+R1,molmo.lab_v5,droid-sim-v0/droid-screwdriver-from-cup-to-table/DroidTask_screwdriver_from_cup_to_table/v10/0,Pick up the screwdriver from the cup and put it on the table,1,1,1,1,0,no_trigger,,,20,13,26.466,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-bottle-on-top-of-book/DroidTask_bottle_on_top_of_book/v10/0,Put the bottle on top of the book,0,0,1,0,0,no_trigger,,,20,3,76.824,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-mug-left/DroidTask_move_mug_left/v10/0,Move the mug to the left,1,1,1,1,0,no_trigger,,,20,16,39.864,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-screwdriver-in-drawer-close/DroidTask_screwdriver_in_drawer_close/v10/0,Put the screwdriver in the drawer and close it,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0,Pick a Rubik's cube from the storage box and put it on the table,1,1,0,1,0,no_trigger,,,20,9,56.628,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-mug-right/DroidTask_move_mug_right/v10/0,Move the mug to the right,1,1,1,1,0,no_trigger,,,20,15,26.862,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-sponge-out-of-the-drawer/DroidTask_sponge_out_of_the_drawer/v10/0,Remove the sponge from the drawer,1,0,0,0,1,no_trigger,,,20,6,118.47,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-cube-out-of-the-basket/DroidTask_cube_out_of_the_basket/v10/0,Remove the cube from the basket,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-pan-left/DroidTask_move_pan_left/v10/0,Move the pan to the left,0,1,0,0,0,no_trigger,,,20,7,154.242,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-yellow-block-in-blue-cup/DroidTask_yellow_block_in_blue_cup/v10/0,Put the yellow block in the blue cup,1,1,1,1,0,no_trigger,,,20,14,54.054,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-cup-on-the-notebook/DroidTask_cup_on_the_notebook/v10/0,Place the cup on the notebook,1,1,1,1,0,no_trigger,,,20,14,32.34,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-spoon-left/DroidTask_move_spoon_left/v10/0,Move the spoon to the left,1,1,1,1,0,no_trigger,,,20,16,55.077,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0,Remove the red cup from the box,1,1,0,0,0,no_trigger,,,20,11,52.866,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-move-spoon-right/DroidTask_move_spoon_right/v10/0,Move the spoon to the right,1,1,1,1,0,no_trigger,,,20,16,29.469,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-marker-in-bowl/DroidTask_marker_in_bowl/v10/0,Put the marker in the bowl,0,0,0,0,0,enough,73.326,156.684,20,8,49.368,7,3,1
+R1,molmo.lab_v5,droid-sim-v0/droid-move-toy-left/DroidTask_move_toy_left/v10/0,Move the toy to the left,1,1,1,1,0,no_trigger,,,20,13,32.538,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-mug-out-of-the-box/DroidTask_mug_out_of_the_box/v10/0,Remove the mug from the box and put it on the table,1,1,1,1,0,no_trigger,,,20,15,53.592,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-put-cube-in-bowl/DroidTask_put_cube_in_bowl/v10/0,Put the cube in the bowl,1,1,1,1,0,no_trigger,,,20,18,26.565,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-unstack-the-boxes/DroidTask_unstack_the_boxes/v10/0,Unstack the boxes on the table,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0,Put the yellow block in the cup,1,1,0,1,0,no_trigger,,,20,16,34.848,,0,0
+R1,molmo.lab_v5,droid-sim-v0/droid-flip-over-the-plate/DroidTask_flip_over_the_plate/v10/0,Flip over the plate,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,robolab.lab_v5,BlockFromBoxToTableTask,Pick a block from the box and place it on the table,0,0,0,0,0,no_trigger,,,20,3,47.7333,,0,0
+R1,robolab.lab_v5,BlockInTheBoxTask,Put the green block in the box,1,1,1,1,0,no_trigger,,,20,15,27.3333,,0,0
+R1,robolab.lab_v5,BlocksOutOfBowlTask,Remove the blocks from the bowl and put them on the table,0,0,0,1,1,enough,56.5333,183.4667,20,11,122.6667,7,3,1
+R1,robolab.lab_v5,BookFromBoxToTableTask,Pick up the book from the box and put it on the table,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,robolab.lab_v5,BottleFromBowlToTableTask,Remove the bottle from the bowl and put it on the table,1,0,0,0,1,no_trigger,,,20,12,51.1667,,0,0
+R1,robolab.lab_v5,BottleIntoTheDrawerTask,Pick the bottle and put it in the drawer,0,0,0,0,0,no_reference,80.9333,159.0667,20,0,,,3,0
+R1,robolab.lab_v5,BottleOnTopOfBookTask,Put the bottle on top of the book,1,1,0,0,0,no_trigger,,,20,5,28.2667,,0,0
+R1,robolab.lab_v5,BottleOntoTableTask,Put the bottle on the table,0,0,0,0,0,short,98.1333,131.8667,20,2,184.7333,0,3,0
+R1,robolab.lab_v5,CloseTheDrawerTask,Close the drawer,1,1,1,1,0,no_trigger,,,20,13,62.0667,,0,0
+R1,robolab.lab_v5,CloseTheTopDrawerTask,Close the top drawer,1,1,1,0,0,no_trigger,,,20,7,43.5333,,0,0
+R1,robolab.lab_v5,CubeInDrawerCloseTask,Put the cube in the drawer and close the drawer,0,0,0,0,0,no_reference,40.3333,199.6667,20,0,,,3,0
+R1,robolab.lab_v5,CubeOutOfTheBowlTask,Take the Rubik's cube out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,16,20.7333,,0,0
+R1,robolab.lab_v5,CupToLeftOfTableTask,Pick up the cup and put it on the left side of the table,1,1,0,1,0,no_trigger,,,20,8,26.7333,,0,0
+R1,robolab.lab_v5,FlipOverThePlateTask,Flip over the plate,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,robolab.lab_v5,FlipTheCupOverTask,Flip the cup over,0,0,0,0,0,short,32.9333,207.0667,20,1,223.2667,0,3,0
+R1,robolab.lab_v5,ForkInsideOpenDrawerTask,Put the fork inside the open drawer,0,0,0,1,0,no_reference,38.6667,121.3333,20,0,,,3,0
+R1,robolab.lab_v5,GreenBlockInBowlTask,Put the green block in the bowl,0,1,1,1,0,no_trigger,,,20,8,48.0,,0,0
+R1,robolab.lab_v5,GreenBlockOntoTheTrayTask,Place the green block onto the tray,1,1,1,1,0,no_trigger,,,20,15,31.6,,0,0
+R1,robolab.lab_v5,LegoInDrawerThenCloseTask,Put the Lego in the open drawer and then close the drawer,0,0,0,0,0,no_trigger,,,20,1,67.5333,,0,0
+R1,robolab.lab_v5,LemonFromBowlToTableTask,Remove the lemon from the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,17,19.2667,,0,0
+R1,robolab.lab_v5,LidOffTheBoxTask,Remove the lid from the storage box and put it on the table,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,robolab.lab_v5,LidOffThePanTask,Remove the lid from the pan,0,0,0,0,0,no_trigger,,,20,1,79.4667,,0,0
+R1,robolab.lab_v5,MarkerFromGlassToTableTask,Remove the marker from the glass and put it on the table,1,1,1,0,0,no_trigger,,,20,15,41.5333,,0,0
+R1,robolab.lab_v5,MarkerInTheGlassTask,Put the marker in the glass,1,1,0,0,0,no_trigger,,,20,3,44.6,,0,0
+R1,robolab.lab_v5,MarkerInsideTheDrawerTask,Put the marker inside the drawer,0,0,1,0,0,enough,38.4,101.6,20,3,45.9333,3,3,1
+R1,robolab.lab_v5,MarkerOnTheTrayTask,Put the marker on the tray,1,1,1,1,0,no_trigger,,,20,17,25.8667,,0,0
+R1,robolab.lab_v5,MarkerOutOfBoxTask,Remove the marker from the box and place it on the table,0,0,0,1,0,no_trigger,,,20,3,21.6667,,0,0
+R1,robolab.lab_v5,MoveBlueCupForwardTask,Move the blue cup forward,0,0,0,0,0,enough,50.4667,129.5333,20,1,53.6667,1,3,1
+R1,robolab.lab_v5,MoveBoxLeftTask,Move the box to the left,1,0,1,0,1,no_trigger,,,20,15,49.3333,,0,0
+R1,robolab.lab_v5,MoveCupRightAddMarkerTask,Move the cup to the right then place the marker in it,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,robolab.lab_v5,MoveMarkerForwardTask,Move the marker forward,0,0,0,0,0,short,128.0667,111.9333,20,1,202.3333,0,3,0
+R1,robolab.lab_v5,MoveMugLeftTask,Move the mug to the left,1,1,1,1,0,no_trigger,,,20,17,23.8,,0,0
+R1,robolab.lab_v5,MovePanLeftTask,Move the pan to the left,0,0,0,0,1,no_trigger,,,20,6,108.9667,,0,0
+R1,robolab.lab_v5,MovePenLeftTask,Move the pen to the left,0,0,0,0,0,enough,100.8667,69.1333,20,3,52.2,2,3,1
+R1,robolab.lab_v5,MovePenRightTask,Move the pen to the right,0,0,1,0,1,no_trigger,,,20,7,76.8667,,0,0
+R1,robolab.lab_v5,MoveSpoonRightTask,Move the spoon to the right,1,1,1,1,0,no_trigger,,,20,15,26.9333,,0,0
+R1,robolab.lab_v5,MoveYellowBlockForwardTask,Move the yellow block forward,0,0,0,0,0,no_trigger,,,20,1,240.0,,0,0
+R1,robolab.lab_v5,MugOnThePlateTask,Put the mug on the plate,1,1,1,1,0,no_trigger,,,20,17,28.6667,,0,0
+R1,robolab.lab_v5,OpenTheBookTask,Open the book,0,0,0,0,0,no_reference,184.2,55.8,20,0,,,3,0
+R1,robolab.lab_v5,OrangeBlockOnGreenBlockTask,Put the orange block on top of the green block,0,0,1,0,0,enough,98.9333,141.0667,20,6,48.2,6,3,1
+R1,robolab.lab_v5,PenInTheMugTask,Put the pen in the mug,0,0,0,0,0,short,43.6667,126.3333,20,2,108.9,1,3,0
+R1,robolab.lab_v5,PenOutOfBowlTask,Take the pen out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,18,28.2667,,0,0
+R1,robolab.lab_v5,PenOutThenMoveCupTask,"Pick up the pen from the cup and put it on the table, then move the cup",0,0,0,1,1,no_trigger,,,20,9,91.5333,,0,0
+R1,robolab.lab_v5,PickCupOntoPlateTask,Pick up the cup and put it on the plate,1,0,1,1,1,no_trigger,,,20,14,26.3,,0,0
+R1,robolab.lab_v5,PickPenOntoTableTask,Pick up the pen and put it on the table,0,1,0,1,0,short,200.5333,19.4667,20,7,43.2,0,3,0
+R1,robolab.lab_v5,PlaceCubeOnTableTask,Place the cube on the table,1,1,1,1,0,no_trigger,,,20,18,20.5,,0,0
+R1,robolab.lab_v5,PutCubeInBowlTask,Put the cube in the bowl,1,1,1,1,0,no_trigger,,,20,15,30.4,,0,0
+R1,robolab.lab_v5,ScrewdriverOnTableTask,Put the screwdriver on the table,1,1,1,1,0,no_trigger,,,20,16,24.4333,,0,0
+R1,robolab.lab_v5,ScrewdriverOnTheTrayTask,Put the screwdriver on the tray,1,1,1,1,0,no_trigger,,,20,17,18.6,,0,0
+R1,robolab.lab_v5,SpoonOffThePlateTask,Take the spoon from the plate and put it on the table,1,1,1,1,0,no_trigger,,,20,17,23.1333,,0,0
+R1,robolab.lab_v5,StackCupsInTheBowlTask,Stack the cups inside the bowl,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,robolab.lab_v5,ToyOntoThePlateTask,Pick up the toy and put it on the plate,1,1,1,1,0,no_trigger,,,20,16,20.7667,,0,0
+R1,robolab.lab_v5,UnstackTheBoxesTask,Unstack the boxes on the table,0,0,0,0,0,no_reference,186.4667,53.5333,20,0,,,3,0
+R1,robolab.lab_v5,UnstackTheCupsTask,Unstack the cups,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R1,robolab.lab_v5,YellowBlockInBlueCupTask,Put the yellow block in the blue cup,1,1,1,1,0,no_trigger,,,20,13,26.0,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-banana-in-the-basket/DroidTask_banana_in_the_basket/v10/0,Put the banana in the basket,0,0,0,0,0,no_reference,39.402,200.574,20,0,,,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-marker-to-right-of-table/DroidTask_marker_to_right_of_table/v10/0,Pick up the marker and put it on the right side of the table,1,1,1,1,0,no_trigger,,,20,17,42.834,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0,Close the top drawer,0,0,0,0,0,no_trigger,,,20,1,159.258,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-banana-onto-table/DroidTask_banana_onto_table/v10/0,Take the banana and put it on the table,1,1,1,1,0,no_trigger,,,20,17,30.36,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-knife-in-the-cup/DroidTask_knife_in_the_cup/v10/0,Put the knife in the cup,0,0,0,0,0,no_reference,98.67,141.306,20,0,,,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-cube-out-of-the-bowl/DroidTask_cube_out_of_the_bowl/v10/0,Take the Rubik's cube out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,18,31.284,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-place-mug-on-table/DroidTask_place_mug_on_table/v10/0,Place the mug at the center of the table,1,1,1,1,0,no_trigger,,,20,15,70.752,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-blocks-in-the-bowl/DroidTask_blocks_in_the_bowl/v10/0,Put the blocks in the bowl,0,0,0,0,0,no_reference,114.576,125.4,20,0,,,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-basket-right/DroidTask_move_basket_right/v10/0,Move the basket to the right,1,1,0,1,0,no_trigger,,,20,6,175.56,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-cube-in-drawer-close/DroidTask_cube_in_drawer_close/v10/0,Put the cube in the drawer and close the drawer,0,0,0,0,0,no_reference,69.828,170.148,20,0,,,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0,Remove the blocks from the bowl and put them on the table,1,0,0,1,1,no_trigger,,,20,13,167.508,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-banana-out-of-bowl/DroidTask_banana_out_of_bowl/v10/0,Remove the banana from the bowl,1,1,1,1,0,no_trigger,,,20,19,26.862,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0,Remove the pen from the cup and put the pen on the book,0,0,0,0,0,no_trigger,,,20,2,66.066,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-marker-beside-the-mug/DroidTask_marker_beside_the_mug/v10/0,Put the marker beside the mug,0,0,0,0,1,no_trigger,,,20,11,60.324,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-toy-onto-the-plate/DroidTask_toy_onto_the_plate/v10/0,Pick up the toy and put it on the plate,1,1,1,1,0,no_trigger,,,20,16,23.529,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-blue-cup-on-the-tray/DroidTask_blue_cup_on_the_tray/v10/0,Put the blue cup on the tray,1,1,1,1,0,no_trigger,,,20,16,39.666,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-bowl-right/DroidTask_move_bowl_right/v10/0,Move the bowl to the right,1,1,1,1,0,no_trigger,,,20,16,19.437,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-cup-in-the-drawer/DroidTask_cup_in_the_drawer/v10/0,Put the cup in the drawer,0,0,0,0,0,no_trigger,,,20,3,37.752,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-lid-off-the-pan/DroidTask_lid_off_the_pan/v10/0,Remove the lid from the pan,0,0,0,0,0,no_trigger,,,20,3,30.822,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-pen-in-the-bowl/DroidTask_pen_in_the_bowl/v10/0,Put the pen in the bowl,1,1,1,1,0,no_trigger,,,20,13,34.122,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-marker-out-of-the-mug/DroidTask_marker_out_of_the_mug/v10/0,Take the marker out of the mug and put it on the table,1,1,1,1,0,no_trigger,,,20,17,28.05,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0,Flip the cup over,0,0,0,1,0,no_trigger,,,20,3,213.51,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-turn-the-marker-right/DroidTask_turn_the_marker_right/v10/0,Turn the marker to the right,0,0,0,0,0,enough,109.89,120.12,20,3,61.644,2,3,1
+R2,molmo.lab_v5,droid-sim-v0/droid-bottle-from-box-to-table/DroidTask_bottle_from_box_to_table/v10/0,Pick up the bottle from the box and put it on the table,1,0,1,0,1,no_trigger,,,20,9,42.504,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-box-left/DroidTask_move_box_left/v10/0,Move the box to the left,1,1,0,0,0,no_trigger,,,20,4,75.273,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-fork-inside-open-drawer/DroidTask_fork_inside_open_drawer/v10/0,Put the fork inside the open drawer,0,1,0,0,0,no_trigger,,,20,5,64.548,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-place-cube-on-table/DroidTask_place_cube_on_table/v10/0,Place the cube on the table,1,1,1,1,0,no_trigger,,,20,17,38.214,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0,Take the pen out of the glass and put it on the table,1,1,1,1,0,risk,131.538,73.986,20,6,67.188,2,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-spoon-in-cup-then-table/DroidTask_spoon_in_cup_then_table/v10/0,"Put the spoon in the cup, then put the spoon on the table",0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-bottle-on-the-tray/DroidTask_bottle_on_the_tray/v10/0,Put the bottle on the tray,1,1,1,1,0,no_trigger,,,20,16,31.152,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-marker-left/DroidTask_move_marker_left/v10/0,Move the marker to the left,1,1,1,1,0,no_trigger,,,20,18,30.195,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-knife-in-the-drawer/DroidTask_knife_in_the_drawer/v10/0,Put the knife in the drawer,0,0,1,0,0,no_trigger,,,20,4,62.634,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-orange-block-on-green-block/DroidTask_orange_block_on_green_block/v10/0,Put the orange block on top of the green block,0,0,0,0,0,no_reference,163.746,76.23,20,0,,,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-stack-the-cups/DroidTask_stack_the_cups/v10/0,Stack the cups,0,0,0,0,0,no_reference,192.588,47.388,20,0,,,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-screwdriver-from-cup-to-table/DroidTask_screwdriver_from_cup_to_table/v10/0,Pick up the screwdriver from the cup and put it on the table,1,1,1,1,0,no_trigger,,,20,13,26.334,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-bottle-on-top-of-book/DroidTask_bottle_on_top_of_book/v10/0,Put the bottle on top of the book,0,0,1,0,0,short,148.302,91.674,20,3,76.824,1,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-mug-left/DroidTask_move_mug_left/v10/0,Move the mug to the left,1,1,1,1,0,no_trigger,,,20,16,39.138,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-screwdriver-in-drawer-close/DroidTask_screwdriver_in_drawer_close/v10/0,Put the screwdriver in the drawer and close it,0,0,0,0,0,no_reference,102.762,137.214,20,0,,,3,0
+R2,molmo.lab_v5,droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0,Pick a Rubik's cube from the storage box and put it on the table,0,1,0,1,0,enough,151.338,88.638,20,10,45.738,8,3,1
+R2,molmo.lab_v5,droid-sim-v0/droid-move-mug-right/DroidTask_move_mug_right/v10/0,Move the mug to the right,1,1,1,1,0,no_trigger,,,20,15,29.634,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-sponge-out-of-the-drawer/DroidTask_sponge_out_of_the_drawer/v10/0,Remove the sponge from the drawer,0,0,0,0,1,no_trigger,,,20,7,109.494,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-cube-out-of-the-basket/DroidTask_cube_out_of_the_basket/v10/0,Remove the cube from the basket,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-pan-left/DroidTask_move_pan_left/v10/0,Move the pan to the left,0,1,0,0,0,no_trigger,,,20,7,154.242,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-yellow-block-in-blue-cup/DroidTask_yellow_block_in_blue_cup/v10/0,Put the yellow block in the blue cup,1,1,1,1,0,no_trigger,,,20,14,43.329,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-cup-on-the-notebook/DroidTask_cup_on_the_notebook/v10/0,Place the cup on the notebook,1,1,1,1,0,no_trigger,,,20,14,29.502,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-spoon-left/DroidTask_move_spoon_left/v10/0,Move the spoon to the left,1,1,1,1,0,no_trigger,,,20,16,47.52,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0,Remove the red cup from the box,1,1,0,0,0,no_trigger,,,20,11,50.49,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-move-spoon-right/DroidTask_move_spoon_right/v10/0,Move the spoon to the right,1,1,1,1,0,no_trigger,,,20,16,25.707,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-marker-in-bowl/DroidTask_marker_in_bowl/v10/0,Put the marker in the bowl,0,0,0,0,0,enough,69.762,160.248,20,8,49.368,7,3,1
+R2,molmo.lab_v5,droid-sim-v0/droid-move-toy-left/DroidTask_move_toy_left/v10/0,Move the toy to the left,1,1,1,1,0,no_trigger,,,20,13,25.476,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-mug-out-of-the-box/DroidTask_mug_out_of_the_box/v10/0,Remove the mug from the box and put it on the table,1,1,1,1,0,no_trigger,,,20,15,58.41,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-put-cube-in-bowl/DroidTask_put_cube_in_bowl/v10/0,Put the cube in the bowl,1,1,1,1,0,no_trigger,,,20,18,24.09,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-unstack-the-boxes/DroidTask_unstack_the_boxes/v10/0,Unstack the boxes on the table,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0,Put the yellow block in the cup,1,1,0,1,0,no_trigger,,,20,16,34.848,,0,0
+R2,molmo.lab_v5,droid-sim-v0/droid-flip-over-the-plate/DroidTask_flip_over_the_plate/v10/0,Flip over the plate,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,robolab.lab_v5,BlockFromBoxToTableTask,Pick a block from the box and place it on the table,0,0,0,0,0,no_trigger,,,20,3,47.7333,,0,0
+R2,robolab.lab_v5,BlockInTheBoxTask,Put the green block in the box,1,1,1,1,0,no_trigger,,,20,15,27.3333,,0,0
+R2,robolab.lab_v5,BlocksOutOfBowlTask,Remove the blocks from the bowl and put them on the table,1,0,0,1,1,no_trigger,,,20,10,125.3333,,0,0
+R2,robolab.lab_v5,BookFromBoxToTableTask,Pick up the book from the box and put it on the table,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,robolab.lab_v5,BottleFromBowlToTableTask,Remove the bottle from the bowl and put it on the table,1,0,0,0,1,no_trigger,,,20,12,55.8,,0,0
+R2,robolab.lab_v5,BottleIntoTheDrawerTask,Pick the bottle and put it in the drawer,0,0,0,0,0,no_reference,52.4,187.6,20,0,,,3,0
+R2,robolab.lab_v5,BottleOnTopOfBookTask,Put the bottle on top of the book,1,1,0,0,0,no_trigger,,,20,5,28.2667,,0,0
+R2,robolab.lab_v5,BottleOntoTableTask,Put the bottle on the table,0,0,0,0,0,no_trigger,,,20,2,184.7333,,0,0
+R2,robolab.lab_v5,CloseTheDrawerTask,Close the drawer,1,1,1,1,0,no_trigger,,,20,13,63.0,,0,0
+R2,robolab.lab_v5,CloseTheTopDrawerTask,Close the top drawer,0,1,1,0,0,enough,58.8,181.2,20,8,72.7,7,3,1
+R2,robolab.lab_v5,CubeInDrawerCloseTask,Put the cube in the drawer and close the drawer,0,0,0,0,0,no_reference,74.8667,165.1333,20,0,,,3,0
+R2,robolab.lab_v5,CubeOutOfTheBowlTask,Take the Rubik's cube out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,16,19.8,,0,0
+R2,robolab.lab_v5,CupToLeftOfTableTask,Pick up the cup and put it on the left side of the table,0,1,0,1,0,enough,68.6667,61.3333,20,9,31.7333,7,3,1
+R2,robolab.lab_v5,FlipOverThePlateTask,Flip over the plate,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,robolab.lab_v5,FlipTheCupOverTask,Flip the cup over,0,0,0,0,0,short,60.8,179.2,20,1,223.2667,0,3,0
+R2,robolab.lab_v5,ForkInsideOpenDrawerTask,Put the fork inside the open drawer,0,0,0,1,0,no_reference,41.3333,118.6667,20,0,,,3,0
+R2,robolab.lab_v5,GreenBlockInBowlTask,Put the green block in the bowl,1,1,1,1,0,no_trigger,,,20,7,44.9333,,0,0
+R2,robolab.lab_v5,GreenBlockOntoTheTrayTask,Place the green block onto the tray,1,1,1,1,0,no_trigger,,,20,15,31.6,,0,0
+R2,robolab.lab_v5,LegoInDrawerThenCloseTask,Put the Lego in the open drawer and then close the drawer,0,0,0,0,0,no_trigger,,,20,1,67.5333,,0,0
+R2,robolab.lab_v5,LemonFromBowlToTableTask,Remove the lemon from the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,17,19.2667,,0,0
+R2,robolab.lab_v5,LidOffTheBoxTask,Remove the lid from the storage box and put it on the table,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,robolab.lab_v5,LidOffThePanTask,Remove the lid from the pan,0,0,0,0,0,no_trigger,,,20,1,79.4667,,0,0
+R2,robolab.lab_v5,MarkerFromGlassToTableTask,Remove the marker from the glass and put it on the table,1,1,1,0,0,no_trigger,,,20,15,41.8667,,0,0
+R2,robolab.lab_v5,MarkerInTheGlassTask,Put the marker in the glass,0,1,0,0,0,enough,50.3333,69.6667,20,4,39.4667,3,3,1
+R2,robolab.lab_v5,MarkerInsideTheDrawerTask,Put the marker inside the drawer,0,0,1,0,0,short,93.4,46.6,20,3,45.9333,1,3,0
+R2,robolab.lab_v5,MarkerOnTheTrayTask,Put the marker on the tray,1,1,1,1,0,no_trigger,,,20,17,26.3333,,0,0
+R2,robolab.lab_v5,MarkerOutOfBoxTask,Remove the marker from the box and place it on the table,0,0,0,1,0,enough,63.9333,76.0667,20,3,21.6667,2,3,1
+R2,robolab.lab_v5,MoveBlueCupForwardTask,Move the blue cup forward,0,0,0,0,0,no_trigger,,,20,1,53.6667,,0,0
+R2,robolab.lab_v5,MoveBoxLeftTask,Move the box to the left,1,0,1,0,1,no_trigger,,,20,15,49.3333,,0,0
+R2,robolab.lab_v5,MoveCupRightAddMarkerTask,Move the cup to the right then place the marker in it,0,0,0,0,0,no_reference,66.5333,93.4667,20,0,,,3,0
+R2,robolab.lab_v5,MoveMarkerForwardTask,Move the marker forward,0,0,0,0,0,no_trigger,,,20,1,202.3333,,0,0
+R2,robolab.lab_v5,MoveMugLeftTask,Move the mug to the left,1,1,1,1,0,no_trigger,,,20,17,24.3333,,0,0
+R2,robolab.lab_v5,MovePanLeftTask,Move the pan to the left,0,0,0,0,1,no_trigger,,,20,6,108.9667,,0,0
+R2,robolab.lab_v5,MovePenLeftTask,Move the pen to the left,0,0,0,0,0,enough,87.0667,82.9333,20,3,52.2,2,3,1
+R2,robolab.lab_v5,MovePenRightTask,Move the pen to the right,0,0,1,0,1,short,82.7333,87.2667,20,7,76.8667,2,3,0
+R2,robolab.lab_v5,MoveSpoonRightTask,Move the spoon to the right,1,1,1,1,0,no_trigger,,,20,15,21.8667,,0,0
+R2,robolab.lab_v5,MoveYellowBlockForwardTask,Move the yellow block forward,0,0,0,0,0,short,45.1333,194.8667,20,1,240.0,0,3,0
+R2,robolab.lab_v5,MugOnThePlateTask,Put the mug on the plate,1,1,1,1,0,no_trigger,,,20,17,28.0667,,0,0
+R2,robolab.lab_v5,OpenTheBookTask,Open the book,0,0,0,0,0,no_reference,92.9333,147.0667,20,0,,,3,0
+R2,robolab.lab_v5,OrangeBlockOnGreenBlockTask,Put the orange block on top of the green block,1,0,1,0,0,no_trigger,,,20,5,45.8667,,0,0
+R2,robolab.lab_v5,PenInTheMugTask,Put the pen in the mug,0,0,0,0,0,short,47.5333,122.4667,20,2,108.9,1,3,0
+R2,robolab.lab_v5,PenOutOfBowlTask,Take the pen out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,20,18,27.4333,,0,0
+R2,robolab.lab_v5,PenOutThenMoveCupTask,"Pick up the pen from the cup and put it on the table, then move the cup",0,0,0,1,1,no_trigger,,,20,9,91.5333,,0,0
+R2,robolab.lab_v5,PickCupOntoPlateTask,Pick up the cup and put it on the plate,0,0,1,1,1,enough,104.2,45.8,20,15,26.0667,12,3,1
+R2,robolab.lab_v5,PickPenOntoTableTask,Pick up the pen and put it on the table,0,1,0,1,0,no_trigger,,,20,7,43.2,,0,0
+R2,robolab.lab_v5,PlaceCubeOnTableTask,Place the cube on the table,1,1,1,1,0,no_trigger,,,20,18,20.5,,0,0
+R2,robolab.lab_v5,PutCubeInBowlTask,Put the cube in the bowl,0,1,1,1,0,no_trigger,,,20,16,30.1667,,0,0
+R2,robolab.lab_v5,ScrewdriverOnTableTask,Put the screwdriver on the table,1,1,1,1,0,no_trigger,,,20,16,24.6667,,0,0
+R2,robolab.lab_v5,ScrewdriverOnTheTrayTask,Put the screwdriver on the tray,1,1,1,1,0,no_trigger,,,20,17,17.2667,,0,0
+R2,robolab.lab_v5,SpoonOffThePlateTask,Take the spoon from the plate and put it on the table,1,1,1,1,0,no_trigger,,,20,17,23.2,,0,0
+R2,robolab.lab_v5,StackCupsInTheBowlTask,Stack the cups inside the bowl,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,robolab.lab_v5,ToyOntoThePlateTask,Pick up the toy and put it on the plate,1,1,1,1,0,no_trigger,,,20,16,20.7667,,0,0
+R2,robolab.lab_v5,UnstackTheBoxesTask,Unstack the boxes on the table,0,0,0,0,0,no_reference,162.1333,77.8667,20,0,,,3,0
+R2,robolab.lab_v5,UnstackTheCupsTask,Unstack the cups,0,0,0,0,0,no_trigger,,,20,0,,,0,0
+R2,robolab.lab_v5,YellowBlockInBlueCupTask,Put the yellow block in the blue cup,1,1,1,1,0,no_trigger,,,20,13,26.2667,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-banana-in-the-basket/DroidTask_banana_in_the_basket/v10/0,Put the banana in the basket,0,0,0,0,0,no_reference,36.894,203.082,21,0,,,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-marker-to-right-of-table/DroidTask_marker_to_right_of_table/v10/0,Pick up the marker and put it on the right side of the table,1,1,1,1,0,no_trigger,,,21,18,40.92,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0,Close the top drawer,0,0,0,0,0,short,157.74,82.236,21,1,159.258,0,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-banana-onto-table/DroidTask_banana_onto_table/v10/0,Take the banana and put it on the table,1,1,1,1,0,no_trigger,,,21,18,30.855,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-knife-in-the-cup/DroidTask_knife_in_the_cup/v10/0,Put the knife in the cup,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-cube-out-of-the-bowl/DroidTask_cube_out_of_the_bowl/v10/0,Take the Rubik's cube out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,21,19,31.152,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-place-mug-on-table/DroidTask_place_mug_on_table/v10/0,Place the mug at the center of the table,1,1,1,1,0,no_trigger,,,21,16,65.307,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-blocks-in-the-bowl/DroidTask_blocks_in_the_bowl/v10/0,Put the blocks in the bowl,0,0,0,0,0,no_reference,84.216,155.76,21,0,,,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-basket-right/DroidTask_move_basket_right/v10/0,Move the basket to the right,1,1,0,1,0,no_trigger,,,21,7,165.792,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-cube-in-drawer-close/DroidTask_cube_in_drawer_close/v10/0,Put the cube in the drawer and close the drawer,0,0,0,0,0,no_reference,46.002,193.974,21,0,,,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0,Remove the blocks from the bowl and put them on the table,1,0,0,1,1,no_trigger,,,21,14,162.888,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-banana-out-of-bowl/DroidTask_banana_out_of_bowl/v10/0,Remove the banana from the bowl,1,1,1,1,0,no_trigger,,,21,20,26.466,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0,Remove the pen from the cup and put the pen on the book,0,0,0,0,0,no_trigger,,,21,2,66.066,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-marker-beside-the-mug/DroidTask_marker_beside_the_mug/v10/0,Put the marker beside the mug,0,0,0,0,1,no_trigger,,,21,11,60.324,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-toy-onto-the-plate/DroidTask_toy_onto_the_plate/v10/0,Pick up the toy and put it on the plate,1,1,1,1,0,no_trigger,,,21,17,23.628,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-blue-cup-on-the-tray/DroidTask_blue_cup_on_the_tray/v10/0,Put the blue cup on the tray,1,1,1,1,0,no_trigger,,,21,17,39.402,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-bowl-right/DroidTask_move_bowl_right/v10/0,Move the bowl to the right,1,1,1,1,0,no_trigger,,,21,17,19.338,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-cup-in-the-drawer/DroidTask_cup_in_the_drawer/v10/0,Put the cup in the drawer,0,0,0,0,0,short,191.598,8.448,21,3,37.752,0,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-lid-off-the-pan/DroidTask_lid_off_the_pan/v10/0,Remove the lid from the pan,0,0,0,0,0,no_trigger,,,21,3,30.822,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-pen-in-the-bowl/DroidTask_pen_in_the_bowl/v10/0,Put the pen in the bowl,1,1,1,1,0,no_trigger,,,21,14,32.538,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-marker-out-of-the-mug/DroidTask_marker_out_of_the_mug/v10/0,Take the marker out of the mug and put it on the table,1,1,1,1,0,no_trigger,,,21,18,27.984,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0,Flip the cup over,1,0,0,1,0,no_trigger,,,21,3,213.51,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-turn-the-marker-right/DroidTask_turn_the_marker_right/v10/0,Turn the marker to the right,0,0,0,0,0,enough,62.172,167.838,21,3,61.644,3,3,1
+A2,molmo.lab_v5,droid-sim-v0/droid-bottle-from-box-to-table/DroidTask_bottle_from_box_to_table/v10/0,Pick up the bottle from the box and put it on the table,0,0,1,0,1,enough,131.076,108.9,21,10,43.56,9,3,1
+A2,molmo.lab_v5,droid-sim-v0/droid-move-box-left/DroidTask_move_box_left/v10/0,Move the box to the left,0,1,0,0,0,short,189.354,50.622,21,5,53.856,2,1,0
+A2,molmo.lab_v5,droid-sim-v0/droid-fork-inside-open-drawer/DroidTask_fork_inside_open_drawer/v10/0,Put the fork inside the open drawer,0,1,0,0,0,no_trigger,,,21,5,64.548,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-place-cube-on-table/DroidTask_place_cube_on_table/v10/0,Place the cube on the table,1,1,1,1,0,no_trigger,,,21,18,37.917,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0,Take the pen out of the glass and put it on the table,1,1,1,1,0,no_trigger,,,21,7,68.97,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-spoon-in-cup-then-table/DroidTask_spoon_in_cup_then_table/v10/0,"Put the spoon in the cup, then put the spoon on the table",0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-bottle-on-the-tray/DroidTask_bottle_on_the_tray/v10/0,Put the bottle on the tray,1,1,1,1,0,no_trigger,,,21,17,28.578,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-marker-left/DroidTask_move_marker_left/v10/0,Move the marker to the left,1,1,1,1,0,no_trigger,,,21,19,29.634,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-knife-in-the-drawer/DroidTask_knife_in_the_drawer/v10/0,Put the knife in the drawer,0,0,1,0,0,enough,114.18,115.83,21,4,62.634,4,3,1
+A2,molmo.lab_v5,droid-sim-v0/droid-orange-block-on-green-block/DroidTask_orange_block_on_green_block/v10/0,Put the orange block on top of the green block,0,0,0,0,0,no_reference,49.104,190.872,21,0,,,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-stack-the-cups/DroidTask_stack_the_cups/v10/0,Stack the cups,0,0,0,0,0,no_reference,235.554,4.422,21,0,,,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-screwdriver-from-cup-to-table/DroidTask_screwdriver_from_cup_to_table/v10/0,Pick up the screwdriver from the cup and put it on the table,1,1,1,1,0,no_trigger,,,21,14,26.4,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-bottle-on-top-of-book/DroidTask_bottle_on_top_of_book/v10/0,Put the bottle on top of the book,0,0,1,0,0,short,192.258,47.718,21,3,76.824,0,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-mug-left/DroidTask_move_mug_left/v10/0,Move the mug to the left,1,1,1,1,0,no_trigger,,,21,17,38.544,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-screwdriver-in-drawer-close/DroidTask_screwdriver_in_drawer_close/v10/0,Put the screwdriver in the drawer and close it,0,0,0,0,0,no_reference,69.102,170.874,21,0,,,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0,Pick a Rubik's cube from the storage box and put it on the table,1,1,0,1,0,no_trigger,,,21,10,45.738,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-mug-right/DroidTask_move_mug_right/v10/0,Move the mug to the right,1,1,1,1,0,no_trigger,,,21,16,28.248,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-sponge-out-of-the-drawer/DroidTask_sponge_out_of_the_drawer/v10/0,Remove the sponge from the drawer,0,0,0,0,1,short,107.844,132.132,21,7,109.494,3,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-cube-out-of-the-basket/DroidTask_cube_out_of_the_basket/v10/0,Remove the cube from the basket,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-pan-left/DroidTask_move_pan_left/v10/0,Move the pan to the left,0,1,0,0,0,short,215.622,24.354,21,7,154.242,0,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-yellow-block-in-blue-cup/DroidTask_yellow_block_in_blue_cup/v10/0,Put the yellow block in the blue cup,1,1,1,1,0,no_trigger,,,21,15,51.744,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-cup-on-the-notebook/DroidTask_cup_on_the_notebook/v10/0,Place the cup on the notebook,1,1,1,1,0,no_trigger,,,21,15,31.548,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-spoon-left/DroidTask_move_spoon_left/v10/0,Move the spoon to the left,1,1,1,1,0,no_trigger,,,21,17,48.642,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0,Remove the red cup from the box,0,1,0,0,0,enough,90.09,149.886,21,12,51.678,10,3,1
+A2,molmo.lab_v5,droid-sim-v0/droid-move-spoon-right/DroidTask_move_spoon_right/v10/0,Move the spoon to the right,1,1,1,1,0,no_trigger,,,21,17,27.324,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-marker-in-bowl/DroidTask_marker_in_bowl/v10/0,Put the marker in the bowl,0,0,0,0,0,short,176.484,53.526,21,8,49.368,4,3,0
+A2,molmo.lab_v5,droid-sim-v0/droid-move-toy-left/DroidTask_move_toy_left/v10/0,Move the toy to the left,1,1,1,1,0,no_trigger,,,21,14,29.007,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-mug-out-of-the-box/DroidTask_mug_out_of_the_box/v10/0,Remove the mug from the box and put it on the table,1,1,1,1,0,no_trigger,,,21,16,56.001,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-put-cube-in-bowl/DroidTask_put_cube_in_bowl/v10/0,Put the cube in the bowl,1,1,1,1,0,no_trigger,,,21,19,24.684,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-unstack-the-boxes/DroidTask_unstack_the_boxes/v10/0,Unstack the boxes on the table,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0,Put the yellow block in the cup,1,1,0,1,0,no_trigger,,,21,17,32.472,,0,0
+A2,molmo.lab_v5,droid-sim-v0/droid-flip-over-the-plate/DroidTask_flip_over_the_plate/v10/0,Flip over the plate,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,robolab.lab_v5,BlockFromBoxToTableTask,Pick a block from the box and place it on the table,0,0,0,0,0,no_trigger,,,21,3,47.7333,,0,0
+A2,robolab.lab_v5,BlockInTheBoxTask,Put the green block in the box,1,1,1,1,0,no_trigger,,,21,16,26.5,,0,0
+A2,robolab.lab_v5,BlocksOutOfBowlTask,Remove the blocks from the bowl and put them on the table,1,0,0,1,1,no_trigger,,,21,11,122.6667,,0,0
+A2,robolab.lab_v5,BookFromBoxToTableTask,Pick up the book from the box and put it on the table,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,robolab.lab_v5,BottleFromBowlToTableTask,Remove the bottle from the bowl and put it on the table,0,0,0,0,1,short,126.1333,23.8667,21,13,53.5333,1,3,0
+A2,robolab.lab_v5,BottleIntoTheDrawerTask,Pick the bottle and put it in the drawer,0,0,0,0,0,no_reference,81.0,159.0,21,0,,,3,0
+A2,robolab.lab_v5,BottleOnTopOfBookTask,Put the bottle on top of the book,0,1,0,0,0,no_trigger,,,21,6,29.0,,0,0
+A2,robolab.lab_v5,BottleOntoTableTask,Put the bottle on the table,0,0,0,0,0,no_trigger,,,21,2,184.7333,,0,0
+A2,robolab.lab_v5,CloseTheDrawerTask,Close the drawer,1,1,1,1,0,no_trigger,,,21,14,62.5333,,0,0
+A2,robolab.lab_v5,CloseTheTopDrawerTask,Close the top drawer,0,1,1,0,0,enough,51.8,188.2,21,8,72.7,7,3,1
+A2,robolab.lab_v5,CubeInDrawerCloseTask,Put the cube in the drawer and close the drawer,0,0,0,0,0,no_reference,42.4,197.6,21,0,,,3,0
+A2,robolab.lab_v5,CubeOutOfTheBowlTask,Take the Rubik's cube out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,21,17,20.0,,0,0
+A2,robolab.lab_v5,CupToLeftOfTableTask,Pick up the cup and put it on the left side of the table,1,1,0,1,0,no_trigger,,,21,9,31.7333,,0,0
+A2,robolab.lab_v5,FlipOverThePlateTask,Flip over the plate,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,robolab.lab_v5,FlipTheCupOverTask,Flip the cup over,0,0,0,0,0,short,44.8667,195.1333,21,1,223.2667,0,3,0
+A2,robolab.lab_v5,ForkInsideOpenDrawerTask,Put the fork inside the open drawer,1,0,0,1,0,risk,53.4,48.8,21,0,,,3,0
+A2,robolab.lab_v5,GreenBlockInBowlTask,Put the green block in the bowl,1,1,1,1,0,no_trigger,,,21,8,48.0,,0,0
+A2,robolab.lab_v5,GreenBlockOntoTheTrayTask,Place the green block onto the tray,1,1,1,1,0,no_trigger,,,21,16,31.0,,0,0
+A2,robolab.lab_v5,LegoInDrawerThenCloseTask,Put the Lego in the open drawer and then close the drawer,0,0,0,0,0,no_trigger,,,21,1,67.5333,,0,0
+A2,robolab.lab_v5,LemonFromBowlToTableTask,Remove the lemon from the bowl and put it on the table,1,1,1,1,0,no_trigger,,,21,18,19.4,,0,0
+A2,robolab.lab_v5,LidOffTheBoxTask,Remove the lid from the storage box and put it on the table,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,robolab.lab_v5,LidOffThePanTask,Remove the lid from the pan,0,0,0,0,0,no_trigger,,,21,1,79.4667,,0,0
+A2,robolab.lab_v5,MarkerFromGlassToTableTask,Remove the marker from the glass and put it on the table,0,1,1,0,0,short,99.3333,10.6667,21,16,41.7,0,3,0
+A2,robolab.lab_v5,MarkerInTheGlassTask,Put the marker in the glass,0,1,0,0,0,short,99.3333,20.6667,21,4,39.4667,0,3,0
+A2,robolab.lab_v5,MarkerInsideTheDrawerTask,Put the marker inside the drawer,0,0,1,0,0,short,110.1333,29.8667,21,3,45.9333,0,3,0
+A2,robolab.lab_v5,MarkerOnTheTrayTask,Put the marker on the tray,1,1,1,1,0,no_trigger,,,21,18,26.1,,0,0
+A2,robolab.lab_v5,MarkerOutOfBoxTask,Remove the marker from the box and place it on the table,1,0,0,1,0,no_trigger,,,21,3,21.6667,,0,0
+A2,robolab.lab_v5,MoveBlueCupForwardTask,Move the blue cup forward,0,0,0,0,0,short,110.9333,69.0667,21,1,53.6667,0,3,0
+A2,robolab.lab_v5,MoveBoxLeftTask,Move the box to the left,0,0,1,0,1,enough,85.8,94.2,21,16,52.6333,9,3,1
+A2,robolab.lab_v5,MoveCupRightAddMarkerTask,Move the cup to the right then place the marker in it,0,0,0,0,0,no_reference,78.0,82.0,21,0,,,3,0
+A2,robolab.lab_v5,MoveMarkerForwardTask,Move the marker forward,0,0,0,0,0,no_trigger,,,21,1,202.3333,,0,0
+A2,robolab.lab_v5,MoveMugLeftTask,Move the mug to the left,1,1,1,1,0,no_trigger,,,21,18,24.0667,,0,0
+A2,robolab.lab_v5,MovePanLeftTask,Move the pan to the left,0,0,0,0,1,no_trigger,,,21,6,108.9667,,0,0
+A2,robolab.lab_v5,MovePenLeftTask,Move the pen to the left,0,0,0,0,0,enough,46.4667,123.5333,21,3,52.2,2,3,1
+A2,robolab.lab_v5,MovePenRightTask,Move the pen to the right,0,0,1,0,1,no_trigger,,,21,7,76.8667,,0,0
+A2,robolab.lab_v5,MoveSpoonRightTask,Move the spoon to the right,1,1,1,1,0,no_trigger,,,21,16,24.4,,0,0
+A2,robolab.lab_v5,MoveYellowBlockForwardTask,Move the yellow block forward,0,0,0,0,0,no_trigger,,,21,1,240.0,,0,0
+A2,robolab.lab_v5,MugOnThePlateTask,Put the mug on the plate,1,1,1,1,0,no_trigger,,,21,18,28.3667,,0,0
+A2,robolab.lab_v5,OpenTheBookTask,Open the book,0,0,0,0,0,no_reference,105.8,134.2,21,0,,,3,0
+A2,robolab.lab_v5,OrangeBlockOnGreenBlockTask,Put the orange block on top of the green block,0,0,1,0,0,no_trigger,,,21,6,48.2,,0,0
+A2,robolab.lab_v5,PenInTheMugTask,Put the pen in the mug,0,0,0,0,0,short,123.5333,46.4667,21,2,108.9,0,3,0
+A2,robolab.lab_v5,PenOutOfBowlTask,Take the pen out of the bowl and put it on the table,1,1,1,1,0,no_trigger,,,21,19,28.2667,,0,0
+A2,robolab.lab_v5,PenOutThenMoveCupTask,"Pick up the pen from the cup and put it on the table, then move the cup",1,0,0,1,1,no_trigger,,,21,9,91.5333,,0,0
+A2,robolab.lab_v5,PickCupOntoPlateTask,Pick up the cup and put it on the plate,1,0,1,1,1,no_trigger,,,21,15,26.0667,,0,0
+A2,robolab.lab_v5,PickPenOntoTableTask,Pick up the pen and put it on the table,1,1,0,1,0,no_trigger,,,21,7,43.2,,0,0
+A2,robolab.lab_v5,PlaceCubeOnTableTask,Place the cube on the table,1,1,1,1,0,no_trigger,,,21,19,20.6667,,0,0
+A2,robolab.lab_v5,PutCubeInBowlTask,Put the cube in the bowl,1,1,1,1,0,no_trigger,,,21,16,30.1667,,0,0
+A2,robolab.lab_v5,ScrewdriverOnTableTask,Put the screwdriver on the table,1,1,1,1,0,no_trigger,,,21,17,24.6,,0,0
+A2,robolab.lab_v5,ScrewdriverOnTheTrayTask,Put the screwdriver on the tray,1,1,1,1,0,no_trigger,,,21,18,17.9333,,0,0
+A2,robolab.lab_v5,SpoonOffThePlateTask,Take the spoon from the plate and put it on the table,1,1,1,1,0,no_trigger,,,21,18,23.1667,,0,0
+A2,robolab.lab_v5,StackCupsInTheBowlTask,Stack the cups inside the bowl,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,robolab.lab_v5,ToyOntoThePlateTask,Pick up the toy and put it on the plate,1,1,1,1,0,no_trigger,,,21,17,20.2,,0,0
+A2,robolab.lab_v5,UnstackTheBoxesTask,Unstack the boxes on the table,0,0,0,0,0,no_reference,101.4,138.6,21,0,,,3,0
+A2,robolab.lab_v5,UnstackTheCupsTask,Unstack the cups,0,0,0,0,0,no_trigger,,,21,0,,,0,0
+A2,robolab.lab_v5,YellowBlockInBlueCupTask,Put the yellow block in the blue cup,1,1,1,1,0,no_trigger,,,21,14,26.1333,,0,0

@@ -1,0 +1,6 @@
+anchor,next,prior_runs,threshold,selected,recovered,other,other_recovered,protected,lost,fragile,fragile_lost,stable,stable_lost
+Family4,Family5,3,2,9,6,49,9,52,8,6,3,42,3
+Family5,Family6,4,2,8,6,43,4,59,12,11,5,39,2
+Family6,Family7,5,3,7,4,46,5,57,9,11,6,37,2
+Family7,A,6,3,8,6,45,4,57,12,7,5,35,0
+A,C,7,3,11,4,44,4,55,11,5,5,35,1

@@ -1,0 +1,51 @@
+suite,task,instruction,M2,prior_count,full,any_credit,paired_M2,paired_N
+robolab.stage_2,OneBottleInSquarePailTask,Put any white plastic bottle in the square pail,0.0,25,19,19,0.0,0.0
+robolab.stage_2,BowlInBinTask,put the bowl in the grey bin,0.0,25,13,13,1.0,1.0
+robolab.stage_2,FruitsMovingOrangeOrLimeTask,Move an orange or a lime to the wood bowl,0.0,25,9,9,0.0,0.0
+robolab.lab_v5,MovePenLeftTask,Move the pen to the left,0.0,25,3,3,,
+robolab.stage_2,ReorientRedMugTask,Put the red mug upright so that the opening is facing upwards.,0.0,25,3,7,0.0,1.0
+robolab.lab_v5,BottleOntoTableTask,Put the bottle on the table,0.0,25,2,2,,
+robolab.stage_2,MoveBananaToBagelPlateTask,Move the bananas to the bagel plate,0.0,25,2,14,0.0,0.0
+robolab.stage_2,RecycleCartonTask,Put the recyclable cartons in the grey bin,0.0,25,2,5,0.0,0.0
+robolab.stage_2,RubiksCubeThenBananaTask,Put the cube then the banana in the bowl,0.0,25,2,4,0.0,1.0
+robolab.stage_2,PlasticBottlesInSquarePailTask,Put all the small plastic bottles in the square pail,0.0,25,2,22,0.0,0.0
+robolab.lab_v5,MoveMarkerForwardTask,Move the marker forward,0.0,25,1,1,,
+robolab.stage_2,MouseOnKeyboardTask,Put the computer mouse on the keyboard,0.0,25,1,1,1.0,1.0
+robolab.stage_2,PhoneOrRemoteInBinTask,Put the phone or the remote in the grey bin,0.0,25,1,1,0.0,1.0
+robolab.lab_v5,FlipTheCupOverTask,Flip the cup over,0.0,25,1,1,,
+robolab.lab_v5,LegoInDrawerThenCloseTask,Put the Lego in the open drawer and then close the drawer,0.0,25,1,1,,
+robolab.lab_v5,MoveYellowBlockForwardTask,Move the yellow block forward,0.0,25,1,1,,
+robolab.stage_2,ReorientJugTask,Stand the jug upright,0.0,25,1,5,0.0,0.0
+molmo.lab_v5,droid-sim-v0/droid-banana-in-the-basket/DroidTask_banana_in_the_basket/v10/0,Put the banana in the basket,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-blocks-in-the-bowl/DroidTask_blocks_in_the_bowl/v10/0,Put the blocks in the bowl,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-cube-in-drawer-close/DroidTask_cube_in_drawer_close/v10/0,Put the cube in the drawer and close the drawer,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-cube-out-of-the-basket/DroidTask_cube_out_of_the_basket/v10/0,Remove the cube from the basket,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-flip-over-the-plate/DroidTask_flip_over_the_plate/v10/0,Flip over the plate,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-knife-in-the-cup/DroidTask_knife_in_the_cup/v10/0,Put the knife in the cup,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-orange-block-on-green-block/DroidTask_orange_block_on_green_block/v10/0,Put the orange block on top of the green block,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-screwdriver-in-drawer-close/DroidTask_screwdriver_in_drawer_close/v10/0,Put the screwdriver in the drawer and close it,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-spoon-in-cup-then-table/DroidTask_spoon_in_cup_then_table/v10/0,"Put the spoon in the cup, then put the spoon on the table",0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-stack-the-cups/DroidTask_stack_the_cups/v10/0,Stack the cups,0.0,25,0,0,,
+molmo.lab_v5,droid-sim-v0/droid-unstack-the-boxes/DroidTask_unstack_the_boxes/v10/0,Unstack the boxes on the table,0.0,25,0,0,,
+robolab.stage_2,BBQSauceInBinTask,Put the red BBQ sauce bottles in the grey bin,0.0,25,0,2,,
+robolab.stage_2,BowlStackingLeftOnRightTask,Stack the left bowl on the right bowl,0.0,25,0,0,,
+robolab.stage_2,FoodPacking2BoxesTask,Pack boxed foods into the bin,0.0,25,0,0,,
+robolab.stage_2,KeyboardOutOfBinTask,Take the keyboard out of the bin and put it on the table,0.0,25,0,0,,
+robolab.stage_2,MarkerInMugTask,Put the whiteboard marker in the mug,0.0,25,0,0,,
+robolab.stage_2,ThrowAwaySnacksTask,Put away the snacks in the bin,0.0,25,0,1,,
+robolab.stage_2,ToolsPickingAllHammersTask,Take out all the hammers and put them on the table,0.0,25,0,0,,
+robolab.stage_2,UtensilsInMugTask,Put the fork and spoon in the ceramicmug,0.0,25,0,0,,
+robolab.lab_v5,BookFromBoxToTableTask,Pick up the book from the box and put it on the table,0.0,25,0,0,,
+robolab.lab_v5,BottleIntoTheDrawerTask,Pick the bottle and put it in the drawer,0.0,25,0,0,,
+robolab.lab_v5,CubeInDrawerCloseTask,Put the cube in the drawer and close the drawer,0.0,25,0,0,,
+robolab.lab_v5,FlipOverThePlateTask,Flip over the plate,0.0,25,0,0,,
+robolab.lab_v5,LidOffTheBoxTask,Remove the lid from the storage box and put it on the table,0.0,25,0,0,,
+robolab.lab_v5,MoveCupRightAddMarkerTask,Move the cup to the right then place the marker in it,0.0,25,0,0,,
+robolab.lab_v5,OpenTheBookTask,Open the book,0.0,25,0,0,,
+robolab.lab_v5,StackCupsInTheBowlTask,Stack the cups inside the bowl,0.0,25,0,0,,
+robolab.lab_v5,UnstackTheBoxesTask,Unstack the boxes on the table,0.0,25,0,0,,
+robolab.lab_v5,UnstackTheCupsTask,Unstack the cups,0.0,25,0,0,,
+robolab.stage_2,BlockStackingOrderAgnosticTask,Stack the blocks into a tower,0.0,25,0,17,,
+robolab.stage_2,FoodPacking3CansTask,Pack canned foods into the bin,0.0,25,0,13,,
+robolab.stage_2,PutTwoMugsOnShelfTask,Put two (2) mugs on the wire shelf,0.0,25,0,7,,
+robolab.stage_2,YellowAndWhiteObjectsInBinTask,Put all white objects and yellow objects in the grey bin,0.0,25,0,2,,

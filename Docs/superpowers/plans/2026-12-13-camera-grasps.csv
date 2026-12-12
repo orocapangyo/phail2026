@@ -1,0 +1,9 @@
+example,instruction,yaw_left,yaw_right,base,method,est_left,est_right,requests,commands,ticks,hold,strict,stop,actions_hash
+295,pick up the cream candle.,0.73,-1.12,0,yaw,0.7250000000000001,-1.125,12,271,301,5,1,complete,8251759958f84cb5e9d3f36f5cf1f52dd07b03314c4d92aca63521d763e877f6
+295,pick up the cream candle.,0.0,0.0,1,base,0,0,12,271,301,5,1,complete,8251759958f84cb5e9d3f36f5cf1f52dd07b03314c4d92aca63521d763e877f6
+971,pick up the fork.,0.73,-1.12,0,yaw,0.7250000000000001,-1.125,9,212,239,8,1,complete,a02e91c8e516823b1434cba6c821ca6ffe636230c7b2c713be1d2853d2aac695
+971,pick up the fork.,0.0,0.0,1,base,0,0,9,212,239,8,1,complete,a02e91c8e516823b1434cba6c821ca6ffe636230c7b2c713be1d2853d2aac695
+1146,pick up the red apple.,0.73,-1.12,0,yaw,0.7250000000000001,-1.125,13,223,249,0,1,complete,2a701fa9b179b77778d37d80b4a963f6b7c5b0913ad4779958fc4c30384313f0
+1146,pick up the red apple.,0.0,0.0,1,base,0,0,13,223,249,0,1,complete,2a701fa9b179b77778d37d80b4a963f6b7c5b0913ad4779958fc4c30384313f0
+1433,pick up the brown egg.,0.73,-1.12,0,yaw,0.7250000000000001,-1.125,17,262,303,6,1,complete,4b8ad5da278adcf0b5c574757b359c3bd7f976d92f0c7fd67391826701f379a2
+1433,pick up the brown egg.,0.0,0.0,1,base,0,0,17,262,303,6,1,complete,4b8ad5da278adcf0b5c574757b359c3bd7f976d92f0c7fd67391826701f379a2
