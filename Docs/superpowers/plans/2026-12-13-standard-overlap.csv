@@ -1,0 +1,17 @@
+idx,task,source,official,trial,status,selected,room,confirmed,returned
+2,PlasticBottlesInSquarePailTask,N9S,0.6666666865348816,1.0,gain,1,0.3333333134651184,1894,0
+3,BBQSauceInBinTask,N9X,0.0,1.0,gain,1,1.0,360,375
+8,KeyboardOutOfBinTask,N10H,0.0,1.0,practice,1,1.0,399,0
+10,RedItemsInBinTask,N9X,1.0,1.0,already,0,0.0,497,0
+11,RubiksCubeThenBananaTask,N9S,1.0,1.0,already,0,0.0,491,0
+16,WhiteMugInCenterOfTableTask,N9K,1.0,1.0,already,0,0.0,285,111
+20,PutTwoMugsOnShelfTask,N9K,0.0,0.0,rejected,0,0.0,1191,1089
+21,MoveBananaToBagelPlateTask,N9X,0.5,1.0,gain,1,0.5,977,0
+24,MouseOnKeyboardTask,N9S,1.0,1.0,already,0,0.0,790,0
+26,ReorientJugTask,N9K,0.0,0.0,rejected,0,0.0,543,245
+28,ToyInBinTask,N9K,0.0,1.0,recover,1,1.0,563,0
+33,BowlStackingLeftOnRightTask,N10G,1.0,1.0,already,0,0.0,199,0
+36,FoodPacking2CansTask,N9K,0.0,1.0,rejected,0,0.0,534,855
+37,ThrowAwaySnacksTask,N9X,0.0,0.5,gain,1,0.5,611,863
+46,WoodSpatulaToBowlTask,N9X,0.0,1.0,gain,1,1.0,335,150
+47,MarkerInMugTask,N10G,0.0,1.0,practice,1,1.0,295,0
