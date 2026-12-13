@@ -276,3 +276,6 @@ docker.io/robertchoi0631/molmoact2-droid-steps5@sha256:0a3d382d74ce50f563ca27a72
 
 <!-- daily-plan:closed -->
 마감 시 체크리스트 기준 완료 52개, 미완료 6개. 미완료 항목은 자정에 다음 날짜 계획으로 이월한다.
+
+<!-- daily-plan:next -->
+[다음 날 액션플랜](2026-12-14-daily-actions.md)
