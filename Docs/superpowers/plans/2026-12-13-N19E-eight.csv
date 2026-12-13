@@ -1,0 +1,9 @@
+﻿번호,과제,과제명,N9C 공식,N13T 공식,증감,N9C 공개 배치 진행값,N13T 계획한 전용 동작,대안 동작,대안 재현 명령 수
+0,큐브와 블록을 통에 넣기,CubesAndBlocksInBinTask,1.0,0.875,-0.125,0.3333333432674408,,preserve00,2906
+6,바나나 다음 큐브 옮기기,BananaThenRubiksCubeTask,1.0,0.0,-1.0,0.5,,preserve06,762
+7,그릇을 통에 넣기,BowlInBinTask,1.0,0.0,-1.0,1.0,h07_00,preserve07,261
+10,빨간 물건을 통에 넣기,RedItemsInBinTask,1.0,0.0,-1.0,0.0,h10_00,preserve10,870
+24,마우스를 키보드 위에 올리기,MouseOnKeyboardTask,1.0,0.0,-1.0,1.0,h24_00,preserve24,569
+27,숟가락을 머그잔에 넣기,SpoonInMugTask,1.0,0.0,-1.0,1.0,h27_00,preserve27,480
+44,빨간 머그잔 방향 바꾸기,ReorientRedMugTask,1.0,0.5,-0.5,1.0,,preserve44,771
+45,큐브 세 개 쌓기,Stack3RubiksCubeTask,1.0,0.5,-0.5,0.5,,preserve45,601

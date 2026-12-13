@@ -1,0 +1,5 @@
+﻿실험실 번호,과제,우리 팀 성공 이력,명령 수,첫 화면 수,정상 선택 수,원본 제외 동작 재현 수,선택
+43,Put the yellow block in the blue cup,N3,457,6,6,5,0
+46,Remove the red cup from the box,N3,637,6,6,5,1
+43,Put the yellow block in the blue cup,N9C,411,6,6,5,1
+46,Remove the red cup from the box,N9C,1040,6,6,5,0
