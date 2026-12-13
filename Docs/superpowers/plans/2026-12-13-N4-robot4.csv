@@ -1,0 +1,5 @@
+i,task,seed,gap,base,trial,gain,original_progress,next_progress,picked,original_picked,which,end,same_command,max_s_trial,max_s_N3
+6,PhoneOrRemoteInBinTask,2026121306,0.0,1.0,1.0,0.0,1.0,1.0,1,0,K,,1,0.0060683079063892365,0.41368731763213873
+6,PhoneOrRemoteInBinTask,2026121406,0.0,0.0,1.0,1.0,0.0,1.0,1,0,K,,1,0.005540285259485245,0.5754690235480666
+6,PhoneOrRemoteInBinTask,2026121706,0.0,0.0,1.0,1.0,0.0,1.0,1,0,V,,1,0.005428805947303772,0.28637952636927366
+6,PhoneOrRemoteInBinTask,2026121806,0.0,0.0,1.0,1.0,0.0,1.0,1,0,V,,1,0.007028205320239067,0.2792091481387615
