@@ -1,0 +1,8 @@
+task,limit_seconds,M2_first_view,N3_first_view,view_changed,clutter_changed,order_changed,sim_inputs,M2_trials,N3_trials,M2_peak_s,N3_peak_s,physical_runs
+yellow-block-in-cup,40,left,right,1,1,1,1,2,2,0.308390230871737,0.3078761603683233,0
+cup-out-of-the-box,60,left,left,0,1,1,1,2,2,0.30877194833010435,0.3089330065995455,0
+cube-from-box-to-table,60,right,left,1,1,1,1,2,2,0.31033093575388193,0.3074866384267807,0
+close-the-top-drawer,50,left,left,0,1,1,1,2,2,0.3149646744132042,0.31734147295355797,0
+pick-pen-onto-table,130,right,left,1,1,1,1,2,2,0.31620260886847973,0.31173294223845005,0
+marker-from-glass-to-table,140,left,left,0,1,1,1,2,2,0.3179648658260703,0.31615728698670864,0
+blocks-out-of-bowl,150,left,right,1,1,1,2,4,4,0.315269379876554,0.31586097087711096,0
