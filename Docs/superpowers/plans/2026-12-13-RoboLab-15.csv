@@ -1,0 +1,16 @@
+idx,task,reference,demos,median_peak_cm,band,N3_object,N3_peak_cm,N3_peak_s,N3_at_peak,N3_exit_s,N3_exit_xy_cm,N3_end_contact,N3_last_xy_cm,prior_object,prior_peak_cm,prior_peak_s,prior_at_peak,prior_exit_s,prior_exit_xy_cm,prior_end_contact,prior_last_xy_cm
+2,PlasticBottlesInSquarePailTask,h02_00,2,29.4467,transport,whitepackerbottle_a02,27.8729,179.86667,1,,,1,34.2919,whitepackerbottle_a02,30.0768,109.66667,1,111.2,8.6367,0,6.0734
+5,RecycleCartonTask,h05_00,2,20.6216,low,milk_carton,0.0036,69.86667,1,69.8667,44.6293,0,44.6291,milk_carton,19.4286,39.0,1,39.5333,16.9316,0,9.6099
+7,BowlInBinTask,h07_00,13,14.7102,transport,bowl,14.9042,17.53333,0,,,0,34.3962,bowl,12.4088,15.2,1,17.2667,2.4069,0,7.4036
+9,PhoneOrRemoteInBinTask,h09_00,1,22.3978,low,remote_control,0.1062,39.53333,0,,,0,31.9767,remote_control,22.3978,11.73333,1,14.1333,5.7799,0,11.3242
+10,RedItemsInBinTask,h10_00,1,14.7067,transport,mug,15.5104,38.2,1,,,1,3.2031,bowl,14.7067,57.13333,1,59.6,13.6043,0,11.4316
+11,RubiksCubeThenBananaTask,h11_00,2,13.0601,sequence,banana,16.2419,23.73333,1,27.3333,2.6645,0,7.4488,rubiks_cube,15.0937,10.73333,1,13.0667,2.9063,0,3.4576
+21,MoveBananaToBagelPlateTask,h21_00,2,11.2828,low,banana,0.0,0.0,0,,,0,44.4213,banana,9.1188,64.8,1,71.8,13.9981,0,17.8104
+23,CannedFoodInBinTask,h23_03,6,19.3786,low,canned_tuna,2.6362,33.6,1,33.6,30.7205,0,34.0042,canned_tuna,20.2099,28.93333,1,30.8667,4.407,0,4.1573
+24,MouseOnKeyboardTask,h24_00,1,9.2471,transport,computer_mouse,8.6021,45.33333,1,46.7333,21.7077,1,21.013,computer_mouse,9.2471,24.0,1,27.9333,10.3736,0,8.1884
+27,SpoonInMugTask,h27_00,1,25.9639,low,spoon_big,6.1153,56.86667,1,57.2,20.7189,0,20.1875,spoon_big,25.9639,25.86667,1,32.6667,2.1972,0,4.4623
+41,FruitsMovingOrangeOrLimeTask,h41_00,9,17.8609,low,orange_02,6.0834,57.0,0,,,0,31.2205,lime01_01,15.4995,13.4,1,15.4667,5.1194,0,3.1854
+42,OneBottleInSquarePailTask,h42_01,19,29.9422,transport,whitepackerbottle_a01,28.2433,19.4,1,28.8,49.0625,0,50.4153,whitepackerbottle_a01,29.7166,11.73333,1,13.8667,3.4483,0,5.239
+43,RedDishesInBinTask,h43_00,4,17.6796,transport,bowl,20.1382,34.66667,1,54.1333,42.9494,0,38.9409,mug,17.4065,33.4,0,,,1,11.7867
+46,WoodSpatulaToBowlTask,h46_00,3,12.8839,low,wooden_spoons,0.5721,3.2,1,3.2,21.0535,0,20.4813,wooden_spoons,16.775,24.93333,1,24.9333,18.1238,0,5.0609
+48,SauceBottlesCrateTask,h48_00,22,17.4406,transport,bbq_sauce_bottle,13.5049,16.4,0,,,0,24.6347,bbq_sauce_bottle,17.3071,7.8,1,9.5333,10.5119,0,2.343
