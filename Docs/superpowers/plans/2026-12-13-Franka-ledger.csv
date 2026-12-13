@@ -1,6 +1,6 @@
 batch,task,seconds,state,model,side,limit_units,held_units,settled_units
-1,yellow-block-in-cup,40,hold,N3,right,160000000000,160000000000,0
-1,close-the-top-drawer,50,hold,N3,left,170000000000,170000000000,0
+1,yellow-block-in-cup,40,paid,N3,right,160000000000,0,160000000000
+1,close-the-top-drawer,50,paid,N3,left,170000000000,0,170000000000
 2,pen-out-of-the-glass,130,paid,N3,right,250000000000,0,150000000000
 3,marker-from-glass-to-table,140,paid,N3,right,260000000000,0,150000000000
 3,pen-from-cup-to-book,120,paid,N3,left,240000000000,0,210000000000

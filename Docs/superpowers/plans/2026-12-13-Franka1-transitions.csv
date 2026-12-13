@@ -1,0 +1,11 @@
+task,time,state
+close-the-top-drawer,-0.003,floating
+close-the-top-drawer,2.407,reaching
+close-the-top-drawer,3.499,contact
+close-the-top-drawer,7.311,control
+close-the-top-drawer,23.525,floating
+close-the-top-drawer,23.82,reaching
+close-the-top-drawer,27.514,contact
+yellow-block-in-cup,-0.004,floating
+yellow-block-in-cup,4.904,reaching
+yellow-block-in-cup,9.019,floating

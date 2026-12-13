@@ -1,0 +1,8 @@
+batch,task,seconds,cap,side,success,commands,cost,credits
+1,close-the-top-drawer,49.995,50,left,0,504,170000000000,2.833333
+1,yellow-block-in-cup,39.996,40,right,0,405,160000000000,2.666667
+2,pen-out-of-the-glass,23.828,130,right,1,236,150000000000,2.5
+3,marker-from-glass-to-table,20.082,140,right,1,196,150000000000,2.5
+3,pen-from-cup-to-book,85.022,120,left,1,825,210000000000,3.5
+4,cube-from-box-to-table,15.7,60,right,1,157,140000000000,2.333333
+4,flip-the-cup-over,89.995,90,left,0,899,210000000000,3.5
