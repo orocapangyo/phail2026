@@ -1,0 +1,8 @@
+﻿N3 시험 묶음,과제 ID,과제,외부 카메라,N3 실물 시간(초),N3 실물 명령 수,N3 실물 성공,N3 당시 모델,N3 재현 모델,N13T 재현 모델,N13T 전용 동작 선택,모델 선택 일치 건수,원본 포함 검사 수,N13T 실물 재시험
+1,close-the-top-drawer,맨 위 서랍 닫기,왼쪽,49.995,504,0,molmoact2,molmoact2,molmoact2,0,10,10,미실행
+1,yellow-block-in-cup,노란 블록을 컵에 넣기,오른쪽,39.996,405,0,molmoact2,molmoact2,molmoact2,0,10,10,미실행
+2,pen-out-of-the-glass,유리잔에서 펜을 꺼내 탁자에 놓기,오른쪽,23.828,236,1,molmoact2,molmoact2,molmoact2,0,10,10,미실행
+3,marker-from-glass-to-table,유리잔에서 마커를 꺼내 탁자에 놓기,오른쪽,20.082,196,1,molmoact2,molmoact2,molmoact2,0,10,10,미실행
+3,pen-from-cup-to-book,컵에서 펜을 꺼내 책에 놓기,왼쪽,85.022,825,1,molmoact2,molmoact2,molmoact2,0,10,10,미실행
+4,cube-from-box-to-table,수납함에서 큐브를 꺼내 탁자에 놓기,오른쪽,15.7,157,1,molmoact2,molmoact2,molmoact2,0,10,10,미실행
+4,flip-the-cup-over,컵 뒤집기,왼쪽,89.995,899,0,molmoact2,molmoact2,molmoact2,0,10,10,미실행
