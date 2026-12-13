@@ -1,0 +1,11 @@
+suite,task,name,source,keep,same,old_commands,overlap,reported_stop,prior_normal,prior_stable,on,stable,bad,cross,available,n,seconds,loss,eligible,passed,commands,chunks,offset6
+molmo.lab_v5,droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0,u1_12_00,older,0,0,1290,0,complete,1,5,1,5,0,4,4,513,38.676,0.2523148148148148,1,1,513,26,0
+molmo.lab_v5,droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0,u1_21_01,A2,0,0,1235,0,complete,1,5,1,5,0,3,3,1704,123.486,0.21064814814814814,1,1,1704,79,0
+robolab.lab_v5,BottleOntoTableTask,u3_07_00,older,0,0,1467,0,lost_alignment,1,5,1,5,0,2,4,2582,180.66666757,1.1720679012345678,1,1,2582,118,0
+robolab.lab_v5,CloseTheTopDrawerTask,u3_09_01,older,0,0,0,0,,1,4,1,5,0,4,4,367,27.133333469,1.4205246913580245,1,1,367,17,0
+robolab.lab_v5,LidOffThePanTask,u3_21_00,M2,0,0,548,0,lost_alignment,1,5,1,5,0,3,3,1123,77.400000387,1.1905864197530864,1,1,1123,38,0
+robolab.lab_v5,MarkerOutOfBoxTask,u3_26_00,older,0,0,930,0,complete,0,1,1,5,0,3,4,224,16.00000008,2.7075617283950617,1,1,224,13,0
+robolab.lab_v5,MoveBoxLeftTask,u3_28_01,older,0,0,0,0,,0,1,1,5,0,2,3,261,18.600000093,3.0625,1,1,261,16,0
+robolab.lab_v5,MoveMarkerForwardTask,u3_30_00,older,0,0,0,0,,0,1,1,5,0,4,4,2862,202.333334345,2.214506172839506,1,1,2862,168,0
+robolab.lab_v5,OrangeBlockOnGreenBlockTask,u3_39_01,older,0,0,791,0,complete,1,5,1,5,0,2,3,638,45.533333561,0.9706790123456791,1,1,638,30,0
+robolab.lab_v5,PutCubeInBowlTask,u3_46_12,older,0,0,259,0,lost_alignment,1,5,1,5,0,2,2,435,30.866666821,1.8842592592592593,1,1,435,26,0
