@@ -1,0 +1,17 @@
+suite,task,position,M2,N3,gain,M2_chosen,N3_chosen,N3_match,N3_stop,dropped,cause_group
+robolab.lab_v5,LidOffThePanTask,21,1.0,0.0,-1.0,1,1,M2,lost_alignment,0,interrupted
+robolab.lab_v5,MovePanLeftTask,32,1.0,0.0,-1.0,1,0,VLA,,0,missing
+robolab.lab_v5,PenInTheMugTask,40,1.0,0.0,-1.0,1,0,VLA,,0,missing
+molmo.lab_v5,droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0,27,1.0,0.0,-1.0,0,0,VLA,,0,base_lab
+molmo.stage_2,molmospaces-bench-v1/ithor/FrankaCloseDataGenConfig/FrankaCloseDataGenConfig_20260123_json_benchmark/862,10,1.0,0.0,-1.0,0,0,VLA,,0,public_drawer
+robolab.lab_v5,BlocksOutOfBowlTask,2,1.0,0.0,-1.0,0,0,VLA,,0,base_lab
+robolab.lab_v5,CloseTheTopDrawerTask,9,1.0,0.0,-1.0,0,0,VLA,,0,base_lab
+robolab.lab_v5,PickPenOntoTableTask,44,1.0,0.0,-1.0,0,0,VLA,,0,base_lab
+robolab.stage_2,BananaThenRubiksCubeTask,6,1.0,0.5,-0.5,0,0,VLA,,0,standard_full
+robolab.stage_2,CannedFoodInBinTask,23,1.0,0.0,-1.0,0,0,VLA,,0,standard_full
+robolab.stage_2,PickOrangeObjectTask,25,1.0,0.5,-0.5,0,0,VLA,,0,standard_full
+robolab.stage_2,RedDishesInBinTask,43,1.0,0.0,-1.0,0,0,VLA,,0,standard_full
+robolab.stage_2,RedItemsInBinTask,10,0.5,0.0,-0.5,0,0,VLA,,0,standard_partial
+robolab.stage_2,SauceBottlesCrateTask,48,1.0,0.0,-1.0,0,0,VLA,,0,standard_full
+robolab.stage_2,SpoonInMugTask,27,1.0,0.0,-1.0,0,0,VLA,,0,standard_full
+robolab.stage_2,WoodSpatulaToBowlTask,46,1.0,0.0,-1.0,0,0,VLA,,0,standard_full

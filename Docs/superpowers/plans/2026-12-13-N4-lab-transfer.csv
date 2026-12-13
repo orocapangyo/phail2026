@@ -1,0 +1,11 @@
+suite,task,instruction,M2,N3,precheck,name,existing,matched,stable,negative,shift6,outcome
+molmo.lab_v5,droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0,Remove the blocks from the bowl and put them on the table,1.0,1.0,1,l1_10,-1,1,1,0,0,preserve
+molmo.lab_v5,droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0,Pick a Rubik's cube from the storage box and put it on the table,1.0,1.0,1,l1_38,-1,1,1,0,0,preserve
+molmo.lab_v5,droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0,Remove the red cup from the box,1.0,1.0,1,l1_46,-1,1,1,0,0,preserve
+molmo.lab_v5,droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0,Put the yellow block in the cup,1.0,1.0,1,l1_53,-1,1,1,0,0,preserve
+robolab.lab_v5,BlocksOutOfBowlTask,Remove the blocks from the bowl and put them on the table,1.0,0.0,1,l3_02,-1,0,0,0,0,different
+robolab.lab_v5,CloseTheTopDrawerTask,Close the top drawer,1.0,0.0,1,l3_09,-1,1,0,0,0,unstable
+robolab.lab_v5,CupToLeftOfTableTask,Pick up the cup and put it on the left side of the table,1.0,1.0,0,l3_12,-1,0,0,0,0,preserve
+robolab.lab_v5,MarkerFromGlassToTableTask,Remove the marker from the glass and put it on the table,1.0,1.0,1,l3_22,-1,0,0,0,0,preserve
+robolab.lab_v5,PickCupOntoPlateTask,Pick up the cup and put it on the plate,1.0,1.0,0,l3_43,-1,0,0,0,0,preserve
+robolab.lab_v5,PickPenOntoTableTask,Pick up the pen and put it on the table,1.0,0.0,1,l3_44,-1,1,1,0,0,eligible

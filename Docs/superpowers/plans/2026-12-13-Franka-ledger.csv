@@ -4,5 +4,5 @@ batch,task,seconds,state,model,side,limit_units,held_units,settled_units
 2,pen-out-of-the-glass,130,paid,N3,right,250000000000,0,150000000000
 3,marker-from-glass-to-table,140,paid,N3,right,260000000000,0,150000000000
 3,pen-from-cup-to-book,120,paid,N3,left,240000000000,0,210000000000
-4,flip-the-cup-over,90,hold,N3,left,210000000000,210000000000,0
-4,cube-from-box-to-table,60,hold,N3,right,180000000000,180000000000,0
+4,flip-the-cup-over,90,paid,N3,left,210000000000,0,210000000000
+4,cube-from-box-to-table,60,paid,N3,right,180000000000,0,140000000000

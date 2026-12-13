@@ -1,0 +1,7 @@
+task,start,end,next_state,measurements,observed,target,stable,classification,matches
+cube-from-box-to-table,7.074,7.956,held,49,0.35294,0.60742,0,undetermined,
+flip-the-cup-over,19.593,26.084,empty,345,0.87059,0.95703,0,undetermined,
+flip-the-cup-over,28.288,31.605,empty,174,0.87059,0.95703,0,undetermined,
+flip-the-cup-over,37.771,40.956,empty,169,0.85882,0.94141,0,undetermined,
+flip-the-cup-over,41.556,42.434,held,47,0.86667,0.99219,1,undetermined,
+flip-the-cup-over,44.192,71.663,held,1438,0.79216,0.79688,0,undetermined,
