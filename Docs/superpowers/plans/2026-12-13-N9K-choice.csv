@@ -1,0 +1,6 @@
+idx,task,task_id,model,N3,reference,source,N9C,trial,delta,skill,fallback,reason,retest
+16,흰 머그잔을 탁자 중앙에 놓기,WhiteMugInCenterOfTableTask,N9K,1.0,N9Cextra,N9Krisk,1.0,1.0,0.0,keep16,111,tie,0
+20,머그잔 두 개를 선반에 올리기,PutTwoMugsOnShelfTask,N9K,1.0,N9Cextra,N9Krisk,0.0,0.0,0.0,keep20,1089,lower,0
+26,물병 방향 바꾸기,ReorientJugTask,N9K,1.0,N9Cextra,N9Krisk,0.0,0.0,0.0,keep26,245,lower,0
+28,장난감을 통에 넣기,ToyInBinTask,N9K,1.0,N9Cextra,N9Krisk,0.0,1.0,1.0,keep28,0,protect,1
+36,통조림 두 개 포장,FoodPacking2CansTask,N9K,1.0,N9Cextra,N9Krisk,1.0,1.0,0.0,keep36,855,tie,0
