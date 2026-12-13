@@ -1,0 +1,44 @@
+{
+  "asof": "2026-12-13T23:00:25+09:00",
+  "registry": "robertchoi0631/molmoact2-droid-steps5",
+  "refs": [
+    {
+      "model": "A",
+      "tag": "full-home-ownlock-dec11",
+      "digest": "sha256:0a3d382d74ce50f563ca27a72186dc460ad6b21657e82a097875d4dd481e02e4",
+      "parts": 48,
+      "layers": 47
+    },
+    {
+      "model": "M2",
+      "tag": "visual-servo-m2-dec12-bed23da8",
+      "digest": "sha256:087238ccc09d87ec0e8f68180ed43aeb07900a621d2b8a4ca45d0a74a8dc1e94",
+      "parts": 49,
+      "layers": 48
+    },
+    {
+      "model": "N3",
+      "tag": "visual-servo-n3-dec13-8b0751a9",
+      "digest": "sha256:d77ff64e37afa5cdd05ebbcaae151f997123dd8df41dbd0628f547ef87112cef",
+      "parts": 50,
+      "layers": 49
+    },
+    {
+      "model": "N9C",
+      "tag": "visual-servo-n9c-dec13-a973e185",
+      "digest": "sha256:398c22baa133e0a5de4760eec3fcd516a0bc1151693da2b5cb16fe6de8fc7cc7",
+      "parts": 50,
+      "layers": 49
+    },
+    {
+      "model": "N13T",
+      "tag": "visual-servo-n13t-dec13-f0b74a5e",
+      "digest": "sha256:7d0acf98875beea0b97c3507a1460f3b9be9d632e44cf133b52c54d34bde1d72",
+      "parts": 50,
+      "layers": 49
+    }
+  ],
+  "unique": 56,
+  "checked": 56,
+  "redirected": 0
+}
