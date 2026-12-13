@@ -1,0 +1,8 @@
+rig,task,reference,episodes,limit_seconds,max_M2_credits,max_N3_credits,max_units_one_model,status
+franka,yellow-block-in-cup,l1_53,1,40,2.66666667,2.66666667,160000000000,quote_only
+franka,cup-out-of-the-box,l1_46,1,60,3.00000000,3.00000000,180000000000,quote_only
+franka,cube-from-box-to-table,l1_38,1,60,3.00000000,3.00000000,180000000000,quote_only
+franka,close-the-top-drawer,l3_09,1,50,2.83333333,2.83333333,170000000000,quote_only
+franka,pick-pen-onto-table,l3_44,1,130,4.16666667,4.16666667,250000000000,quote_only
+franka,marker-from-glass-to-table,l3_22,1,140,4.33333333,4.33333333,260000000000,quote_only
+franka,blocks-out-of-bowl,l1_10 · l3_02,1,150,4.50000000,4.50000000,270000000000,quote_only
