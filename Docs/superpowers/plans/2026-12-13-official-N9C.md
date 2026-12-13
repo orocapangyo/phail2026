@@ -1,5 +1,7 @@
 # OPG N9C 공식 결과와 80%까지 필요한 점수
 
+**19:38:04 KST 순위 갱신** · N9C는 70.9111%로 64팀 중 2위다. 1위는 72.8571%다. [RoboLab 105개 분석과 실험실 복구 근거](../../JOURNAL.md#12월-13일--n9c의-예상-오차와-로보랩-105개-분석)와 [과제별 실행 대조표](2026-12-13-N9C-execution.csv)를 추가했다.
+
 **12월 13일 19:20:20 KST · 70.9111%, 64팀 중 1위.** [공식 접수 70ef300647652626](https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=70ef300647652626)와 [리더보드](https://competition.phail.ai/leaderboard)의 접수 ID와 점수가 일치했다. 2위는 67.0222%로 3.8889%p 차이다. 공개 순위는 후속 제출과 비공개 재평가에 따라 바뀔 수 있다.
 
 [공식 점수 210개와 계산표](2026-12-13-N3-N9C.xlsx) · [과제별 기록 CSV](2026-12-13-N9C-official.csv) · [접수 기록](2026-12-13-N9C-receipt.json) · [제출 시점의 계산](2026-12-13-N9C-forecast.csv) · [N3 결과](2026-12-13-official-N3.md)

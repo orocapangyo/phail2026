@@ -1,0 +1,6 @@
+idx,task,trained_on,frames_checked,starts,history_held_out,other_task_started,replayed_controls,first_inputs,matched_conditions,decision
+0,BlockFromBoxToTableTask,N3,6,0,0,0,,0,0,exclude_ambiguous
+27,MoveBlueCupForwardTask,N3,6,6,4,0,776,2,10,test_in_model
+33,MovePenLeftTask,N3,6,6,4,0,442,2,10,test_in_model
+34,MovePenRightTask,N3,6,6,4,0,445,2,10,test_in_model
+37,MugOnThePlateTask,N3,6,6,4,0,356,2,10,test_in_model

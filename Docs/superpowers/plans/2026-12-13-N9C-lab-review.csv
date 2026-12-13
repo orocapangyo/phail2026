@@ -1,0 +1,15 @@
+idx,task,N3,N9C,expected,observed,stop,N9C_first,N10R_first,decision
+0,BlockFromBoxToTableTask,1.0,0.0,1,0,,,,exclude_ambiguous
+2,BlocksOutOfBowlTask,0.0,0.0,0,0,,,u3_02_09,candidate
+14,FlipTheCupOverTask,0.0,0.0,0,0,,,,unresolved
+15,ForkInsideOpenDrawerTask,0.0,1.0,0,1,complete,d039-00,u3_15_00,keep_success
+18,LegoInDrawerThenCloseTask,0.0,0.0,0,0,,,u3_18_00,candidate
+26,MarkerOutOfBoxTask,0.0,0.0,1,1,complete,d042-02,d042-02,review_after_pick
+27,MoveBlueCupForwardTask,1.0,0.0,1,0,,,,test_recovery
+28,MoveBoxLeftTask,0.0,1.0,0,1,complete,d043-09,d043-09,keep_success
+32,MovePanLeftTask,0.0,1.0,0,1,,parent-46,u3_32_00,keep_success
+33,MovePenLeftTask,1.0,0.0,1,1,lost_alignment,parent-49,parent-49,test_recovery
+34,MovePenRightTask,1.0,0.0,0,0,,,,test_recovery
+36,MoveYellowBlockForwardTask,0.0,0.0,0,1,complete,parent-55,u3_36_00,candidate
+37,MugOnThePlateTask,1.0,0.0,0,0,,,,test_recovery
+40,PenInTheMugTask,0.0,0.0,0,0,,,u3_40_00,candidate
