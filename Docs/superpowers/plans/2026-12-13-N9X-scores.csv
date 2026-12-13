@@ -1,0 +1,4 @@
+idx,task,N3,N3_success,N9C,N9C_success,N9X,N9X_success,active,skill,end,verified,fallback,handoff_s,handoff_progress,last_change,gap,delta
+10,빨간 물건을 통에 넣기,0.5,0.0,0.0,0.0,1.0,1.0,1,share10,complete,497,0,,1.0,34.1333,0.0,1.0
+46,주걱을 그릇에 넣기,0.0,0.0,0.0,0.0,1.0,1.0,1,h46_01,lost_alignment,335,150,23.8,0.0,35.7333,0.0,1.0
+21,바나나를 베이글 접시에 놓기,0.0,0.0,0.5,0.0,1.0,1.0,1,h21_01,,977,0,,1.0,67.7333,0.0,0.5
