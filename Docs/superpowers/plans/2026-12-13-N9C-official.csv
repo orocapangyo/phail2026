@@ -1,0 +1,211 @@
+suite,position,task,instruction,M2,N3,plan,change,action,initial_changed,local_15,earlier_seconds,limit_s,run_position,same_position,N9C,delta,success,seconds,tested_limit_s,limit_same
+molmo.stage_2,0,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/173,pick up the shaker.,1.0,1.0,other,original_pass,p000,1,,10.032,32.0,0,1,1.0,0.0,1,10.494,32.0,1
+molmo.stage_2,1,molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/295,pick up the cream candle.,0.0,1.0,other,unchanged,d000-00,0,,19.866,21.0,1,1,1.0,0.0,1,19.866,21.0,1
+molmo.stage_2,2,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/280,pick up the bottle and place it on the bowl.,1.0,1.0,other,original_pass,p002,1,,26.466,47.0,2,1,1.0,0.0,1,25.608,47.0,1
+molmo.stage_2,3,molmospaces-bench-v1/holodeck-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/0,pick up the white mug and place it on the bowl.,1.0,1.0,other,original_pass,p003,1,,33.792,41.0,3,1,1.0,0.0,1,35.574,41.0,1
+molmo.stage_2,4,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/276,pick up the spoon.,1.0,1.0,other,original_pass,p004,1,,10.824,32.0,4,1,1.0,0.0,1,10.956,32.0,1
+molmo.stage_2,5,molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/772,pick up the wheel.,0.0,1.0,other,unchanged,learn-772,0,,6.402,21.0,5,1,1.0,0.0,1,6.402,21.0,1
+molmo.stage_2,6,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/328,pick up the tissue and place it on the bowl.,1.0,1.0,other,original_pass,p006,1,,18.81,47.0,6,1,1.0,0.0,1,21.45,47.0,1
+molmo.stage_2,7,molmospaces-bench-v1/holodeck-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/927,pick up the metal component and place it on the metal tin.,0.0,1.0,other,unchanged,learn-927,0,,39.072,41.0,7,1,1.0,0.0,1,30.294,41.0,1
+molmo.stage_2,8,molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/17,Pick up the red white striped teacup and place it in or on the purple ceramic bowl,1.0,1.0,other,original_pass,p008,1,,32.472,41.0,8,1,1.0,0.0,1,32.802,41.0,1
+molmo.stage_2,9,molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/319,Pick up the blue patterned cat and place it next to the gold pump bottle,0.0,1.0,other,unchanged,d015-00,0,,10.758,32.0,9,1,1.0,0.0,1,10.758,32.0,1
+molmo.stage_2,10,molmospaces-bench-v1/ithor/FrankaCloseDataGenConfig/FrankaCloseDataGenConfig_20260123_json_benchmark/862,close the drawer.,1.0,0.0,other,original_zero,p010,1,,30.03,32.0,10,1,1.0,1.0,1,12.342,32.0,1
+molmo.stage_2,11,molmospaces-bench-v1/holodeck-objaverse/FrankaCloseHardBench/FrankaCloseHardBench_20260206_json_benchmark/115,close the brown wooden desk.,1.0,1.0,other,original_pass,p011,1,,9.966,32.0,11,1,1.0,0.0,1,11.88,32.0,1
+molmo.stage_2,12,molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/211,open the drawer.,0.0,1.0,other,unchanged,learn-211,0,,11.484,32.0,12,1,1.0,0.0,1,11.484,32.0,1
+molmo.stage_2,13,molmospaces-bench-v1/procthor-10k/FrankaOpenHardBench/FrankaOpenHardBench_20260206_json_benchmark/1544,open the wooden table.,0.0,1.0,other,unchanged,d001-01,0,,14.85,32.0,13,1,1.0,0.0,1,14.85,32.0,1
+molmo.stage_2,14,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/561,pick up the bowl.,1.0,1.0,other,original_pass,p014,1,,11.088,32.0,14,1,1.0,0.0,1,11.682,32.0,1
+molmo.stage_2,15,molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1011,pick up the metallic multi-tool.,0.0,1.0,other,unchanged,learn-1011,0,,8.778,21.0,15,1,1.0,0.0,1,8.778,21.0,1
+molmo.stage_2,16,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/365,pick up the fork and place it on the bowl.,1.0,1.0,other,original_pass,p016,1,,22.308,47.0,16,1,1.0,0.0,1,20.592,47.0,1
+molmo.stage_2,17,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/659,pick up the candle and place it on the gray bowl.,0.0,1.0,other,unchanged,d008-00,0,,15.444,41.0,17,1,1.0,0.0,1,14.586,41.0,1
+molmo.stage_2,18,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/574,pick up the spatula.,0.0,1.0,other,unchanged,learn-574,0,,4.95,32.0,18,1,1.0,0.0,1,4.95,32.0,1
+molmo.stage_2,19,molmospaces-bench-v1/procthor-10k/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1146,pick up the red apple.,0.0,1.0,other,unchanged,d003-00,0,,16.434,21.0,19,1,1.0,0.0,1,16.434,21.0,1
+molmo.stage_2,20,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/525,pick up the spoon and place it on the bowl.,1.0,1.0,other,original_pass,p020,1,,19.536,47.0,20,1,1.0,0.0,1,19.008,47.0,1
+molmo.stage_2,21,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/789,pick up the spoon and place it on the rustic clay bowl.,0.0,1.0,other,unchanged,learn-789,0,,9.9,41.0,21,1,1.0,0.0,1,9.9,41.0,1
+molmo.stage_2,22,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/592,pick up the ladle.,1.0,1.0,other,original_pass,p022,1,,10.956,32.0,22,1,1.0,0.0,1,10.758,32.0,1
+molmo.stage_2,23,molmospaces-bench-v1/procthor-10k/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1433,pick up the brown egg.,0.0,1.0,other,unchanged,d004-00,0,,19.998,21.0,23,1,1.0,0.0,1,19.998,21.0,1
+molmo.stage_2,24,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/561,pick up the egg and place it on the bowl.,1.0,1.0,other,original_pass,p024,1,,25.08,47.0,24,1,1.0,0.0,1,26.07,47.0,1
+molmo.stage_2,25,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1648,pick up the mug and place it on the bowl.,0.0,1.0,other,unchanged,public-1648,0,,27.126,41.0,25,1,1.0,0.0,1,27.126,41.0,1
+molmo.stage_2,26,molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/79,Pick up the blue birthday card with fox and rabbit and place it in or on the green ashtray,0.0,1.0,other,unchanged,d012-01,0,,30.162,41.0,26,1,1.0,0.0,1,30.162,41.0,1
+molmo.stage_2,27,molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/29,Pick up the orange cylindrical medicine bottle with label and place it next to the octagonal translucent soap bottle,0.0,1.0,other,unchanged,d014-00,0,,11.55,32.0,27,1,1.0,0.0,1,11.55,32.0,1
+molmo.stage_2,28,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/909,pick up the spoon.,1.0,1.0,other,original_pass,p028,1,,9.834,32.0,28,1,1.0,0.0,1,10.758,32.0,1
+molmo.stage_2,29,molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1068,pick up the album.,0.0,1.0,other,unchanged,learn-1068,0,,6.336,21.0,29,1,1.0,0.0,1,6.336,21.0,1
+molmo.stage_2,30,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/912,pick up the towel and place it on the bowl.,0.0,1.0,other,unchanged,public-912,0,,44.088,47.0,30,1,1.0,0.0,1,44.088,47.0,1
+molmo.stage_2,31,molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/951,pick up the futuristic black key and place it on the tin.,0.0,1.0,other,unchanged,d011-00,0,,21.648,41.0,31,1,1.0,0.0,1,21.648,41.0,1
+molmo.stage_2,32,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/971,pick up the fork.,0.0,1.0,other,unchanged,d002-00,0,,15.774,32.0,32,1,1.0,0.0,1,15.774,32.0,1
+molmo.stage_2,33,molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1665,pick up the metallic sleek blade.,1.0,1.0,other,original_pass,p033,1,,16.632,21.0,33,1,1.0,0.0,1,12.474,21.0,1
+molmo.stage_2,34,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/595,pick up the potato and place it on the bowl.,1.0,1.0,other,original_pass,p034,1,,28.71,47.0,34,1,1.0,0.0,1,27.852,47.0,1
+molmo.stage_2,35,molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1557,pick up the goggles and place it on the bowl.,0.0,1.0,other,unchanged,d009-00,0,,39.468,41.0,35,1,1.0,0.0,1,39.468,41.0,1
+molmo.stage_2,36,molmospaces-bench-v1/ithor/FrankaCloseDataGenConfig/FrankaCloseDataGenConfig_20260123_json_benchmark/445,close the table.,1.0,1.0,other,original_pass,p036,1,,4.686,32.0,36,1,1.0,0.0,1,4.158,32.0,1
+molmo.stage_2,37,molmospaces-bench-v1/ithor/FrankaCloseHardBench/FrankaCloseHardBench_20260206_json_benchmark/628,close the dresser.,1.0,1.0,other,original_pass,p037,1,,11.418,32.0,37,1,1.0,0.0,1,26.73,32.0,1
+molmo.stage_2,38,molmospaces-bench-v1/ithor/FrankaOpenDataGenConfig/FrankaOpenDataGenConfig_20260123_json_benchmark/422,open the dresser.,0.0,1.0,other,unchanged,learn-422,0,,23.034,32.0,38,1,1.0,0.0,1,23.034,32.0,1
+molmo.stage_2,39,molmospaces-bench-v1/holodeck-objaverse/FrankaOpenHardBench/FrankaOpenHardBench_20260206_json_benchmark/1621,open the tall wooden shelf.,0.0,1.0,other,unchanged,learn-1621,0,,9.834,32.0,39,1,1.0,0.0,1,9.834,32.0,1
+molmo.stage_2,40,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/985,pick up the spatula.,1.0,1.0,other,original_pass,p040,1,,11.418,32.0,40,1,1.0,0.0,1,10.956,32.0,1
+molmo.stage_2,41,molmospaces-bench-v1/procthor-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1054,pick up the smooth light blue dolphin.,0.0,1.0,other,unchanged,learn-1054,0,,9.306,21.0,41,1,1.0,0.0,1,9.306,21.0,1
+molmo.stage_2,42,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/696,pick up the bottle and place it on the bowl.,0.0,1.0,other,unchanged,d005-00,0,,23.364,47.0,42,1,1.0,0.0,1,23.364,47.0,1
+molmo.stage_2,43,molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1697,pick up the cup and place it on the container.,0.0,1.0,other,unchanged,d010-00,0,,26.664,41.0,43,1,1.0,0.0,1,26.664,41.0,1
+molmo.stage_2,44,molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceColorHardBench/FrankaPickandPlaceColorHardBench_20260304_json_benchmark/896,Pick up the polished metal shuriken with four blades and place it in or on the blue bowl,0.0,1.0,other,unchanged,d013-00,0,,35.838,41.0,44,1,1.0,0.0,1,35.838,41.0,1
+molmo.stage_2,45,molmospaces-bench-v2/procthor-objaverse/FrankaPickandPlaceNextToHardBench/FrankaPickandPlaceNextToHardBench_20260305_json_benchmark/745,Pick up the smooth brown chicken egg and place it next to the transparent soap bottle with bronze pump,0.0,1.0,other,unchanged,learn-745,0,,19.074,32.0,45,1,1.0,0.0,1,19.074,32.0,1
+molmo.stage_2,46,molmospaces-bench-v1/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/895,pick up the bowl.,1.0,1.0,other,original_pass,p046,1,,11.748,32.0,46,1,1.0,0.0,1,11.55,32.0,1
+molmo.stage_2,47,molmospaces-bench-v1/holodeck-objaverse/FrankaPickHardBench/FrankaPickHardBench_20260206_json_benchmark/1133,pick up the micrometer.,0.0,1.0,other,unchanged,learn-1133,0,,5.61,21.0,47,1,1.0,0.0,1,5.61,21.0,1
+molmo.stage_2,48,molmospaces-bench-v1/procthor-10k/FrankaPickandPlaceDroidMiniBench/FrankaPickandPlaceDroidMiniBench_20260111_json_benchmark/788,pick up the mug and place it on the bowl.,1.0,1.0,other,original_pass,p048,1,,25.674,47.0,48,1,1.0,0.0,1,17.094,47.0,1
+molmo.stage_2,49,molmospaces-bench-v1/procthor-objaverse/FrankaPickandPlaceHardBench/FrankaPickandPlaceHardBench_20260206_json_benchmark/1235,pick up the colorful mosaic and place it on the bowl.,0.0,1.0,other,unchanged,learn-1235,0,,13.266,41.0,49,1,1.0,0.0,1,13.266,41.0,1
+molmo.lab_v5,0,droid-sim-v0/droid-banana-in-the-basket/DroidTask_banana_in_the_basket/v10/0,Put the banana in the basket,0.0,0.0,other,unchanged,,0,,239.976,241.0,0,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,1,droid-sim-v0/droid-marker-to-right-of-table/DroidTask_marker_to_right_of_table/v10/0,Pick up the marker and put it on the right side of the table,1.0,1.0,other,unchanged,,0,,22.242,241.0,1,1,1.0,0.0,1,19.536,241.0,1
+molmo.lab_v5,2,droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0,Close the top drawer,1.0,1.0,other,unchanged,,0,,159.126,241.0,2,1,1.0,0.0,1,159.126,241.0,1
+molmo.lab_v5,3,droid-sim-v0/droid-banana-onto-table/DroidTask_banana_onto_table/v10/0,Take the banana and put it on the table,1.0,1.0,other,unchanged,,0,,23.298,220.0,3,1,1.0,0.0,1,19.272,220.0,1
+molmo.lab_v5,4,droid-sim-v0/droid-knife-in-the-cup/DroidTask_knife_in_the_cup/v10/0,Put the knife in the cup,0.0,0.0,other,unchanged,,0,,239.976,241.0,4,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,5,droid-sim-v0/droid-cube-out-of-the-bowl/DroidTask_cube_out_of_the_bowl/v10/0,Take the Rubik's cube out of the bowl and put it on the table,1.0,1.0,other,unchanged,,0,,20.394,120.0,5,1,1.0,0.0,1,24.156,120.0,1
+molmo.lab_v5,6,droid-sim-v0/droid-place-mug-on-table/DroidTask_place_mug_on_table/v10/0,Place the mug at the center of the table,1.0,1.0,other,unchanged,,0,,100.848,230.0,6,1,1.0,0.0,1,30.756,230.0,1
+molmo.lab_v5,7,droid-sim-v0/droid-blocks-in-the-bowl/DroidTask_blocks_in_the_bowl/v10/0,Put the blocks in the bowl,0.0,0.0,other,unchanged,,0,,239.976,241.0,7,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,8,droid-sim-v0/droid-move-basket-right/DroidTask_move_basket_right/v10/0,Move the basket to the right,0.0,1.0,other,unchanged,d020-00,0,,56.034,241.0,8,1,1.0,0.0,1,56.034,241.0,1
+molmo.lab_v5,9,droid-sim-v0/droid-cube-in-drawer-close/DroidTask_cube_in_drawer_close/v10/0,Put the cube in the drawer and close the drawer,0.0,0.0,other,unchanged,,0,,239.976,241.0,9,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,10,droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0,Remove the blocks from the bowl and put them on the table,1.0,1.0,other,unchanged,,0,,57.684,241.0,10,1,0.0,-1.0,0,239.976,241.0,1
+molmo.lab_v5,11,droid-sim-v0/droid-banana-out-of-bowl/DroidTask_banana_out_of_bowl/v10/0,Remove the banana from the bowl,1.0,1.0,other,unchanged,,0,,20.13,220.0,11,1,1.0,0.0,1,19.932,220.0,1
+molmo.lab_v5,12,droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0,Remove the pen from the cup and put the pen on the book,0.0,0.0,other,original_zero,u1_12_00,1,,239.976,241.0,12,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,13,droid-sim-v0/droid-marker-beside-the-mug/DroidTask_marker_beside_the_mug/v10/0,Put the marker beside the mug,0.0,1.0,other,unchanged,d019-00,0,,25.41,150.0,13,1,1.0,0.0,1,25.41,150.0,1
+molmo.lab_v5,14,droid-sim-v0/droid-toy-onto-the-plate/DroidTask_toy_onto_the_plate/v10/0,Pick up the toy and put it on the plate,1.0,1.0,other,unchanged,,0,,21.318,200.0,14,1,1.0,0.0,1,17.292,200.0,1
+molmo.lab_v5,15,droid-sim-v0/droid-blue-cup-on-the-tray/DroidTask_blue_cup_on_the_tray/v10/0,Put the blue cup on the tray,1.0,1.0,other,unchanged,,0,,21.12,241.0,15,1,1.0,0.0,1,28.182,241.0,1
+molmo.lab_v5,16,droid-sim-v0/droid-move-bowl-right/DroidTask_move_bowl_right/v10/0,Move the bowl to the right,1.0,1.0,other,unchanged,,0,,13.266,241.0,16,1,1.0,0.0,1,13.926,241.0,1
+molmo.lab_v5,17,droid-sim-v0/droid-cup-in-the-drawer/DroidTask_cup_in_the_drawer/v10/0,Put the cup in the drawer,1.0,1.0,other,unchanged,,0,,35.112,200.0,17,1,1.0,0.0,1,35.112,200.0,1
+molmo.lab_v5,18,droid-sim-v0/droid-lid-off-the-pan/DroidTask_lid_off_the_pan/v10/0,Remove the lid from the pan,1.0,1.0,other,unchanged,,0,,29.436,241.0,18,1,1.0,0.0,1,29.436,241.0,1
+molmo.lab_v5,19,droid-sim-v0/droid-pen-in-the-bowl/DroidTask_pen_in_the_bowl/v10/0,Put the pen in the bowl,1.0,1.0,other,unchanged,,0,,19.998,180.0,19,1,1.0,0.0,1,19.932,180.0,1
+molmo.lab_v5,20,droid-sim-v0/droid-marker-out-of-the-mug/DroidTask_marker_out_of_the_mug/v10/0,Take the marker out of the mug and put it on the table,1.0,1.0,other,unchanged,,0,,16.434,220.0,20,1,1.0,0.0,1,17.292,220.0,1
+molmo.lab_v5,21,droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0,Flip the cup over,0.0,0.0,other,original_zero,u1_21_01,1,,239.976,241.0,21,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,22,droid-sim-v0/droid-turn-the-marker-right/DroidTask_turn_the_marker_right/v10/0,Turn the marker to the right,1.0,1.0,other,unchanged,,0,,61.05,230.0,22,1,1.0,0.0,1,61.05,230.0,1
+molmo.lab_v5,23,droid-sim-v0/droid-bottle-from-box-to-table/DroidTask_bottle_from_box_to_table/v10/0,Pick up the bottle from the box and put it on the table,1.0,1.0,other,unchanged,,0,,37.026,241.0,23,1,1.0,0.0,1,37.026,241.0,1
+molmo.lab_v5,24,droid-sim-v0/droid-move-box-left/DroidTask_move_box_left/v10/0,Move the box to the left,0.0,1.0,other,unchanged,d021-00,0,,25.278,241.0,24,1,1.0,0.0,1,25.278,241.0,1
+molmo.lab_v5,25,droid-sim-v0/droid-fork-inside-open-drawer/DroidTask_fork_inside_open_drawer/v10/0,Put the fork inside the open drawer,0.0,1.0,other,unchanged,d018-00,0,,49.17,160.0,25,1,1.0,0.0,1,49.17,160.0,1
+molmo.lab_v5,26,droid-sim-v0/droid-place-cube-on-table/DroidTask_place_cube_on_table/v10/0,Place the cube on the table,1.0,1.0,other,unchanged,,0,,24.222,200.0,26,1,1.0,0.0,1,22.704,200.0,1
+molmo.lab_v5,27,droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0,Take the pen out of the glass and put it on the table,1.0,0.0,other,original_zero,pen_A,1,,239.976,241.0,27,1,1.0,1.0,1,29.238,241.0,1
+molmo.lab_v5,28,droid-sim-v0/droid-spoon-in-cup-then-table/DroidTask_spoon_in_cup_then_table/v10/0,"Put the spoon in the cup, then put the spoon on the table",0.0,0.0,other,unchanged,,0,,239.976,241.0,28,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,29,droid-sim-v0/droid-bottle-on-the-tray/DroidTask_bottle_on_the_tray/v10/0,Put the bottle on the tray,1.0,1.0,other,unchanged,,0,,46.728,241.0,29,1,1.0,0.0,1,63.822,241.0,1
+molmo.lab_v5,30,droid-sim-v0/droid-move-marker-left/DroidTask_move_marker_left/v10/0,Move the marker to the left,1.0,1.0,other,unchanged,,0,,24.288,230.0,30,1,1.0,0.0,1,24.618,230.0,1
+molmo.lab_v5,31,droid-sim-v0/droid-knife-in-the-drawer/DroidTask_knife_in_the_drawer/v10/0,Put the knife in the drawer,1.0,1.0,other,unchanged,,0,,25.542,230.0,31,1,1.0,0.0,1,25.542,230.0,1
+molmo.lab_v5,32,droid-sim-v0/droid-orange-block-on-green-block/DroidTask_orange_block_on_green_block/v10/0,Put the orange block on top of the green block,0.0,0.0,other,unchanged,,0,,239.976,241.0,32,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,33,droid-sim-v0/droid-stack-the-cups/DroidTask_stack_the_cups/v10/0,Stack the cups,0.0,0.0,other,unchanged,,0,,239.976,241.0,33,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,34,droid-sim-v0/droid-screwdriver-from-cup-to-table/DroidTask_screwdriver_from_cup_to_table/v10/0,Pick up the screwdriver from the cup and put it on the table,1.0,1.0,other,unchanged,,0,,15.708,230.0,34,1,1.0,0.0,1,17.688,230.0,1
+molmo.lab_v5,35,droid-sim-v0/droid-bottle-on-top-of-book/DroidTask_bottle_on_top_of_book/v10/0,Put the bottle on top of the book,0.0,1.0,other,unchanged,d016-00,0,,34.056,241.0,35,1,1.0,0.0,1,34.056,241.0,1
+molmo.lab_v5,36,droid-sim-v0/droid-move-mug-left/DroidTask_move_mug_left/v10/0,Move the mug to the left,1.0,1.0,other,unchanged,,0,,29.502,140.0,36,1,1.0,0.0,1,29.304,140.0,1
+molmo.lab_v5,37,droid-sim-v0/droid-screwdriver-in-drawer-close/DroidTask_screwdriver_in_drawer_close/v10/0,Put the screwdriver in the drawer and close it,0.0,0.0,other,unchanged,,0,,239.976,241.0,37,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,38,droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0,Pick a Rubik's cube from the storage box and put it on the table,1.0,1.0,other,unchanged,,0,,30.888,241.0,38,1,1.0,0.0,1,27.852,241.0,1
+molmo.lab_v5,39,droid-sim-v0/droid-move-mug-right/DroidTask_move_mug_right/v10/0,Move the mug to the right,1.0,1.0,other,unchanged,,0,,26.928,230.0,39,1,1.0,0.0,1,21.384,230.0,1
+molmo.lab_v5,40,droid-sim-v0/droid-sponge-out-of-the-drawer/DroidTask_sponge_out_of_the_drawer/v10/0,Remove the sponge from the drawer,1.0,1.0,other,unchanged,,0,,46.464,241.0,40,1,1.0,0.0,1,46.464,241.0,1
+molmo.lab_v5,41,droid-sim-v0/droid-cube-out-of-the-basket/DroidTask_cube_out_of_the_basket/v10/0,Remove the cube from the basket,0.0,0.0,other,unchanged,,0,,239.976,241.0,41,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,42,droid-sim-v0/droid-move-pan-left/DroidTask_move_pan_left/v10/0,Move the pan to the left,0.0,1.0,other,unchanged,d022-00,0,,45.804,241.0,42,1,1.0,0.0,1,45.804,241.0,1
+molmo.lab_v5,43,droid-sim-v0/droid-yellow-block-in-blue-cup/DroidTask_yellow_block_in_blue_cup/v10/0,Put the yellow block in the blue cup,1.0,1.0,other,unchanged,,0,,33.396,241.0,43,1,1.0,0.0,1,30.096,241.0,1
+molmo.lab_v5,44,droid-sim-v0/droid-cup-on-the-notebook/DroidTask_cup_on_the_notebook/v10/0,Place the cup on the notebook,1.0,1.0,other,unchanged,,0,,20.988,200.0,44,1,1.0,0.0,1,21.318,200.0,1
+molmo.lab_v5,45,droid-sim-v0/droid-move-spoon-left/DroidTask_move_spoon_left/v10/0,Move the spoon to the left,1.0,1.0,other,unchanged,,0,,25.938,241.0,45,1,1.0,0.0,1,20.592,241.0,1
+molmo.lab_v5,46,droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0,Remove the red cup from the box,1.0,1.0,other,unchanged,,0,,47.124,241.0,46,1,1.0,0.0,1,75.24,241.0,1
+molmo.lab_v5,47,droid-sim-v0/droid-move-spoon-right/DroidTask_move_spoon_right/v10/0,Move the spoon to the right,1.0,1.0,other,unchanged,,0,,15.51,241.0,47,1,1.0,0.0,1,25.278,241.0,1
+molmo.lab_v5,48,droid-sim-v0/droid-marker-in-bowl/DroidTask_marker_in_bowl/v10/0,Put the marker in the bowl,1.0,1.0,other,unchanged,,0,,23.364,230.0,48,1,1.0,0.0,1,23.364,230.0,1
+molmo.lab_v5,49,droid-sim-v0/droid-move-toy-left/DroidTask_move_toy_left/v10/0,Move the toy to the left,1.0,1.0,other,unchanged,,0,,25.872,241.0,49,1,1.0,0.0,1,33.33,241.0,1
+molmo.lab_v5,50,droid-sim-v0/droid-mug-out-of-the-box/DroidTask_mug_out_of_the_box/v10/0,Remove the mug from the box and put it on the table,1.0,1.0,other,unchanged,,0,,56.232,241.0,50,1,1.0,0.0,1,28.644,241.0,1
+molmo.lab_v5,51,droid-sim-v0/droid-put-cube-in-bowl/DroidTask_put_cube_in_bowl/v10/0,Put the cube in the bowl,1.0,1.0,other,unchanged,,0,,28.38,140.0,51,1,1.0,0.0,1,23.298,140.0,1
+molmo.lab_v5,52,droid-sim-v0/droid-unstack-the-boxes/DroidTask_unstack_the_boxes/v10/0,Unstack the boxes on the table,0.0,0.0,other,unchanged,,0,,239.976,241.0,52,1,0.0,0.0,0,239.976,241.0,1
+molmo.lab_v5,53,droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0,Put the yellow block in the cup,1.0,1.0,other,unchanged,,0,,17.49,241.0,53,1,1.0,0.0,1,24.354,241.0,1
+molmo.lab_v5,54,droid-sim-v0/droid-flip-over-the-plate/DroidTask_flip_over_the_plate/v10/0,Flip over the plate,0.0,0.0,other,unchanged,,0,,239.976,241.0,54,1,0.0,0.0,0,239.976,241.0,1
+robolab.stage_2,0,CubesAndBlocksInBinTask,Put all the cubes and blocks in the bin,0.875,0.875,rest,unchanged,,0,,240.0000012,250.0,0,1,1.0,0.125,1,203.33333435,250.0,1
+robolab.stage_2,1,FruitsOnPlate3Task,Put three (3) fruits on the plate,0.6666666865348816,0.6666666865348816,rest,unchanged,,0,,200.000001,210.0,1,1,0.6666666865348816,0.0,0,200.000001,210.0,1
+robolab.stage_2,2,PlasticBottlesInSquarePailTask,Put all the small plastic bottles in the square pail,0.0,0.0,target,original_zero,h02_00,1,1.0,180.0000009,190.0,2,1,0.6666666865348816,0.6666666865348816,0,180.0000009,190.0,1
+robolab.stage_2,3,BBQSauceInBinTask,Put the red BBQ sauce bottles in the grey bin,0.0,0.0,rest,unchanged,,0,,90.00000045,100.0,3,1,0.0,0.0,0,90.00000045,100.0,1
+robolab.stage_2,4,BlockStackingOrderAgnosticTask,Stack the blocks into a tower,0.0,0.6600000262260437,rest,unchanged,,0,,90.00000045,100.0,4,1,0.33000001311302185,-0.33000001311302185,0,90.00000045,100.0,1
+robolab.stage_2,5,RecycleCartonTask,Put the recyclable cartons in the grey bin,0.0,0.0,target,original_zero,h05_00,1,1.0,90.00000045,100.0,5,1,1.0,1.0,1,40.466666869,100.0,1
+robolab.stage_2,6,BananaThenRubiksCubeTask,put the banana then the cube in the bowl,1.0,0.5,rest,unchanged,,0,,60.0000003,70.0,6,1,1.0,0.5,1,53.533333601,70.0,1
+robolab.stage_2,7,BowlInBinTask,put the bowl in the grey bin,0.0,0.0,target,original_zero,h07_00,1,1.0,60.0000003,70.0,7,1,1.0,1.0,1,18.00000009,70.0,1
+robolab.stage_2,8,KeyboardOutOfBinTask,Take the keyboard out of the bin and put it on the table,0.0,0.0,rest,unchanged,,0,,60.0000003,70.0,8,1,0.0,0.0,0,60.0000003,70.0,1
+robolab.stage_2,9,PhoneOrRemoteInBinTask,Put the phone or the remote in the grey bin,0.0,0.0,target,original_zero,d029-00,1,1.0,60.0000003,70.0,9,1,1.0,1.0,1,13.866666736,70.0,1
+robolab.stage_2,10,RedItemsInBinTask,Put all the red things in the grey bin,0.5,0.0,target,original_zero,h10_00,1,0.0,60.0000003,70.0,10,1,1.0,1.0,1,60.0000003,70.0,1
+robolab.stage_2,11,RubiksCubeThenBananaTask,Put the cube then the banana in the bowl,0.0,0.0,target,original_zero,h11_00,1,1.0,60.0000003,70.0,11,1,1.0,1.0,1,28.800000144,70.0,1
+robolab.stage_2,12,StackYellowOnRedTask,Stack the yellow block on the red block,0.5,0.5,rest,unchanged,,0,,60.0000003,70.0,12,1,0.5,0.0,0,60.0000003,70.0,1
+robolab.stage_2,13,YellowAndWhiteObjectsInBinTask,Put all white objects and yellow objects in the grey bin,0.0,0.5,rest,unchanged,,0,,60.0000003,70.0,13,1,0.0,-0.5,0,60.0000003,70.0,1
+robolab.stage_2,14,GrabAFruitTask,Pick up a fruit,1.0,1.0,rest,unchanged,,0,,30.00000015,40.0,14,1,1.0,0.0,0,30.00000015,40.0,1
+robolab.stage_2,15,RubiksCubeInFrontOfBowlTask,Put the rubiks cube in front of the bowl,0.3333333432674408,0.6666666865348816,rest,unchanged,,0,,30.00000015,40.0,15,1,0.3333333432674408,-0.3333333432674408,0,30.00000015,40.0,1
+robolab.stage_2,16,WhiteMugInCenterOfTableTask,Put the white mug in the center of the table.,0.6666666865348816,1.0,rest,unchanged,,0,,20.266666768,40.0,16,1,1.0,0.0,0,30.00000015,40.0,1
+robolab.stage_2,17,FoodPacking3CansTask,Pack canned foods into the bin,0.0,0.6666666865348816,rest,unchanged,,0,,240.0000012,250.0,17,1,0.0,-0.6666666865348816,0,240.0000012,250.0,1
+robolab.stage_2,18,CondimentsInBinTask,Sort the sauce condiments into the grey bin,0.25,0.5,rest,unchanged,,0,,180.0000009,190.0,18,1,0.5,0.0,0,180.0000009,190.0,1
+robolab.stage_2,19,FoodPacking2BoxesTask,Pack boxed foods into the bin,0.0,0.0,rest,unchanged,,0,,180.0000009,190.0,19,1,0.0,0.0,0,180.0000009,190.0,1
+robolab.stage_2,20,PutTwoMugsOnShelfTask,Put two (2) mugs on the wire shelf,0.0,1.0,rest,unchanged,,0,,180.0000009,190.0,20,1,0.0,-1.0,0,180.0000009,190.0,1
+robolab.stage_2,21,MoveBananaToBagelPlateTask,Move the bananas to the bagel plate,0.0,0.0,target,original_zero,h21_00,1,0.5,90.00000045,100.0,21,1,0.5,0.5,0,90.00000045,100.0,1
+robolab.stage_2,22,UtensilsInMugTask,Put the fork and spoon in the ceramicmug,0.0,0.0,rest,unchanged,,0,,90.00000045,100.0,22,1,0.0,0.0,0,90.00000045,100.0,1
+robolab.stage_2,23,CannedFoodInBinTask,Put the canned food in the grey bin,1.0,0.0,target,original_zero,rob_23,1,1.0,60.0000003,70.0,23,1,1.0,1.0,1,31.33333349,70.0,1
+robolab.stage_2,24,MouseOnKeyboardTask,Put the computer mouse on the keyboard,0.0,0.0,target,original_zero,h24_00,1,1.0,60.0000003,70.0,24,1,1.0,1.0,1,39.466666864,70.0,1
+robolab.stage_2,25,PickOrangeObjectTask,Pick up the orange measuring cup,1.0,0.5,rest,unchanged,,0,,60.0000003,70.0,25,1,0.5,0.0,0,60.0000003,70.0,1
+robolab.stage_2,26,ReorientJugTask,Stand the jug upright,0.0,1.0,rest,unchanged,,0,,38.600000193,70.0,26,1,0.0,-1.0,0,60.0000003,70.0,1
+robolab.stage_2,27,SpoonInMugTask,Put the metal spoon that's in the wooden bowl in the mug,1.0,0.0,target,original_zero,h27_00,1,1.0,60.0000003,70.0,27,1,1.0,1.0,1,33.133333499,70.0,1
+robolab.stage_2,28,ToyInBinTask,Put the lizard away in the bin,1.0,1.0,rest,unchanged,,0,,39.933333533,70.0,28,1,0.0,-1.0,0,60.0000003,70.0,1
+robolab.stage_2,29,BananaOnPlateTask,Pick up the banana and put it on the plate,1.0,1.0,rest,unchanged,,0,,18.400000092,50.0,29,1,1.0,0.0,1,17.466666754,50.0,1
+robolab.stage_2,30,RubiksCubeTask,Put the cube in the bowl,1.0,1.0,rest,unchanged,,0,,13.466666734,50.0,30,1,1.0,0.0,1,17.866666756,50.0,1
+robolab.stage_2,31,RubiksCubeBehindBowlTask,Put the rubiks cube behind the bowl,0.6666666865348816,0.6666666865348816,rest,unchanged,,0,,30.00000015,40.0,31,1,1.0,0.3333333134651184,1,11.000000055,40.0,1
+robolab.stage_2,32,RubiksCubeOrBananaTask,Put the cube or the banana in the bowl,1.0,1.0,rest,unchanged,,0,,14.66666674,40.0,32,1,1.0,0.0,1,13.800000069,40.0,1
+robolab.stage_2,33,BowlStackingLeftOnRightTask,Stack the left bowl on the right bowl,0.0,0.0,rest,unchanged,,0,,20.0000001,30.0,33,1,1.0,1.0,1,16.133333414,30.0,1
+robolab.stage_2,34,ToolsPickingAllHammersTask,Take out all the hammers and put them on the table,0.0,0.0,rest,unchanged,,0,,240.0000012,250.0,34,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.stage_2,35,ElectronicsInBinTask,Put the electronic devices in the grey bin,0.25,0.5,rest,unchanged,,0,,180.0000009,190.0,35,1,0.25,-0.25,0,180.0000009,190.0,1
+robolab.stage_2,36,FoodPacking2CansTask,Pack canned foods into the bin,0.5,1.0,rest,unchanged,,0,,74.866667041,190.0,36,1,0.0,-1.0,0,180.0000009,190.0,1
+robolab.stage_2,37,ThrowAwaySnacksTask,Put away the snacks in the bin,0.0,0.0,rest,unchanged,,0,,120.0000006,130.0,37,1,0.0,0.0,0,120.0000006,130.0,1
+robolab.stage_2,38,FruitsGreenLimesOnPlateTask,Put all the green fruit on the plate,0.5,0.5,rest,unchanged,,0,,90.00000045,100.0,38,1,0.5,0.0,0,90.00000045,100.0,1
+robolab.stage_2,39,UnstackRubiksCubeTask,Unstack the rubiks cube tower,1.0,1.0,rest,unchanged,,0,,39.000000195,100.0,39,1,0.5,-0.5,0,90.00000045,100.0,1
+robolab.stage_2,40,BananasInBinOneMoreTask,Put one (1) more bananas in the grey bin.,1.0,1.0,rest,unchanged,,0,,11.933333393,70.0,40,1,1.0,0.0,1,12.533333396,70.0,1
+robolab.stage_2,41,FruitsMovingOrangeOrLimeTask,Move an orange or a lime to the wood bowl,0.0,0.0,target,original_zero,h41_00,1,1.0,60.0000003,70.0,41,1,0.0,0.0,0,60.0000003,70.0,1
+robolab.stage_2,42,OneBottleInSquarePailTask,Put any white plastic bottle in the square pail,0.0,0.0,target,original_zero,h42_01,1,1.0,60.0000003,70.0,42,1,1.0,1.0,1,14.66666674,70.0,1
+robolab.stage_2,43,RedDishesInBinTask,Put the red dishware in the grey bin,1.0,0.0,target,original_zero,h43_00,1,1.0,60.0000003,70.0,43,1,1.0,1.0,1,36.800000184,70.0,1
+robolab.stage_2,44,ReorientRedMugTask,Put the red mug upright so that the opening is facing upwards.,0.0,0.5,rest,unchanged,,0,,60.0000003,70.0,44,1,1.0,0.5,1,54.400000272,70.0,1
+robolab.stage_2,45,Stack3RubiksCubeTask,Stack the rubiks cubes in a tower,0.5,0.5,rest,unchanged,,0,,60.0000003,70.0,45,1,1.0,0.5,1,42.533333546,70.0,1
+robolab.stage_2,46,WoodSpatulaToBowlTask,Put the wooden spatula in the bowl,1.0,0.0,target,original_zero,h46_00,1,0.0,60.0000003,70.0,46,1,0.0,0.0,0,60.0000003,70.0,1
+robolab.stage_2,47,MarkerInMugTask,Put the whiteboard marker in the mug,0.0,0.0,rest,unchanged,,0,,40.0000002,50.0,47,1,0.0,0.0,0,40.0000002,50.0,1
+robolab.stage_2,48,SauceBottlesCrateTask,Put the red bbq sauce bottle in the crate,1.0,0.0,target,original_zero,h48_00,1,1.0,40.0000002,50.0,48,1,1.0,1.0,1,10.800000054,50.0,1
+robolab.stage_2,49,RubiksCubeLeftOfBowlTask,Put the rubiks cube to the left of the bowl,0.6666666865348816,0.6666666865348816,rest,unchanged,,0,,30.00000015,40.0,49,1,0.6666666865348816,0.0,0,30.00000015,40.0,1
+robolab.lab_v5,0,BlockFromBoxToTableTask,Pick a block from the box and place it on the table,1.0,1.0,other,unchanged,,0,,46.400000232,60.0,0,1,0.0,-1.0,0,60.0000003,60.0,1
+robolab.lab_v5,1,BlockInTheBoxTask,Put the green block in the box,1.0,1.0,other,unchanged,,0,,23.000000115,190.0,1,1,1.0,0.0,1,34.266666838,190.0,1
+robolab.lab_v5,2,BlocksOutOfBowlTask,Remove the blocks from the bowl and put them on the table,1.0,0.0,other,unchanged,,0,,240.0000012,250.0,2,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,3,BookFromBoxToTableTask,Pick up the book from the box and put it on the table,0.0,0.0,other,unchanged,,0,,170.00000085,170.0,3,1,0.0,0.0,0,170.00000085,170.0,1
+robolab.lab_v5,4,BottleFromBowlToTableTask,Remove the bottle from the bowl and put it on the table,0.0,1.0,other,unchanged,d035-04,0,,40.333333535,150.0,4,1,1.0,0.0,1,39.200000196,150.0,1
+robolab.lab_v5,5,BottleIntoTheDrawerTask,Pick the bottle and put it in the drawer,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,5,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,6,BottleOnTopOfBookTask,Put the bottle on top of the book,0.0,1.0,other,unchanged,d036-00,0,,27.133333469,60.0,6,1,1.0,0.0,1,27.133333469,60.0,1
+robolab.lab_v5,7,BottleOntoTableTask,Put the bottle on the table,0.0,0.0,other,original_zero,u3_07_00,1,,230.00000115,230.0,7,1,0.0,0.0,0,230.00000115,230.0,1
+robolab.lab_v5,8,CloseTheDrawerTask,Close the drawer,1.0,1.0,other,unchanged,,0,,50.933333588,250.0,8,1,1.0,0.0,1,95.266667143,250.0,1
+robolab.lab_v5,9,CloseTheTopDrawerTask,Close the top drawer,1.0,0.0,other,original_zero,u3_09_01,1,,240.0000012,250.0,9,1,1.0,1.0,1,25.600000128,250.0,1
+robolab.lab_v5,10,CubeInDrawerCloseTask,Put the cube in the drawer and close the drawer,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,10,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,11,CubeOutOfTheBowlTask,Take the Rubik's cube out of the bowl and put it on the table,1.0,1.0,other,unchanged,,0,,19.200000096,120.0,11,1,1.0,0.0,1,17.866666756,120.0,1
+robolab.lab_v5,12,CupToLeftOfTableTask,Pick up the cup and put it on the left side of the table,1.0,1.0,other,unchanged,,0,,21.666666775,130.0,12,1,1.0,0.0,1,22.866666781,130.0,1
+robolab.lab_v5,13,FlipOverThePlateTask,Flip over the plate,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,13,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,14,FlipTheCupOverTask,Flip the cup over,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,14,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,15,ForkInsideOpenDrawerTask,Put the fork inside the open drawer,0.0,0.0,other,unchanged,,0,,160.0000008,160.0,15,1,1.0,1.0,1,102.00000051,160.0,1
+robolab.lab_v5,16,GreenBlockInBowlTask,Put the green block in the bowl,1.0,1.0,other,unchanged,,0,,109.466667214,110.0,16,1,1.0,0.0,1,48.266666908,110.0,1
+robolab.lab_v5,17,GreenBlockOntoTheTrayTask,Place the green block onto the tray,1.0,1.0,other,unchanged,,0,,22.533333446,250.0,17,1,1.0,0.0,1,56.866666951,250.0,1
+robolab.lab_v5,18,LegoInDrawerThenCloseTask,Put the Lego in the open drawer and then close the drawer,0.0,0.0,other,unchanged,,0,,120.0000006,120.0,18,1,0.0,0.0,0,120.0000006,120.0,1
+robolab.lab_v5,19,LemonFromBowlToTableTask,Remove the lemon from the bowl and put it on the table,1.0,1.0,other,unchanged,,0,,19.000000095,60.0,19,1,1.0,0.0,1,18.200000091,60.0,1
+robolab.lab_v5,20,LidOffTheBoxTask,Remove the lid from the storage box and put it on the table,0.0,0.0,other,unchanged,,0,,120.0000006,120.0,20,1,0.0,0.0,0,120.0000006,120.0,1
+robolab.lab_v5,21,LidOffThePanTask,Remove the lid from the pan,1.0,0.0,other,original_zero,u3_21_00,1,,180.0000009,180.0,21,1,0.0,0.0,0,180.0000009,180.0,1
+robolab.lab_v5,22,MarkerFromGlassToTableTask,Remove the marker from the glass and put it on the table,1.0,1.0,other,unchanged,,0,,20.733333437,110.0,22,1,1.0,0.0,1,25.800000129,110.0,1
+robolab.lab_v5,23,MarkerInTheGlassTask,Put the marker in the glass,0.0,1.0,other,unchanged,d041-04,0,,99.666667165,120.0,23,1,1.0,0.0,1,34.133333504,120.0,1
+robolab.lab_v5,24,MarkerInsideTheDrawerTask,Put the marker inside the drawer,1.0,1.0,other,unchanged,,0,,46.866666901,140.0,24,1,1.0,0.0,1,45.600000228,140.0,1
+robolab.lab_v5,25,MarkerOnTheTrayTask,Put the marker on the tray,1.0,1.0,other,unchanged,,0,,24.00000012,180.0,25,1,1.0,0.0,1,25.33333346,180.0,1
+robolab.lab_v5,26,MarkerOutOfBoxTask,Remove the marker from the box and place it on the table,0.0,0.0,other,unchanged,d042-02,0,,140.0000007,140.0,26,1,0.0,0.0,0,140.0000007,140.0,1
+robolab.lab_v5,27,MoveBlueCupForwardTask,Move the blue cup forward,1.0,1.0,other,unchanged,,0,,53.466666934,180.0,27,1,0.0,-1.0,0,180.0000009,180.0,1
+robolab.lab_v5,28,MoveBoxLeftTask,Move the box to the left,0.0,0.0,other,unchanged,,0,,180.0000009,180.0,28,1,1.0,1.0,1,97.600000488,180.0,1
+robolab.lab_v5,29,MoveCupRightAddMarkerTask,Move the cup to the right then place the marker in it,0.0,0.0,other,unchanged,,0,,160.0000008,160.0,29,1,0.0,0.0,0,160.0000008,160.0,1
+robolab.lab_v5,30,MoveMarkerForwardTask,Move the marker forward,0.0,0.0,other,original_zero,u3_30_00,1,,240.0000012,250.0,30,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,31,MoveMugLeftTask,Move the mug to the left,1.0,1.0,other,unchanged,,0,,21.600000108,120.0,31,1,1.0,0.0,1,24.00000012,120.0,1
+robolab.lab_v5,32,MovePanLeftTask,Move the pan to the left,1.0,0.0,other,unchanged,,0,,140.0000007,140.0,32,1,1.0,1.0,1,59.000000295,140.0,1
+robolab.lab_v5,33,MovePenLeftTask,Move the pen to the left,0.0,1.0,other,unchanged,,0,,30.466666819,170.0,33,1,0.0,-1.0,0,170.00000085,170.0,1
+robolab.lab_v5,34,MovePenRightTask,Move the pen to the right,1.0,1.0,other,unchanged,,0,,30.66666682,170.0,34,1,0.0,-1.0,0,170.00000085,170.0,1
+robolab.lab_v5,35,MoveSpoonRightTask,Move the spoon to the right,1.0,1.0,other,unchanged,,0,,18.266666758,220.0,35,1,1.0,0.0,1,19.000000095,220.0,1
+robolab.lab_v5,36,MoveYellowBlockForwardTask,Move the yellow block forward,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,36,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,37,MugOnThePlateTask,Put the mug on the plate,1.0,1.0,other,unchanged,,0,,25.400000127,60.0,37,1,0.0,-1.0,0,60.0000003,60.0,1
+robolab.lab_v5,38,OpenTheBookTask,Open the book,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,38,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,39,OrangeBlockOnGreenBlockTask,Put the orange block on top of the green block,0.0,0.0,other,original_zero,u3_39_01,1,,240.0000012,250.0,39,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,40,PenInTheMugTask,Put the pen in the mug,1.0,0.0,other,unchanged,,0,,170.00000085,170.0,40,1,0.0,0.0,0,170.00000085,170.0,1
+robolab.lab_v5,41,PenOutOfBowlTask,Take the pen out of the bowl and put it on the table,1.0,1.0,other,unchanged,,0,,28.933333478,170.0,41,1,1.0,0.0,1,24.00000012,170.0,1
+robolab.lab_v5,42,PenOutThenMoveCupTask,"Pick up the pen from the cup and put it on the table, then move the cup",0.0,1.0,other,unchanged,d048-01,0,,54.600000273,250.0,42,1,1.0,0.0,1,81.200000406,250.0,1
+robolab.lab_v5,43,PickCupOntoPlateTask,Pick up the cup and put it on the plate,1.0,1.0,other,unchanged,,0,,33.600000168,150.0,43,1,1.0,0.0,1,22.933333448,150.0,1
+robolab.lab_v5,44,PickPenOntoTableTask,Pick up the pen and put it on the table,1.0,0.0,other,original_zero,l3_44,1,,220.0000011,220.0,44,1,0.0,0.0,0,220.0000011,220.0,1
+robolab.lab_v5,45,PlaceCubeOnTableTask,Place the cube on the table,1.0,1.0,other,unchanged,,0,,18.333333425,220.0,45,1,1.0,0.0,1,18.66666676,220.0,1
+robolab.lab_v5,46,PutCubeInBowlTask,Put the cube in the bowl,0.0,0.0,other,original_zero,u3_46_12,1,,60.0000003,60.0,46,1,1.0,1.0,1,39.733333532,60.0,1
+robolab.lab_v5,47,ScrewdriverOnTableTask,Put the screwdriver on the table,1.0,1.0,other,unchanged,,0,,26.533333466,200.0,47,1,1.0,0.0,1,21.200000106,200.0,1
+robolab.lab_v5,48,ScrewdriverOnTheTrayTask,Put the screwdriver on the tray,1.0,1.0,other,unchanged,,0,,14.200000071,140.0,48,1,1.0,0.0,1,14.600000073,140.0,1
+robolab.lab_v5,49,SpoonOffThePlateTask,Take the spoon from the plate and put it on the table,1.0,1.0,other,unchanged,,0,,21.466666774,70.0,49,1,1.0,0.0,1,24.533333456,70.0,1
+robolab.lab_v5,50,StackCupsInTheBowlTask,Stack the cups inside the bowl,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,50,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,51,ToyOntoThePlateTask,Pick up the toy and put it on the plate,1.0,1.0,other,unchanged,,0,,17.866666756,60.0,51,1,1.0,0.0,1,18.066666757,60.0,1
+robolab.lab_v5,52,UnstackTheBoxesTask,Unstack the boxes on the table,0.0,0.0,other,unchanged,,0,,240.0000012,250.0,52,1,0.0,0.0,0,240.0000012,250.0,1
+robolab.lab_v5,53,UnstackTheCupsTask,Unstack the cups,0.0,0.0,other,unchanged,,0,,150.00000075,150.0,53,1,0.0,0.0,0,150.00000075,150.0,1
+robolab.lab_v5,54,YellowBlockInBlueCupTask,Put the yellow block in the blue cup,1.0,1.0,other,unchanged,,0,,20.133333434,250.0,54,1,1.0,0.0,1,54.200000271,250.0,1
