@@ -1,0 +1,11 @@
+suite,mode,scope,n,new,prior,no_extra,unexplained
+molmo.stage_2,match,match,84,84,0,0,0
+molmo.stage_2,observed,different_instruction,4006,0,0,4006,0
+molmo.stage_2,observed,same_instruction,26,16,10,0,0
+molmo.stage_2,target,different_instruction,4006,0,0,4006,0
+molmo.stage_2,target,same_instruction,26,0,0,26,0
+robolab.stage_2,match,match,4,4,0,0,0
+robolab.stage_2,observed,different_scene,174,0,0,174,0
+robolab.stage_2,observed,shared_scene,16,16,0,0,0
+robolab.stage_2,target,different_scene,174,0,0,174,0
+robolab.stage_2,target,shared_scene,16,16,0,0,0
