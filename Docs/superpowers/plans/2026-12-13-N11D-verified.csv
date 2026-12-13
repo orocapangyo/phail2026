@@ -1,0 +1,2 @@
+idx,task,model,N3,N9C,local_N9C,local_N9K,direct,repeat,trained,applied,fallback,gap,seconds,max_ms,max_movement_mm,max_angle
+26,ReorientJugTask,N11D,1.0,0.0,0.0,0.0,1.0,1.0,310,310,0,0.0,21.933333443,11.067846789956093,2.840301422184043,0.674415688487977
