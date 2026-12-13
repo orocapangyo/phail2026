@@ -1,0 +1,24 @@
+idx,task,task_id,model,N3,reference,source
+10,빨간 물건을 통에 넣기,RedItemsInBinTask,N9X,0.0,N9Crest,N9Xchallenge
+46,주걱을 그릇에 넣기,WoodSpatulaToBowlTask,N9X,0.0,N9Cfront,N9Xchallenge
+21,바나나를 베이글 접시에 놓기,MoveBananaToBagelPlateTask,N9X,0.0,N9Crest,N9Xchallenge
+3,바비큐 소스병을 통에 넣기,BBQSauceInBinTask,N9X,0.0,N9Cextra,N9Xchallenge
+37,간식을 통에 넣기,ThrowAwaySnacksTask,N9X,0.0,N9Cextra,N9Xchallenge
+16,흰 머그잔을 탁자 중앙에 놓기,WhiteMugInCenterOfTableTask,N9K,1.0,N9Cextra,N9Krisk
+20,머그잔 두 개를 선반에 올리기,PutTwoMugsOnShelfTask,N9K,1.0,N9Cextra,N9Krisk
+26,물병 방향 바꾸기,ReorientJugTask,N9K,1.0,N9Cextra,N9Krisk
+28,장난감을 통에 넣기,ToyInBinTask,N9K,1.0,N9Cextra,N9Krisk
+36,통조림 두 개 포장,FoodPacking2CansTask,N9K,1.0,N9Cextra,N9Krisk
+6,바나나 다음 큐브 옮기기,BananaThenRubiksCubeTask,N9B,0.5,N9Cfraction,N9Bfraction
+12,노란 블록을 빨간 블록 위에 쌓기,StackYellowOnRedTask,N9B,0.5,N9Cfraction,N9Bfraction
+25,주황색 물건 집기,PickOrangeObjectTask,N9B,0.5,N9Cfraction,N9Bfraction
+31,큐브를 그릇 뒤에 놓기,RubiksCubeBehindBowlTask,N9B,0.6666666865348816,N9Cfraction,N9Bfraction
+38,라임을 접시에 놓기,FruitsGreenLimesOnPlateTask,N9B,0.5,N9Cfraction,N9Bfraction
+44,빨간 머그잔 방향 바꾸기,ReorientRedMugTask,N9B,0.5,N9Cfraction,N9Bfraction
+45,큐브 세 개 쌓기,Stack3RubiksCubeTask,N9B,0.5,N9Cfraction,N9Bfraction
+49,큐브를 그릇 왼쪽에 놓기,RubiksCubeLeftOfBowlTask,N9B,0.6666666865348816,N9Cfraction,N9Bfraction
+1,과일을 접시에 놓기,FruitsOnPlate3Task,N9B,0.6666666865348816,N9Cfraction,N9Bfraction
+0,큐브와 블록을 통에 넣기,CubesAndBlocksInBinTask,N9B,0.875,N9Cfraction,N9Bfraction
+11,큐브 다음 바나나 옮기기,RubiksCubeThenBananaTask,N9S,0.0,N9Cretake,N9Sretake
+24,마우스를 키보드 위에 올리기,MouseOnKeyboardTask,N9S,0.0,N9Cretake,N9Sretake
+2,플라스틱 병들을 사각 통에 넣기,PlasticBottlesInSquarePailTask,N9S,0.0,N9Cretake,N9Sretake

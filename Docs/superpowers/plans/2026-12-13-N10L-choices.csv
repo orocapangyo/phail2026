@@ -1,0 +1,7 @@
+idx,task,N3,before,after
+2,BlocksOutOfBowlTask,0.0,,u3_02_09
+15,ForkInsideOpenDrawerTask,0.0,,u3_15_00
+18,LegoInDrawerThenCloseTask,0.0,,u3_18_00
+32,MovePanLeftTask,0.0,,u3_32_00
+36,MoveYellowBlockForwardTask,0.0,,u3_36_00
+40,PenInTheMugTask,0.0,,u3_40_00

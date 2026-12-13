@@ -1,0 +1,7 @@
+name,idx,task,total,true,matches,mixed,false
+u3_02_09,2,BlocksOutOfBowlTask,1040,5,5,1035,0
+u3_15_00,15,ForkInsideOpenDrawerTask,1040,5,5,1035,0
+u3_18_00,18,LegoInDrawerThenCloseTask,1040,5,5,1035,0
+u3_32_00,32,MovePanLeftTask,1040,5,5,1035,0
+u3_36_00,36,MoveYellowBlockForwardTask,1040,5,5,1035,0
+u3_40_00,40,PenInTheMugTask,1040,5,5,1035,0
