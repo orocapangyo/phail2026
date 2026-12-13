@@ -1,0 +1,51 @@
+﻿번호,과제,지시문,사전 선택,계획한 전용 동작,N3 공식,N9C 공식,개별 로컬 시험,통합 로컬 진행값,N13T 공식,N9C 공식 대비,통합 로컬 대비,N9C 실행 초,N13T 실행 초,제한 초,N13T 성공
+0,CubesAndBlocksInBinTask,Put all the cubes and blocks in the bin,유지,,0.875,1.0,,,0.875,-0.125,,203.33333435,240.0000012,250.0,0
+1,FruitsOnPlate3Task,Put three (3) fruits on the plate,유지,,0.6666666865348816,0.6666666865348816,,,0.6666666865348816,0.0,,200.000001,200.000001,210.0,0
+2,PlasticBottlesInSquarePailTask,Put all the small plastic bottles in the square pail,변경,local02,0.0,0.6666666865348816,1.0,1.0,0.6666666865348816,0.0,-0.3333333134651184,180.0000009,180.0000009,190.0,0
+3,BBQSauceInBinTask,Put the red BBQ sauce bottles in the grey bin,변경,sg03_01,0.0,0.0,1.0,0.5,0.0,0.0,-0.5,90.00000045,90.00000045,100.0,0
+4,BlockStackingOrderAgnosticTask,Stack the blocks into a tower,유지,,0.6600000262260437,0.33000001311302185,,,0.33000001311302185,0.0,,90.00000045,90.00000045,100.0,0
+5,RecycleCartonTask,Put the recyclable cartons in the grey bin,유지,h05_00,0.0,1.0,,,1.0,0.0,,40.466666869,40.466666869,100.0,1
+6,BananaThenRubiksCubeTask,put the banana then the cube in the bowl,유지,,0.5,1.0,,,0.0,-1.0,,53.533333601,60.0000003,70.0,0
+7,BowlInBinTask,put the bowl in the grey bin,유지,h07_00,0.0,1.0,,,0.0,-1.0,,18.00000009,60.0000003,70.0,0
+8,KeyboardOutOfBinTask,Take the keyboard out of the bin and put it on the table,변경,motion08,0.0,0.0,1.0,1.0,1.0,1.0,0.0,60.0000003,28.400000142,70.0,1
+9,PhoneOrRemoteInBinTask,Put the phone or the remote in the grey bin,유지,d029-00,0.0,1.0,,,1.0,0.0,,13.866666736,13.866666736,70.0,1
+10,RedItemsInBinTask,Put all the red things in the grey bin,유지,h10_00,0.0,1.0,,,0.0,-1.0,,60.0000003,60.0000003,70.0,0
+11,RubiksCubeThenBananaTask,Put the cube then the banana in the bowl,유지,h11_00,0.0,1.0,,,1.0,0.0,,28.800000144,28.200000141,70.0,1
+12,StackYellowOnRedTask,Stack the yellow block on the red block,유지,,0.5,0.5,,,0.5,0.0,,60.0000003,60.0000003,70.0,0
+13,YellowAndWhiteObjectsInBinTask,Put all white objects and yellow objects in the grey bin,유지,,0.5,0.0,,,0.5,0.5,,60.0000003,60.0000003,70.0,0
+14,GrabAFruitTask,Pick up a fruit,유지,,1.0,1.0,,,1.0,0.0,,30.00000015,30.00000015,40.0,0
+15,RubiksCubeInFrontOfBowlTask,Put the rubiks cube in front of the bowl,유지,,0.6666666865348816,0.3333333432674408,,,0.3333333432674408,0.0,,30.00000015,30.00000015,40.0,0
+16,WhiteMugInCenterOfTableTask,Put the white mug in the center of the table.,유지,,1.0,1.0,,,1.0,0.0,,30.00000015,21.466666774,40.0,1
+17,FoodPacking3CansTask,Pack canned foods into the bin,유지,,0.6666666865348816,0.0,,,0.6666666865348816,0.6666666865348816,,240.0000012,240.0000012,250.0,0
+18,CondimentsInBinTask,Sort the sauce condiments into the grey bin,유지,,0.5,0.5,,,0.25,-0.25,,180.0000009,180.0000009,190.0,0
+19,FoodPacking2BoxesTask,Pack boxed foods into the bin,유지,,0.0,0.0,,,0.0,0.0,,180.0000009,180.0000009,190.0,0
+20,PutTwoMugsOnShelfTask,Put two (2) mugs on the wire shelf,유지,,1.0,0.0,,,0.0,0.0,,180.0000009,180.0000009,190.0,0
+21,MoveBananaToBagelPlateTask,Move the bananas to the bagel plate,변경,h21_01,0.0,0.5,1.0,1.0,1.0,0.5,0.0,90.00000045,66.400000332,100.0,1
+22,UtensilsInMugTask,Put the fork and spoon in the ceramicmug,유지,,0.0,0.0,,,0.0,0.0,,90.00000045,90.00000045,100.0,0
+23,CannedFoodInBinTask,Put the canned food in the grey bin,유지,rob_23,0.0,1.0,,,1.0,0.0,,31.33333349,31.33333349,70.0,1
+24,MouseOnKeyboardTask,Put the computer mouse on the keyboard,유지,h24_00,0.0,1.0,,,0.0,-1.0,,39.466666864,60.0000003,70.0,0
+25,PickOrangeObjectTask,Pick up the orange measuring cup,유지,,0.5,0.5,,,1.0,0.5,,60.0000003,47.33333357,70.0,1
+26,ReorientJugTask,Stand the jug upright,변경,motion26,1.0,0.0,1.0,1.0,1.0,1.0,0.0,60.0000003,22.066666777,70.0,1
+27,SpoonInMugTask,Put the metal spoon that's in the wooden bowl in the mug,유지,h27_00,0.0,1.0,,,0.0,-1.0,,33.133333499,60.0000003,70.0,0
+28,ToyInBinTask,Put the lizard away in the bin,변경,keep28,1.0,0.0,1.0,1.0,1.0,1.0,0.0,60.0000003,39.33333353,70.0,1
+29,BananaOnPlateTask,Pick up the banana and put it on the plate,유지,,1.0,1.0,,,1.0,0.0,,17.466666754,19.600000098,50.0,1
+30,RubiksCubeTask,Put the cube in the bowl,유지,,1.0,1.0,,,1.0,0.0,,17.866666756,15.133333409,50.0,1
+31,RubiksCubeBehindBowlTask,Put the rubiks cube behind the bowl,유지,,0.6666666865348816,1.0,,,1.0,0.0,,11.000000055,12.066666727,40.0,1
+32,RubiksCubeOrBananaTask,Put the cube or the banana in the bowl,유지,,1.0,1.0,,,1.0,0.0,,13.800000069,27.066666802,40.0,1
+33,BowlStackingLeftOnRightTask,Stack the left bowl on the right bowl,유지,,0.0,1.0,,,1.0,0.0,,16.133333414,16.866666751,30.0,1
+34,ToolsPickingAllHammersTask,Take out all the hammers and put them on the table,유지,,0.0,0.0,,,0.0,0.0,,240.0000012,240.0000012,250.0,0
+35,ElectronicsInBinTask,Put the electronic devices in the grey bin,유지,,0.5,0.25,,,0.25,0.0,,180.0000009,180.0000009,190.0,0
+36,FoodPacking2CansTask,Pack canned foods into the bin,유지,,1.0,0.0,,,0.5,0.5,,180.0000009,180.0000009,190.0,0
+37,ThrowAwaySnacksTask,Put away the snacks in the bin,변경,sg37_00,0.0,0.0,0.5,0.5,0.5,0.5,0.0,120.0000006,120.0000006,130.0,0
+38,FruitsGreenLimesOnPlateTask,Put all the green fruit on the plate,변경,h38_00,0.5,0.5,1.0,1.0,0.0,-0.5,-1.0,90.00000045,90.00000045,100.0,0
+39,UnstackRubiksCubeTask,Unstack the rubiks cube tower,유지,,1.0,0.5,,,0.5,0.0,,90.00000045,90.00000045,100.0,0
+40,BananasInBinOneMoreTask,Put one (1) more bananas in the grey bin.,유지,,1.0,1.0,,,1.0,0.0,,12.533333396,13.066666732,70.0,1
+41,FruitsMovingOrangeOrLimeTask,Move an orange or a lime to the wood bowl,유지,h41_00,0.0,0.0,,,0.0,0.0,,60.0000003,60.0000003,70.0,0
+42,OneBottleInSquarePailTask,Put any white plastic bottle in the square pail,유지,h42_01,0.0,1.0,,,1.0,0.0,,14.66666674,14.600000073,70.0,1
+43,RedDishesInBinTask,Put the red dishware in the grey bin,유지,h43_00,0.0,1.0,,,1.0,0.0,,36.800000184,37.933333523,70.0,1
+44,ReorientRedMugTask,Put the red mug upright so that the opening is facing upwards.,유지,,0.5,1.0,,,0.5,-0.5,,54.400000272,60.0000003,70.0,0
+45,Stack3RubiksCubeTask,Stack the rubiks cubes in a tower,유지,,0.5,1.0,,,0.5,-0.5,,42.533333546,60.0000003,70.0,0
+46,WoodSpatulaToBowlTask,Put the wooden spatula in the bowl,변경,h46_01,0.0,0.0,1.0,1.0,0.0,0.0,-1.0,60.0000003,60.0000003,70.0,0
+47,MarkerInMugTask,Put the whiteboard marker in the mug,변경,motion47,0.0,0.0,1.0,1.0,1.0,1.0,0.0,40.0000002,21.000000105,50.0,1
+48,SauceBottlesCrateTask,Put the red bbq sauce bottle in the crate,유지,h48_00,0.0,1.0,,,1.0,0.0,,10.800000054,10.733333387,50.0,1
+49,RubiksCubeLeftOfBowlTask,Put the rubiks cube to the left of the bowl,변경,h49_00,0.6666666865348816,0.6666666865348816,1.0,1.0,1.0,0.3333333134651184,0.0,30.00000015,12.333333395,40.0,1
