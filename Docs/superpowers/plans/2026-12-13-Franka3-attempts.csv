@@ -1,0 +1,3 @@
+batch,task,side,cap,observed_seconds,commands,success,credit_units,N3_templates,parent_templates,N6G_templates
+3,marker-from-glass-to-table,right,140,20.082,196,1,150000000000,0,0,0
+3,pen-from-cup-to-book,left,120,85.022,825,1,210000000000,0,0,0

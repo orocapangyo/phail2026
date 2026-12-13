@@ -1,0 +1,17 @@
+task,time,state
+marker-from-glass-to-table,-0.002,floating
+marker-from-glass-to-table,5.869,reaching
+marker-from-glass-to-table,8.552,contact
+marker-from-glass-to-table,9.145,control
+marker-from-glass-to-table,14.124,at-target
+pen-from-cup-to-book,-0.0,floating
+pen-from-cup-to-book,5.199,reaching
+pen-from-cup-to-book,9.075,contact
+pen-from-cup-to-book,10.656,control
+pen-from-cup-to-book,15.447,at-target
+pen-from-cup-to-book,17.977,reaching
+pen-from-cup-to-book,28.375,floating
+pen-from-cup-to-book,66.068,reaching
+pen-from-cup-to-book,79.741,contact
+pen-from-cup-to-book,81.153,control
+pen-from-cup-to-book,83.16,at-target

@@ -1,0 +1,4 @@
+task,start,end,next_state,measurements,observed,target,stable,classification,matches
+marker-from-glass-to-table,8.552,9.145,held,29,0.74902,0.94531,1,undetermined,
+pen-from-cup-to-book,9.075,10.656,held,83,0.81569,0.95312,0,undetermined,
+pen-from-cup-to-book,79.741,81.153,held,75,0.81176,0.95703,1,held,1
