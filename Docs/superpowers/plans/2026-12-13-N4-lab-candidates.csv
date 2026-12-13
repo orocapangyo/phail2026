@@ -1,0 +1,11 @@
+name,task,suite,instruction,original_hits,fitted,cross,bad,stable,raw_duration,weight,precheck
+l1_10,droid-sim-v0/droid-blocks-out-of-bowl/DroidTask_blocks_out_of_bowl/v10/0,molmo.lab_v5,Remove the blocks from the bowl and put them on the table,1,1,3,0,1,83.688,89e720b4c9260b7ad27c7aef99456b1ff8a59fbd070201d8d947ea312d96161d,1
+l1_38,droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0,molmo.lab_v5,Pick a Rubik's cube from the storage box and put it on the table,2,1,3,0,1,36.63,d7df79c660abc8afd701b7d719ee2b6ceefa64299e69ad43fe8e7b263608ec76,1
+l1_46,droid-sim-v0/droid-cup-out-of-the-box/DroidTask_cup_out_of_the_box/v10/0,molmo.lab_v5,Remove the red cup from the box,1,1,3,0,1,38.082,328a8678b85654e394cebbe9075255e29ae039abdc206a5aa9b5357bf7d56c80,1
+l1_53,droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0,molmo.lab_v5,Put the yellow block in the cup,2,1,3,0,1,21.384,841321b5d4c53dd76356da232337e5661f206281c5a4c27e704a59070072035b,1
+l3_02,BlocksOutOfBowlTask,robolab.lab_v5,Remove the blocks from the bowl and put them on the table,1,1,3,0,1,95.466667144,70817bb7a40fdd04c2e86d2d4f9bf4ee5fe195656599759450fff56656091194,1
+l3_09,CloseTheTopDrawerTask,robolab.lab_v5,Close the top drawer,2,1,3,0,1,29.533333481,309582e3c953870321e67a78e67a06a3c0eb720884db35d546157605df38e5ad,1
+l3_12,CupToLeftOfTableTask,robolab.lab_v5,Pick up the cup and put it on the left side of the table,2,1,0,0,1,16.800000084,c5c16cd8dc7dce541c909568a78dd738fb198b953cd098b87ac7a81e2d0a80ed,0
+l3_22,MarkerFromGlassToTableTask,robolab.lab_v5,Remove the marker from the glass and put it on the table,2,1,2,0,1,96.200000481,59983f974d73e9f6a2c3b80e3c4c51047e89ec4e36a9f2365092bc5b697aab47,1
+l3_43,PickCupOntoPlateTask,robolab.lab_v5,Pick up the cup and put it on the plate,2,1,0,0,1,26.066666797,0921ed8cb095cd5110df8dfa4f4b94154120ed0998645b9d233bb00a9a4d4226,0
+l3_44,PickPenOntoTableTask,robolab.lab_v5,Pick up the pen and put it on the table,2,1,3,0,1,89.266667113,cd9a756bb666c5a72e4e50d070545d8c8bfa1557de81df33b6de56b90b81ec62,1
