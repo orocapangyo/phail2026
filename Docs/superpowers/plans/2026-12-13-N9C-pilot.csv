@@ -1,0 +1,7 @@
+idx,task,model,gap,base,next,delta,base_progress,next_progress,progress_delta,original_active,active,end,max_s,decision,objects,max_position_cm,max_state_gap
+23,CannedFoodInBinTask,N9C,0.0,0.0,1.0,1.0,0.0,1.0,1.0,0,1,,0.31930833403021097,improved,2,0.0,4.790372542976139e-08
+46,WoodSpatulaToBowlTask,N9C,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,1,complete,0.29340756591409445,unresolved,3,1.9371509552001953e-05,1.9371509552001953e-07
+27,SpoonInMugTask,N9C,0.0,0.0,1.0,1.0,0.0,1.0,1.0,0,1,,0.2760525280609727,improved,2,4.172325134277344e-05,4.172325134277344e-07
+48,SauceBottlesCrateTask,N9C,0.0,0.0,1.0,1.0,0.0,1.0,1.0,0,1,,0.28713082894682884,improved,2,2.384185791015625e-05,2.384185791015625e-07
+43,RedDishesInBinTask,N9C,0.0,1.0,1.0,0.0,1.0,1.0,0.0,0,1,complete,0.2899288171902299,held,3,2.086162567138672e-05,2.086162567138672e-07
+9,PhoneOrRemoteInBinTask,N9C,0.0,0.0,1.0,1.0,0.0,1.0,1.0,0,1,,0.29421916138380766,improved,2,4.76837158203125e-05,4.76837158203125e-07

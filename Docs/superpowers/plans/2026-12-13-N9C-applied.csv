@@ -1,0 +1,7 @@
+idx,task,score,last,active,skill,stop,calls,skill_calls,reply_hash_match,sent,applied,skill_applied,confirmed,peak_delta,fallback
+23,CannedFoodInBinTask,1.0,1.0,1,rob_23,,22,22,22,448,448,448,448,0.0,0
+46,WoodSpatulaToBowlTask,0.0,0.0,1,h46_00,complete,43,17,17,376,753,376,376,0.0,377
+27,SpoonInMugTask,1.0,1.0,1,h27_00,,23,23,23,474,474,474,474,0.0,0
+48,SauceBottlesCrateTask,1.0,1.0,1,h48_00,,8,8,8,154,152,152,152,0.0,0
+43,RedDishesInBinTask,1.0,1.0,1,h43_00,complete,28,27,27,497,497,497,497,0.0,0
+9,PhoneOrRemoteInBinTask,1.0,1.0,1,d029-00,,12,12,12,203,196,196,196,0.0,0
