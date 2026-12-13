@@ -1,0 +1,35 @@
+﻿모델,번호,지시문,공식 점수,첫 닫기 명령(초),총 명령,파지 신호 구간 수,첫 파지(초),최장 연속 파지(초),목표 배치 신호 구간 수,첫 배치(초),마지막 배치 상태,첫 성공 표시(초),마지막 성공 상태
+N9C,0,Put the banana in the basket,0.0,,2145,0,,0.0,0,,0,,0
+N13T,0,Put the banana in the basket,0.0,,2100,0,,0.0,0,,0,,0
+N9C,4,Put the knife in the cup,0.0,9.636,2035,3,9.768,137.214,0,,0,,0
+N13T,4,Put the knife in the cup,0.0,8.712,1845,11,8.91,87.78,0,,0,,0
+N9C,7,Put the blocks in the bowl,0.0,7.722,2088,1,91.542,3.432,0,,0,,0
+N13T,7,Put the blocks in the bowl,0.0,8.118,2026,1,63.294,3.168,0,,0,,0
+N9C,9,Put the cube in the drawer and close the drawer,0.0,69.828,2283,0,,0.0,0,,0,,0
+N13T,9,Put the cube in the drawer and close the drawer,0.0,59.136,1770,2,59.466,0.396,0,,0,,0
+N9C,10,Remove the blocks from the bowl and put them on the table,0.0,8.712,2192,0,,0.0,0,,0,,0
+N13T,10,Remove the blocks from the bowl and put them on the table,1.0,14.652,1320,1,19.602,4.554,1,97.152,1,98.67,1
+N9C,12,Remove the pen from the cup and put the pen on the book,0.0,11.286,2416,1,50.952,6.732,0,,0,,0
+N13T,12,Remove the pen from the cup and put the pen on the book,0.0,11.286,2088,13,103.752,18.018,1,117.282,0,,0
+N9C,21,Flip the cup over,0.0,49.962,2792,19,50.292,8.448,1,117.48,0,,0
+N13T,21,Flip the cup over,0.0,49.962,2739,11,50.292,34.122,1,117.48,0,,0
+N9C,28,"Put the spoon in the cup, then put the spoon on the table",0.0,12.672,2220,5,13.002,58.806,0,,0,,0
+N13T,28,"Put the spoon in the cup, then put the spoon on the table",0.0,12.342,1830,8,12.54,65.01,0,,0,,0
+N9C,32,Put the orange block on top of the green block,0.0,8.646,2006,4,10.692,19.734,1,34.452,0,,0
+N13T,32,Put the orange block on top of the green block,0.0,8.712,1755,2,29.37,36.498,6,44.88,0,,0
+N9C,33,Stack the cups,0.0,8.646,2297,0,,0.0,0,,0,,0
+N13T,33,Stack the cups,0.0,6.666,2115,2,213.312,26.532,0,,0,,0
+N9C,37,Put the screwdriver in the drawer and close it,0.0,13.728,2287,12,13.992,13.992,0,,0,,0
+N13T,37,Put the screwdriver in the drawer and close it,0.0,15.312,2064,11,33.66,13.86,0,,0,,0
+N9C,41,Remove the cube from the basket,0.0,12.012,2250,0,,0.0,0,,0,,0
+N13T,41,Remove the cube from the basket,0.0,84.348,1827,0,,0.0,0,,0,,0
+N9C,43,Put the yellow block in the blue cup,1.0,11.088,270,1,21.12,4.62,2,25.806,1,26.004,1
+N13T,43,Put the yellow block in the blue cup,0.0,9.24,2161,2,31.746,0.462,0,,0,,0
+N9C,46,Remove the red cup from the box,1.0,9.702,699,4,16.038,44.088,1,69.498,1,69.762,1
+N13T,46,Remove the red cup from the box,0.0,9.108,1740,6,8.844,13.794,0,,0,,0
+N9C,52,Unstack the boxes on the table,0.0,9.042,2236,0,,0.0,0,,0,,0
+N13T,52,Unstack the boxes on the table,0.0,19.668,1823,0,,0.0,0,,0,,0
+N9C,53,Put the yellow block in the cup,1.0,6.864,214,2,8.118,6.204,1,17.82,1,17.886,1
+N13T,53,Put the yellow block in the cup,1.0,8.778,152,1,8.91,7.788,1,16.896,1,17.16,1
+N9C,54,Flip over the plate,0.0,16.104,2271,0,,0.0,0,,0,,0
+N13T,54,Flip over the plate,0.0,13.728,2010,3,153.516,8.778,0,,0,,0
