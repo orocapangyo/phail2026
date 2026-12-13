@@ -1,0 +1,4 @@
+idx,task,steps,observed_count,jump,reach,switches
+11,RubiksCubeThenBananaTask,491,471,0.17989278111631712,0.921875,6
+24,MouseOnKeyboardTask,790,710,0.18085667118430138,1.7259408747777343,14
+2,PlasticBottlesInSquarePailTask,1894,1814,0.20074449606245126,1.646873434848843,31

@@ -1,0 +1,4 @@
+idx,task,N3,before,after,same_initial
+2,PlasticBottlesInSquarePailTask,0.0,h02_00,local02,1
+11,RubiksCubeThenBananaTask,0.0,h11_00,local11,1
+24,MouseOnKeyboardTask,0.0,h24_00,local24,1
