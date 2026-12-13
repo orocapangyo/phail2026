@@ -1,0 +1,6 @@
+idx,task,N3,before,after
+3,BBQSauceInBinTask,0.0,,sg03_01
+10,RedItemsInBinTask,0.0,h10_00,share10
+21,MoveBananaToBagelPlateTask,0.0,h21_00,h21_01
+37,ThrowAwaySnacksTask,0.0,,sg37_00
+46,WoodSpatulaToBowlTask,0.0,h46_00,h46_01

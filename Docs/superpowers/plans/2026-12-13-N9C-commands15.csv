@@ -1,0 +1,16 @@
+idx,task,score,last,active,skill,stop,calls,skill_calls,reply_hash_match,sent,applied,skill_applied,confirmed,peak_delta,fallback
+23,CannedFoodInBinTask,1.0,1.0,1,rob_23,,22,22,22,448,448,448,448,0.0,0
+46,WoodSpatulaToBowlTask,0.0,0.0,1,h46_00,complete,43,17,17,376,753,376,376,0.0,377
+27,SpoonInMugTask,1.0,1.0,1,h27_00,,23,23,23,474,474,474,474,0.0,0
+48,SauceBottlesCrateTask,1.0,1.0,1,h48_00,,8,8,8,154,152,152,152,0.0,0
+43,RedDishesInBinTask,1.0,1.0,1,h43_00,complete,28,27,27,497,497,497,497,0.0,0
+9,PhoneOrRemoteInBinTask,1.0,1.0,1,d029-00,,12,12,12,203,196,196,196,0.0,0
+7,BowlInBinTask,1.0,1.0,1,h07_00,,13,13,13,257,257,257,257,0.0,0
+42,OneBottleInSquarePailTask,1.0,1.0,1,h42_01,,10,10,10,209,209,209,209,0.0,0
+11,RubiksCubeThenBananaTask,1.0,1.0,1,h11_00,complete,24,19,19,406,471,406,406,0.0,65
+24,MouseOnKeyboardTask,1.0,1.0,1,h24_00,complete,46,25,25,410,710,410,410,0.0,300
+41,FruitsMovingOrangeOrLimeTask,1.0,1.0,1,h41_00,complete,12,11,11,233,233,233,233,0.0,0
+5,RecycleCartonTask,1.0,1.0,1,h05_00,,30,30,30,577,577,577,577,0.0,0
+10,RedItemsInBinTask,0.0,0.0,1,h10_00,lost_alignment,46,31,31,588,798,588,588,0.0,210
+21,MoveBananaToBagelPlateTask,0.0,0.5,1,h21_00,lost_alignment,62,48,48,1031,1232,1031,1031,0.0,201
+2,PlasticBottlesInSquarePailTask,1.0,1.0,1,h02_00,lost_alignment,92,72,72,1520,1814,1520,1520,0.0,294
