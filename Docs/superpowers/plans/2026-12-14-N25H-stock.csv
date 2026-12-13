@@ -1,0 +1,17 @@
+﻿부문 내 번호(0부터),과제,공식 과제명,N13T 공식 점수,N25H 공개 시뮬레이터 원점수,N25H 로컬 완료,확인한 동작,응답 일치 횟수,적용값이 일치한 명령 수,기본 모델 후속 명령,명령 최대 절대 오차,최장 응답(초),N13T 공식 파지 신호 수(종류별 최초 1회),N13T 공식 파지 신호가 있는 과제,N13T 목표 상태 달성 신호 수(종류별 최초 1회)
+1,접시에 과일 세 개 놓기,FruitsOnPlate3Task,0.6666666865348816,1.0,1,experience01,80,1478,0,0.0,0.28273,4,1,2
+3,바비큐 소스를 통에 넣기,BBQSauceInBinTask,0.0,1.0,1,motion03,41,727,0,0.0,0.03606,1,1,0
+6,바나나와 큐브를 차례로 그릇에 넣기,BananaThenRubiksCubeTask,0.0,1.0,1,preserve06,36,756,0,0.0,0.00683,1,1,0
+7,그릇을 통에 넣기,BowlInBinTask,0.0,1.0,1,preserve07,9,261,0,0.0,0.00711,1,1,0
+10,빨간 물건을 통에 넣기,RedItemsInBinTask,0.0,1.0,1,experience10,27,497,0,0.0,0.29701,1,1,0
+12,빨간 블록 위에 노란 블록 쌓기,StackYellowOnRedTask,0.5,1.0,1,experience12,19,354,0,0.0,0.00653,1,1,0
+22,식기를 머그에 넣기,UtensilsInMugTask,0.0,1.0,1,motion22,46,686,0,0.0,0.00665,0,0,0
+24,마우스를 키보드 위에 놓기,MouseOnKeyboardTask,0.0,1.0,1,preserve24,23,569,0,0.0,0.28574,1,1,0
+27,숟가락을 머그에 넣기,SpoonInMugTask,0.0,1.0,1,preserve27,17,480,0,0.0,0.00667,1,1,0
+36,캔 두 개 포장하기,FoodPacking2CansTask,0.5,1.0,1,experience36,82,1617,0,0.0,0.27542,2,1,1
+37,간식 버리기,ThrowAwaySnacksTask,0.5,1.0,1,motion37,61,978,0,0.0,0.01007,1,1,1
+38,초록 라임을 접시에 옮기기,FruitsGreenLimesOnPlateTask,0.0,1.0,1,experience38,28,471,0,0.0,0.00614,0,0,0
+41,오렌지 또는 라임을 나무 그릇에 넣기,FruitsMovingOrangeOrLimeTask,0.0,1.0,1,experience41,11,233,0,0.0,0.28625,1,1,0
+44,빨간 머그를 바로 세우기,ReorientRedMugTask,0.5,1.0,1,experience44,35,665,0,0.0,0.28438,1,1,0
+45,루빅스 큐브 세 개 쌓기,Stack3RubiksCubeTask,0.5,1.0,1,preserve45,29,592,0,0.0,0.007,0,0,1
+46,나무 주걱을 그릇에 넣기,WoodSpatulaToBowlTask,0.0,1.0,1,experience46,28,554,0,0.0,0.00721,1,1,0
