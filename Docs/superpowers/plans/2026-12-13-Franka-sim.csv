@@ -1,0 +1,10 @@
+﻿실물 과제 ID,공통 지시문,대응하는 부문,시뮬레이션 번호,대응 과제 ID,N3 실물 성공,N3 실물 명령 수,N3 실물 최대 닫기 명령,N3 실물 첫 닫기 명령 초(0.5 초과),N3 시뮬레이션 성공,N3 시뮬레이션 명령 수,N3 시뮬레이션 최대 닫기 명령,N3 시뮬레이션 첫 닫기 명령 초(0.5 초과),N9C 시뮬레이션 성공,N9C 시뮬레이션 명령 수,N9C 시뮬레이션 최대 닫기 명령,N9C 시뮬레이션 첫 닫기 명령 초(0.5 초과)
+close-the-top-drawer,Close the top drawer,molmo.lab_v5,2,droid-sim-v0/droid-close-the-top-drawer/DroidTask_close_the_top_drawer/v10/0,0,504,0.101562,,1,2193,1.0,5.412,1,2193,1.0,5.412
+close-the-top-drawer,Close the top drawer,robolab.lab_v5,9,CloseTheTopDrawerTask,0,504,0.101562,,0,2179,0.355469,,1,367,0.392578,
+yellow-block-in-cup,Put the yellow block in the cup,molmo.lab_v5,53,droid-sim-v0/droid-yellow-block-in-cup/DroidTask_yellow_block_in_cup/v10/0,0,405,0.026367,,1,152,0.929688,7.128,1,214,0.90625,6.864
+pen-out-of-the-glass,Take the pen out of the glass and put it on the table,molmo.lab_v5,27,droid-sim-v0/droid-pen-out-of-the-glass/DroidTask_pen_out_of_the_glass/v10/0,1,236,0.992188,6.777,0,2160,0.964844,6.666,1,403,0.972656,6.864
+marker-from-glass-to-table,Remove the marker from the glass and put it on the table,robolab.lab_v5,22,MarkerFromGlassToTableTask,1,196,0.960938,7.5208,1,195,0.960938,7.0667,1,228,0.976562,8.2
+pen-from-cup-to-book,Remove the pen from the cup and put the pen on the book,molmo.lab_v5,12,droid-sim-v0/droid-pen-from-cup-to-book/DroidTask_pen_from_cup_to_book/v10/0,1,825,0.976562,7.9348,0,2638,1.0,7.26,0,2416,0.976562,11.286
+cube-from-box-to-table,Pick a Rubik's cube from the storage box and put it on the table,molmo.lab_v5,38,droid-sim-v0/droid-cube-from-box-to-table/DroidTask_cube_from_box_to_table/v10/0,1,157,0.625,6.6906,1,245,1.0,8.514,1,270,0.8125,10.758
+flip-the-cup-over,Flip the cup over,molmo.lab_v5,21,droid-sim-v0/droid-flip-the-cup-over/DroidTask_flip_the_cup_over/v10/0,0,899,1.0,18.9468,0,2657,1.0,31.614,0,2792,1.0,49.962
+flip-the-cup-over,Flip the cup over,robolab.lab_v5,14,FlipTheCupOverTask,0,899,1.0,18.9468,0,2340,1.0,195.7333,0,2358,0.021484,
