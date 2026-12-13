@@ -1,0 +1,9 @@
+idx,task,model,object,native,progress,peak_cm,peak_s,opens,release_s,peak_to_open_s,end_cm,lateral_cm,goal,first_contact_s,contact_s,at_peak,end_contact,exit_s,exit_xy_cm,last_xy_cm,near_xy_cm
+3,BBQSauceInBinTask,N9C,bbq_sauce_bottle,0.0,0.0,0.0,0.0,9,,,-0.2,0.2454,grey_bin,,0.0,0,0,,,60.5452,60.5441
+3,BBQSauceInBinTask,N9C,bbq_sauce_bottle_01,0.0,0.0,0.0,0.0,9,,,-0.2,0.0005,grey_bin,,0.0,0,0,,,64.4326,64.4267
+3,BBQSauceInBinTask,N9X,bbq_sauce_bottle,1.0,1.0,20.5743,19.6,5,22.2,2.6,5.0987,56.5716,grey_bin,10.9333,11.2667,1,0,22.1333,6.2435,5.9159,4.7482
+3,BBQSauceInBinTask,N9X,bbq_sauce_bottle_01,1.0,1.0,15.8302,54.6,5,57.46667,2.86667,2.8079,59.9472,grey_bin,43.6667,7.8,1,0,57.4,7.5133,6.6402,6.4433
+37,ThrowAwaySnacksTask,N9C,apple_01,0.0,0.0,17.7868,28.53333,13,28.6,0.06667,1.2775,44.2029,plasticpail_a02,8.1333,13.8,1,0,28.5333,39.0005,22.763,22.763
+37,ThrowAwaySnacksTask,N9C,yogurt_cup,0.0,0.0,14.1886,83.66667,13,84.4,0.73333,0.1629,25.706,plasticpail_a02,60.5333,6.6,1,0,84.3333,43.7432,37.2195,36.5612
+37,ThrowAwaySnacksTask,N9X,apple_01,0.0,0.5,21.4443,40.26667,7,41.66667,1.4,3.3584,54.0204,plasticpail_a02,10.6667,7.6667,1,0,41.1333,4.1694,5.7901,1.9068
+37,ThrowAwaySnacksTask,N9X,yogurt_cup,0.0,0.5,17.8919,72.46667,7,,,0.0,33.761,plasticpail_a02,68.2667,18.6667,1,0,77.7333,52.8333,52.7257,35.1726

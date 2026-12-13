@@ -1,0 +1,6 @@
+idx,task,task_id,N3_official,N9C,N9X,delta,N9C_success,N9X_success,controller,matched,base,first_base_s,before_handoff,change_at_handoff,last_change_s,max_start_gap,calls,matched_calls
+10,빨간 물건을 통에 넣기,RedItemsInBinTask,0,0.0,1.0,1.0,0.0,1.0,share10,497,0,,1.0,0.0,34.1333,0.0,27,27
+46,주걱을 그릇에 넣기,WoodSpatulaToBowlTask,0,0.0,1.0,1.0,0.0,1.0,h46_01,335,150,23.8,0.0,1.0,35.7333,0.0,16,16
+21,바나나를 베이글 접시에 놓기,MoveBananaToBagelPlateTask,0,0.5,1.0,0.5,0.0,1.0,h21_01,977,0,,1.0,0.0,67.7333,0.0,54,54
+3,바비큐 소스병을 통에 넣기,BBQSauceInBinTask,0,0.0,1.0,1.0,0.0,1.0,sg03_01,360,375,25.4667,0.5,0.5,57.4667,0.0,16,16
+37,간식을 통에 넣기,ThrowAwaySnacksTask,0,0.0,0.5,0.5,0.0,0.0,sg37_00,611,863,43.5333,0.5,0.0,41.2,0.0,36,36
