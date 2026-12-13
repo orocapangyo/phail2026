@@ -1,0 +1,19 @@
+{
+  "team": "OPG",
+  "candidate": "N13T",
+  "board": "competition.sim_stage_2_v5",
+  "submission": "70a7c67ca793977",
+  "received": "2026-12-13T20:16:22.738220+09:00",
+  "image": "docker.io/robertchoi0631/molmoact2-droid-steps5@sha256:7d0acf98875beea0b97c3507a1460f3b9be9d632e44cf133b52c54d34bde1d72",
+  "digest": "sha256:7d0acf98875beea0b97c3507a1460f3b9be9d632e44cf133b52c54d34bde1d72",
+  "parent": "sha256:087238ccc09d87ec0e8f68180ed43aeb07900a621d2b8a4ca45d0a74a8dc1e94",
+  "compared_with": "70ef300647652626",
+  "initial_queue": 6,
+  "used_utc": 2,
+  "remaining_at_submission": 2,
+  "baseline_asof": "2026-12-13T19:59:53+09:00",
+  "baseline_rank": 2,
+  "baseline_total": 0.7091111115046911,
+  "cutoff15": 0.5501984129349391,
+  "replay": "https://competition.phail.ai/replay?board=competition.sim_stage_2_v5&submission=70a7c67ca793977"
+}
