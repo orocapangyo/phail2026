@@ -1,0 +1,4 @@
+﻿idx,task,task_id,training,repeat,retry_change,test,gain,N9C_success,N9S_success,native_gain,N9C_stop,N9S_stop,gap,training_gap,max_s,N9C_skill,N9C_base,N9C_last,N9S_skill,N9S_base,N9S_last,skill_reply,verified_hash,verified_commands,reason
+11,큐브 다음 바나나 옮기기,RubiksCubeThenBananaTask,1.0,1.0,0.0,1.0,0.0,1.0,1.0,0.0,complete,,0.0,0.0,0.3205142728984356,406,264,51.9333,491,0,34.3333,24,24,491,stable
+24,마우스를 키보드 위에 올리기,MouseOnKeyboardTask,1.0,1.0,0.0,1.0,0.0,1.0,1.0,0.0,complete,complete,0.0,0.0,0.2858309196308255,410,345,59.8,790,0,55.7333,45,45,790,stable
+2,플라스틱 병들을 사각 통에 넣기,PlasticBottlesInSquarePailTask,1.0,0.6666666865348816,-0.3333333134651184,1.0,0.3333333134651184,0.0,1.0,1.0,lost_alignment,,0.0,0.0,0.28505665343254805,1520,828,180.0,1894,0,132.4,92,92,1894,improved
