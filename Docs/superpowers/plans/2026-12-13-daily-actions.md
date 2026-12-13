@@ -263,3 +263,8 @@ docker.io/robertchoi0631/molmoact2-droid-steps5@sha256:0a3d382d74ce50f563ca27a72
 ## 마감 인계
 
 - [ ] **다음 날 인계** · [14일 작업표](2026-12-14-daily-actions.md)에 마지막 유점수 ID와 미결 접수만 넘긴다. 05시 예외 처리, 08:30 접수 대조, 08:59 마감 후 확인 순서다. <!-- daily-plan:handoff -->
+
+## 23:00 KST 마감
+
+<!-- daily-plan:closed -->
+마감 시 체크리스트 기준 완료 52개, 미완료 6개. 미완료 항목은 자정에 다음 날짜 계획으로 이월한다.
