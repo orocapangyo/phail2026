@@ -91,3 +91,8 @@
 - [ ] **08:59 이후 · 확정.** 마감 전 접수한 모든 건이 종료된 뒤 마지막 유점수 ID와 [공식 보드](https://platform.positronic.ro/v1/leaderboards.get?leaderboard=competition.sim_stage_2_v5)의 OPG ID, 등록 영수증의 digest를 대조한다. 미결 건이 남아 있으면 잠정 상태로 표시한다.
 - [ ] **연구 기록.** [연구일지](../../JOURNAL.md)에 최종 ID, 전체 digest, 네 부문 원점수와 종합, 순위, 접수·완료 시각, 사용 횟수, 크레딧 변동, 보존 위치를 남긴다. 결과 발표까지 최종 이미지를 유지한다.
 - [ ] **다음 날 인계** · 마감 후 남아 있는 채점과 이미지 보존만 넘긴다. <!-- daily-plan:handoff -->
+
+## 23:00 KST 마감
+
+<!-- daily-plan:closed -->
+마감 시 체크리스트 기준 완료 0개, 미완료 4개. 미완료 항목은 자정에 다음 날짜 계획으로 이월한다.
