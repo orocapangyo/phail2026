@@ -215,6 +215,7 @@ FLUX 3 Action DROID, Cosmos3-Nano DROID는 약 35 GB GPU 메모리가 필요해 
 - 팀 OPG 전략: [STRATEGY.md](Docs/STRATEGY.md)
 - GPU 서버 실행 절차: [SETUP.md](Docs/SETUP.md)
 - 연구일지: [JOURNAL.md](Docs/JOURNAL.md)
+- OPG 논문 초안 · [시연 기반 로봇 조작에서 제어기 선택의 안정성과 과제 성과](Docs/papers/N25H/) · [PDF](Docs/papers/N25H/N25H_paper_ko.pdf)
 - 홈: <https://competition.phail.ai>
 - 시작하기: <https://competition.phail.ai/start.html>
 - 규칙: <https://competition.phail.ai/rules.html>
