@@ -5553,6 +5553,17 @@ The [December 15 research archive](papers/N25H/2026-12-15/README.md) contains th
 
 [Back to the daily index](#daily-index)
 
+### 2026-12-15 · Daily close
+
+<!-- daily-close:2026-12-15 -->
+
+[Daily action plan and task details (Korean)](superpowers/plans/2026-12-15-daily-actions.md)
+
+| Status | Count |
+|---|---:|
+| Completed tasks | 4 |
+| Open tasks | 0 |
+
 ---
 
 ## Entry template
