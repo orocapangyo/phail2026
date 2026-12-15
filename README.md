@@ -209,6 +209,7 @@ In the simulator validation study, physical tests showed a clear performance dif
 
 - [English draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Korean draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_ko.pdf) · [Data guide](Docs/papers/N25H/2026-12-15/paper/README.en.md)
 - [Research archive](Docs/papers/N25H/) · [Original Korean draft, December 14 (PDF)](Docs/papers/N25H/N25H_paper_ko.pdf)
+- [Research journal in English](Docs/JOURNAL.md) · [Original Korean journal](Docs/JOURNAL.ko.md)
 
 ### Project documentation in Korean
 
@@ -217,7 +218,6 @@ In the simulator validation study, physical tests showed a clear performance dif
 - [Model comparison](Docs/MODELS.md)
 - [Team OPG strategy](Docs/STRATEGY.md)
 - [GPU server setup](Docs/SETUP.md)
-- [Research journal](Docs/JOURNAL.md)
 
 ### Official resources
 

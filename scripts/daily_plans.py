@@ -35,14 +35,27 @@ def update_journal(path, journal, tasks):
     if marker in body:
         return
     plan_link = os.path.relpath(path, journal.parent)
-    lines = [f"## {day} 연구 마감", "", marker, "", f"[당일 액션플랜]({plan_link})"]
-    for completed, heading in ((True, '완료 기록'), (False, '미완료 및 이월 대상')):
-        items = [m[3] for m in tasks if (m[2].lower() == 'x') == completed]
-        lines.extend(("", f"**{heading} · {len(items)}개**", ""))
-        for item in items:
-            # The plan link above retains access to the original supporting references.
-            lines.append("- " + re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", item))
-    before, separator, after = body.partition("---\n\n## 기록 양식")
+    before, separator, after = body.partition("---\n\n## Entry template")
+    if separator:
+        # Keep the full Korean checklist and its supporting links in the daily plan.
+        when = date.fromisoformat(day)
+        long_date = f"{when:%B} {when.day}, {when.year}"
+        level = "###" if re.search(rf"^## (?:{day}|{long_date})\b", before, re.M) else "##"
+        done = sum(m[2].lower() == "x" for m in tasks)
+        lines = [
+            f"{level} {day} · Daily close", "", marker, "",
+            f"[Daily action plan and task details (Korean)]({plan_link})", "",
+            "| Status | Count |", "|---|---:|",
+            f"| Completed tasks | {done} |", f"| Open tasks | {len(tasks) - done} |",
+        ]
+    else:
+        before, separator, after = body.partition("---\n\n## 기록 양식")
+        lines = [f"## {day} 연구 마감", "", marker, "", f"[당일 액션플랜]({plan_link})"]
+        for completed, heading in ((True, '완료 기록'), (False, '미완료 및 이월 대상')):
+            items = [m[3] for m in tasks if (m[2].lower() == 'x') == completed]
+            lines.extend(("", f"**{heading} · {len(items)}개**", ""))
+            for item in items:
+                lines.append("- " + re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", item))
     journal.write_text(before.rstrip() + "\n\n" + "\n".join(lines).rstrip() + "\n\n" + separator + after)
 
 
