@@ -1,146 +1,140 @@
 # Physical AI Competition 2026 (PhAIL)
 
-> Nebius × Positronic Robotics가 공동 주최하는 로봇 정책(policy) 대회
-> 공식 사이트: <https://competition.phail.ai>
+[English research draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Team OPG's N25H method](Docs/papers/N25H/2026-12-15/WRITEUP.md) · [Reproduction results](Docs/papers/N25H/2026-12-15/evidence/README.md) · [Official competition site](https://competition.phail.ai)
 
-로봇 정책을 Docker 이미지로 제출하면 주최 측이 시뮬레이션에서 채점해 리더보드에 올립니다. 마지막에는 상위 최대 10팀이 **실제 Franka 로봇 팔**에서 같은 이미지를 돌리고, 실물 로봇 결과로 우승팀을 정합니다.
+Nebius and Positronic Robotics co-host the Physical AI Competition. Teams package robot control policies as Docker images. The organizers run the policies in simulation and publish scores on a leaderboard. Up to 10 teams advance to the final round, where their policies control a **physical Franka robot arm** using the same Docker images. Performance on the robot determines the winners.
 
-- 기간: 2026년 10월 ~ 12월
-- 총 상금: **$25,000** (Nebius GPU 크레딧 $20,000 + Positronic Eval 크레딧 $5,000, 현금 지급 없음)
-- 채점 비용: 무료 (모든 제출물을 Nebius GPU에서 주최 측이 실행)
+- The competition runs from **October to December 2026**.
+- The prize pool totals **$25,000 in credits**, split between $20,000 in Nebius GPU credits and $5,000 in Positronic evaluation credits. There are no cash prizes.
+- Teams pay no evaluation fees. The organizers run all submissions on Nebius GPUs.
 
-*이 문서는 2026-11-28 기준 공식 사이트(홈, Get started, Rules) 내용을 정리한 것입니다. 규칙은 시즌 중 바뀔 수 있으니 최신 내용은 [Rules](https://competition.phail.ai/rules.html)와 [Updates](https://competition.phail.ai/updates.html)를 확인하세요.*
+This overview draws on the competition website, the official setup guide, and the rules as of November 28, 2026. It also notes the [December 8 changes](https://competition.phail.ai/updates#final-entries-credits-limit) to the submission limit and leaderboard. See the [rules](https://competition.phail.ai/rules.html) and [announcements](https://competition.phail.ai/updates.html) for the latest information.
 
----
+## Schedule
 
-## 일정
-
-| 날짜 (2026) | 내용 |
+| Date in 2026 | Event |
 |---|---|
-| 10월 18일 | 참가 등록 시작 |
-| 10월 26일 | 시뮬레이션 라운드(제출) 시작 |
-| 11월 15일 23:59 UTC | Stage 1 종료, 시즌 중간 상(Mid-season) 결정 |
-| 11월 16일 | Stage 2 시작 (RoboLab 추가) |
-| 11월 25일 | Stage 2 평가셋이 `competition.sim_stage_2_v5`로 변경, 엄격한 성공 판정(`strict_v1`) 적용 |
-| **12월 13일 23:59 UTC** | **최종 제출 마감** (이후 제출은 결선에 반영 안 됨) |
-| 12월 15–17일 | 실제 로봇 결선 |
-| 12월 17일 | 시뮬레이션 리더보드 닫힘 |
-| 12월 18일 | 결과 발표, 최종 시뮬레이션 보드 공개 |
+| October 18 | Team registration opens. |
+| October 26 | The simulation round opens for submissions. |
+| November 15, 23:59 UTC | Stage 1 closes. The results determine which teams compete for the mid-season prize. |
+| November 16 | Stage 2 begins with the addition of RoboLab. |
+| November 25 | Stage 2 switches to `competition.sim_stage_2_v5` and adopts the `strict_v1` success criteria. |
+| **December 13, 23:59 UTC** | **Final entries close.** Later submissions cannot qualify for the final round. |
+| December 15–17 | Finalists compete on a physical robot. |
+| December 17 | The simulation leaderboard closes. |
+| December 18 | The organizers announce the results and publish the final simulation leaderboard. |
 
----
+## Prizes
 
-## 상금
+| Award | Nebius GPU credits | Positronic evaluation credits | Total |
+|---|---:|---:|---:|
+| First place | $10,000 | $2,000 | $12,000 |
+| Second place | $5,000 | $1,000 | $6,000 |
+| Third place | $2,500 | $500 | $3,000 |
+| Mid-season winner (Stage 1) | $1,500 | $1,000 | $2,500 |
+| Best open-source write-up | $1,000 | $500 | $1,500 |
+| **Total** | **$20,000** | **$5,000** | **$25,000** |
 
-| 순위 | Nebius GPU 크레딧 | Positronic Eval 크레딧 | 합계 |
+- The final round on the physical robot determines **first, second, and third place**.
+- For the **mid-season prize**, the organizers select at least five teams from the top of the Stage 1 leaderboard. They rerun each team's best submission on undisclosed tasks with more episodes. The team with the highest Total in that evaluation wins.
+- Any team with a scored submission can enter the **best open-source write-up** competition. Within seven days of the final entry deadline, publish the code under an OSI-approved license and describe the method in a public write-up. The judges assess reproducibility, clarity, and usefulness to other teams. If the judges score two entries equally, the higher leaderboard Total breaks the tie.
+
+## How the competition works
+
+### Simulation scoring
+
+| Simulator | First used | Tasks | Score |
 |---|---|---|---|
-| 1위 | $10,000 | $2,000 | $12,000 |
-| 2위 | $5,000 | $1,000 | $6,000 |
-| 3위 | $2,500 | $500 | $3,000 |
-| 시즌 중간 1위 (Stage 1 기준) | $1,500 | $1,000 | $2,500 |
-| 최우수 오픈소스 write-up | $1,000 | $500 | $1,500 |
-| **합계** | **$20,000** | **$5,000** | **$25,000** |
+| **MolmoSpaces** (Allen AI) | Stage 1 | A simulated Franka arm picks up and moves objects in household scenes. | Fraction of successful episodes. |
+| **RoboLab** | Stage 2 | A simulated Franka arm performs manipulation tasks. | Mean episode score. Success earns 1 point. An unfinished standard task earns partial credit for the fraction completed. An unfinished lab task earns 0. |
 
-- **1~3위**: 실제 로봇 결선 순위로 결정
-- **시즌 중간 상**: Stage 1 보드 상위 최소 5팀의 최고 제출물을 비공개 과제에서 더 많은 에피소드로 재실행해 최고 Total 팀이 수상
-- **오픈소스 write-up 상**: 점수가 있는 팀 누구나 가능. 마감 후 7일 안에 OSI 승인 라이선스로 코드와 방법 설명을 공개. 평가 기준은 재현성, 명확성, 다른 팀에게 주는 유용성 (리더보드 점수는 기준이 아님)
+- **Stage 1 Total** = MolmoSpaces score
+- **Stage 2 Total** = (MolmoSpaces score + RoboLab score) / 2
 
----
+The leaderboard originally showed each team's highest Total. Starting December 8, it showed the Total of each team's **last scored Stage 2 submission** sent before the deadline. The earlier submission wins a tie.
 
-## 대회 구조
+The simulation clock **keeps running during inference**, so a slower policy has less time to finish the task.
 
-### 시뮬레이션 (2단계, 하나의 Total)
+### MolmoSpaces success criteria (`strict_v1`)
 
-| 시뮬레이터 | 적용 시점 | 내용 | 점수 |
-|---|---|---|---|
-| **MolmoSpaces** (Allen AI) | Stage 1부터 | 시뮬레이션 가정 환경에서 Franka 팔이 물체를 집어 옮김 | 성공률 |
-| **RoboLab** | Stage 2부터 | 시뮬레이션 Franka 팔 작업 | 에피소드 평균 점수 (성공 1점, 표준 과제 실패 시 완료 비율만큼 부분 점수, lab 과제 실패 시 0점) |
+For a standard task to succeed, the relevant conditions must hold at every simulation step for **one continuous second**.
 
-- **Stage 1 Total** = MolmoSpaces 점수
-- **Stage 2 Total** = (MolmoSpaces + RoboLab) / 2
-- 리더보드는 팀별 **최고 Total**을 보여줌. 동점이면 먼저 제출한 팀이 위
-- **생각하는 시간도 점수에 반영**: 정책이 계산하는 동안에도 시뮬레이션 시계가 흐름. 느린 정책은 그만큼 과제 수행 시간이 줄어듦
+- To **pick up an object**, the robot must keep it at least 3 cm above its starting height while maintaining contact. No other object may support half or more of its weight.
+- To **place an object on or in a receptacle**, the robot must release the object with its center above the receptacle. The receptacle must support at least half of the object's weight.
+- To **place an object next to another object**, the robot must release it and the placement must pass the MolmoSpaces check.
+- To **open a door or drawer**, the robot must move it to at least 30% of its full opening range.
+- To **close a door or drawer**, the robot must leave it at least 95% closed.
 
-### 성공 판정 (MolmoSpaces 표준 과제, `strict_v1`)
+Lab tasks use their own checks. A lab task succeeds on the first step that passes its check.
 
-조건이 **1초 동안 매 스텝 연속으로** 만족돼야 성공입니다.
+### Final round on the physical robot
 
-- **물체 집기**: 시작 위치보다 3cm 이상 위, 로봇이 잡고 있음, 다른 물체가 무게의 절반 이상을 받치지 않음
-- **용기 위/안에 놓기**: 용기가 무게의 절반 이상을 받침, 물체 중심이 용기 위, 로봇이 물체를 놓은 상태
-- **다른 물체 옆에 놓기**: MolmoSpaces 검사 통과 + 로봇이 물체를 놓은 상태
-- **문/서랍 열기**: 가동 범위의 30% 이상 열림
-- **문/서랍 닫기**: 95% 이상 닫힘
+1. Each team's final entry is the **last scored Stage 2 submission** it sent before the deadline. It counts even if the score arrives after the deadline or an earlier entry scored higher. A failed submission leaves the previous scored entry in place.
+2. After the deadline, the organizers rerun final entries on undisclosed tasks with more episodes.
+3. Up to 10 teams qualify based on their Total in this evaluation. They must beat the strongest baseline. If fewer than three teams do so, the next teams in the ranking fill the remaining places up to three.
+4. The DROID setup at Positronic's lab uses a Franka Research 3 arm, a Robotiq gripper, and three ZED cameras. Two cameras are external and one is on the wrist.
+5. The final score is the **fraction of runs in which the robot finishes the task within two minutes**. The higher Total in the final simulation evaluation breaks ties.
+6. The organizers record every run and publish the scores and videos.
 
-Lab 과제는 자체 검사를 쓰며, 검사를 처음 통과하는 스텝에서 성공 처리됩니다.
+## Submission requirements
 
-### 결선 (실제 로봇)
+- Submit one **amd64 Docker image** from a public or private registry. For a private registry, provide read-only credentials.
+- The server must implement the [Positronic policy API](https://github.com/Positronic-Robotics/positronic) and listen on `0.0.0.0:8000`.
+- Configure `ENTRYPOINT` or `CMD` to start the server without arguments. The platform supplies only the `AUTH_TOKEN` environment variable.
+- Package all weights, dependencies, and tokenizers in the image. The server has **no external network access** during warmup or evaluation.
+- Pin the image by digest when you submit it with `positronic eval run`.
 
-1. 마감 시점에 팀의 **마지막으로 점수가 나온 Stage 2 제출물**이 최종 제출물이 됨 (더 높은 점수를 받았던 이전 제출물이 있어도 마지막 것이 기준. 실패한 제출물은 최종 제출물을 대체하지 않음)
-2. 마감 후 최종 제출물을 비공개 과제에서 더 많은 에피소드로 재실행
-3. **최고 baseline을 이긴 상위 10팀**이 결선 진출 (최소 3팀 보장)
-4. Positronic 연구실의 DROID 셋업: Franka Research 3 팔 + Robotiq 그리퍼 + ZED 카메라 3대 (외부 2, 손목 1)
-5. 결선 점수는 **2분 이내 성공률**. 동점이면 최종 시뮬레이션 Total이 높은 팀이 위
-6. 모든 실행은 촬영되며 점수와 영상이 공개됨
+### Policy inputs and outputs
 
----
+Each call includes images from one wrist camera and two shoulder cameras. The order of the two shoulder views is randomized for each run. The policy also receives the end-effector pose, joint angles and velocities, gripper state, and a natural-language task description.
 
-## 제출물 요구사항
+The policy returns a target pose or target joint angles for the arm, plus a gripper target. It can return one action or a sequence of actions called a chunk.
 
-- **amd64 Docker 이미지 1개** (공개 또는 비공개 레지스트리. 비공개면 읽기 전용 자격 증명 제공)
-- 이미지 안의 서버가 **포트 8000, 0.0.0.0**에서 [Positronic policy API](https://github.com/Positronic-Robotics/positronic)를 구현
-- 인자 없이 시작 (`ENTRYPOINT`/`CMD`로 서버 실행). 플랫폼은 `AUTH_TOKEN` 환경 변수만 넘김
-- **실행 중 네트워크 없음**: 가중치, 패키지, 토크나이저 모두 이미지에 포함
-- `positronic eval run`으로 **digest 고정** 제출
+### Resource and time limits
 
-### 정책 입력/출력
-
-- **입력** (매 호출): 손목 카메라, 어깨 카메라 2대 (좌우 순서는 실행마다 무작위), 로봇 상태 (엔드이펙터 포즈, 관절 각도, 관절 속도), 그리퍼, 자연어 과제 설명
-- **출력**: 팔 명령 (목표 포즈 또는 목표 관절 각도) + 그리퍼 목표. 단일 명령 또는 chunk
-
-### 자원 및 시간 제한
-
-| 항목 | 제한 |
+| Resource | Limit |
 |---|---|
-| GPU | NVIDIA RTX PRO 6000의 1g.24gb MIG 슬라이스 1개 (24,192 MiB, 연산 1/4). Blackwell, compute capability 12.0 (`sm_120`). PyTorch는 CUDA 12.8 이상(cu128) 빌드 필요. bf16 이하 정밀도 권장 |
-| CPU | 14코어 (초과 시 느려질 뿐 중단되지 않음) |
-| RAM | 150 GiB, swap 없음 (초과 시 실패, 제출 횟수 차감) |
-| 이미지 크기 | 압축 50 GB, 압축 해제 55 GB / 파일 330만 개 이하 |
-| 네트워크 | 없음 (warmup 포함 전 구간) |
-| Warmup | 30분 (이미지가 머신에 올라온 뒤 첫 readiness 응답까지) |
-| 추론 1회 | 관측 전송 직전부터 **15초** (한 번이라도 넘기면 제출 전체가 점수 없이 종료) |
-| 세션 시작 | 시뮬레이터당 합계 20분 |
-| 로그 | 마지막 4 MiB만 보관 |
-| 동시 에피소드 | 복제본당 최대 12개. 한 제출의 에피소드가 여러 복제본에 분산되며 서로 다른 제출이 복제본을 공유할 수 있음 |
+| GPU | One `1g.24gb` MIG slice of an NVIDIA RTX PRO 6000 provides 24,192 MiB of memory and one quarter of the GPU's compute capacity. Blackwell uses compute capability 12.0 (`sm_120`). Use a PyTorch build for CUDA 12.8 (`cu128`) or later. BF16 or lower precision is recommended. |
+| CPU | 14 cores. The platform throttles excess CPU usage and allows the run to continue. |
+| RAM | 150 GiB with no swap. Exceeding the limit fails the submission and consumes an attempt. |
+| Image size | Up to 50 GB compressed, 55 GB unpacked, and 3.3 million files. |
+| Network | No external access, including during warmup. |
+| Warmup | 30 minutes from the time the image is on the host until the first successful readiness check. |
+| Inference | **15 seconds per call**, starting just before the simulator sends the observation. A single timeout ends the entire submission without a score. |
+| Session startup | 20 minutes in total per simulator. |
+| Logs | The platform retains the last 4 MiB. |
+| Concurrent episodes | Up to 12 per replica. One submission can span multiple replicas, and submissions of the same image can share a replica. |
 
----
+## How to enter in six steps
 
-## 참가 방법 (6단계)
+See [Get started](https://competition.phail.ai/start.html) and the [Positronic competition guide](https://github.com/Positronic-Robotics/positronic/blob/main/docs/nebius-competition.md) for the full instructions.
 
-자세한 내용: [Get started](https://competition.phail.ai/start.html), [가이드 원문](https://github.com/Positronic-Robotics/positronic/blob/main/docs/nebius-competition.md)
-
-준비물: amd64 Linux 빌드 머신, git, uv 0.8.5 이상, Docker, 컨테이너 레지스트리 push 권한 (예: Docker Hub)
+You need an amd64 Linux build machine, Git, uv 0.8.5 or later, Docker, and push access to a container registry such as Docker Hub. Replace the angle-bracketed placeholders with your own values before running the commands.
 
 ```bash
-# 1. 설치 (Python 3.13, 약 2.5 GB)
+# 1. Install Positronic with Python 3.13. The installation uses about 2.5 GB.
 uv tool install --managed-python --python 3.13 'positronic @ git+https://github.com/Positronic-Robotics/positronic'
 
-# 2. 팀 등록 (출력된 로그인 링크를 5분 안에 열기, API 키가 이 컴퓨터에 저장됨)
+# 2. Register the team and open the sign-in link within five minutes.
+#    The CLI saves the API key on this computer.
 positronic account register --alias="<team name>"
 
-# 3. 대회 참가 (공개되는 정보 확인 후 참가)
+# 3. Review which details will be public, then enter the competition.
 competition-enter
 competition-enter --yes
 
-# 4. 예제 이미지 빌드 및 push (π0.5 DROID)
+# 4. Build and push the example π0.5 DROID image.
 git clone https://github.com/Positronic-Robotics/positronic
 cd positronic
 docker login
 docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
   -f docker/Dockerfile.serve-pi05-droid -t docker.io/<you>/<image>:v1 --push .
 
-# 5. 네트워크 차단 상태로 로컬 테스트 (제출 횟수 사용 안 함, GPU 있으면 --gpu 추가)
+# 5. Test locally with networking disabled. This uses no submission attempts.
+#    Add --gpu if a GPU is available.
 bash docker/test_policy_image.sh docker.io/<you>/<image>:v1
 
-# 6. digest로 고정해 제출하고 상태 확인
+# 6. Look up the digest, submit the image by digest, and check its status.
 docker buildx imagetools inspect docker.io/<you>/<image>:v1
 positronic eval run --policy-image=docker.io/<you>/<image>@sha256:<digest> \
   --transaction-key="<a name for this attempt>"
@@ -148,24 +142,26 @@ positronic eval status --id=<submission id>
 positronic eval list
 ```
 
-- 팀의 첫 제출 전에 약관 동의가 필요합니다: `competition-enter --accept-terms=<version>`
-- 같은 `--transaction-key`는 같은 제출의 재시도로만 쓰입니다. 새 이미지나 다른 eval은 새 키를 쓰세요.
-- 다른 eval 실행: `--eval=<name>` (`positronic eval catalog`로 목록 확인. 리더보드에 반영되지 않지만 제출 횟수는 차감)
+- Before the team's first submission, accept the terms with `competition-enter --accept-terms=<version>`.
+- Reuse a `--transaction-key` only when retrying the same submission. Use a new key for a different image or evaluation.
+- List available evaluations with `positronic eval catalog` and select one with `--eval=<name>`. An evaluation outside the leaderboard still consumes an attempt.
 
-### 예제 이미지 (24 GB GPU에 맞는 것)
+### Example images for a 24 GB GPU
 
-| 모델 | 이미지 |
+| Model | Image |
 |---|---|
 | π0.5 DROID | `positro/pi05-droid` |
 | GR00T N1.7 DROID | `positro/gr00t-n17-droid` |
 | MolmoAct2 DROID | `positro/molmoact2-droid` |
 
-FLUX 3 Action DROID, Cosmos3-Nano DROID는 약 35 GB GPU 메모리가 필요해 대회 실행 환경에 맞지 않습니다.
+FLUX 3 Action DROID and Cosmos3-Nano DROID each require about 35 GB of GPU memory, which exceeds the competition allocation.
 
-### 로컬에서 점수 내보기
+### Local evaluation
 
-- `molmo.franka_pick_mini`: 공개 연습 에피소드 20개 (예전 판정 기준이라 보드 점수보다 높게 나올 수 있음)
-- `molmo.franka_pick_mini_strict` (20개) / `molmo.franka_pick_mini_strict_smoke` (5개): 보드와 같은 `strict_v1` 판정. GitHub에서 설치한 positronic 필요 (PyPI 릴리스에는 아직 없음)
+- `molmo.franka_pick_mini` runs 20 public practice episodes. Its older success criteria can yield higher scores than the leaderboard.
+- `molmo.franka_pick_mini_strict` runs 20 episodes and `molmo.franka_pick_mini_strict_smoke` runs five. Both use the leaderboard's `strict_v1` criteria. For these evaluations, install Positronic from GitHub. The PyPI release available when this guide was written did not include them.
+
+Run the following example from the root of this repository with the policy server listening on port 8000.
 
 ```bash
 "$HOME/.local/share/uv/tools/positronic/bin/python" scripts/local_eval.py --eval=molmo.franka_pick_mini_strict --policy=.remote \
@@ -173,55 +169,58 @@ FLUX 3 Action DROID, Cosmos3-Nano DROID는 약 35 GB GPU 메모리가 필요해 
   --output_dir=~/evals/molmo_strict
 ```
 
-시간 제한·시뮬레이터 버전·복제본별 시험과 점수 비교 기준은 [12월 2일 로컬 평가 기준](Docs/2026-12-02-simulator-updates.md)을 따릅니다.
+The [December 2 local evaluation notes](Docs/2026-12-02-simulator-updates.md) cover time limits, simulator versions, tests across replicas, and how to compare scores.
 
-### 빌드/학습 환경
+### Build and training environment
 
-- `docker/nebius_vm.sh create`로 Nebius VM(L40S 48 GB, RAM 32 GB, 디스크 200 GB) 생성 가능. 사용 후 `delete` 필수 (켜져 있는 동안 과금)
-- GR00T 파인튜닝은 배치 64 기준 GPU 메모리 약 50 GB 필요 (H100 80 GB 권장)
+- In the Positronic repository, `docker/nebius_vm.sh create` provisions a Nebius VM with an L40S GPU (48 GB), 32 GB of RAM, and a 200 GB disk. Run `docker/nebius_vm.sh delete` when you finish. The VM incurs charges while it is running.
+- Fine-tuning GR00T with a batch size of 64 requires about 50 GB of GPU memory. An 80 GB H100 is recommended.
 
----
+## Submission rules
 
-## 제출 규칙
+On November 28, each team could submit once per day. By December 8, the limit had increased to **four submissions per team per day**. The counter resets at 00:00 UTC. Failed submissions count toward the limit. The organizers restore an attempt only if the platform caused the failure.
 
-- **하루 1회 제출** (00:00 UTC 초기화). 실패한 제출도 차감되며, 플랫폼 측 장애일 때만 돌려줌
-- 제출 상태: `pending` → `running` (`provisioning` → `evaluating` → `persisting`) → `finished` / `errored` / `cancelled`
-- 이미지 쪽 실패 사유 (`reason_code`, 횟수 차감): `image_unpullable`, `image_too_large`, `policy_setup_crash`, `policy_inference_crash`, `policy_oom`, `latency_budget_exceeded`, `wall_clock_exceeded`
-- 플랫폼 쪽 실패 사유: `provision_wedged`, `runner_unresponsive`, `internal_error`, `quota_exceeded`
+A submission starts as `pending` and then moves to `running`. The running phase includes `provisioning`, `evaluating`, and `persisting`. The final status is `finished`, `errored`, or `cancelled`.
 
-### 공정성
+- Image or policy failures consume an attempt. The corresponding `reason_code` values are `image_unpullable`, `image_too_large`, `policy_setup_crash`, `policy_inference_crash`, `policy_oom`, `latency_budget_exceeded`, and `wall_clock_exceeded`.
+- Platform failures use `provision_wedged`, `runner_unresponsive`, `internal_error`, or `quota_exceeded`.
 
-- 1인 1계정 1팀. 여러 계정으로 제출하면 팀 전체 실격
-- 팀원 최대 3명 (계정과 API 키 공유, 상금은 계정 보유자가 수령)
-- 마감 7일 전까지 팀 병합 가능 (병합 후 3명 이하)
-- 다른 팀과 코드/모델 비공개 공유 금지 (전체 공개는 허용)
-- 시뮬레이터, 채점 시스템, 다른 팀 데이터 접근/변조 금지
-- 학습 데이터는 사용 권리가 있는 것이면 무엇이든 가능 (공개 모델/데이터셋, 자체 로봇 데이터, 공개 시뮬레이터 데이터, 스크립트 정책 포함). 단, 대회 평가 실행 데이터는 자기 팀 결과 외에는 사용 금지
-- Positronic, Nebius 직원도 참가 가능하나 결선 진출 및 수상 불가
+### Fair play
 
----
+- Each participant may belong to one team and use one account. Submitting through multiple accounts disqualifies the entire team.
+- A team may have up to three members who share one account and API key. The account holder receives any prize.
+- Teams may merge up to seven days before the final entry deadline if the combined team has at most three members.
+- Do not share code or models privately with other teams. You may release them publicly if you have the right to do so.
+- Do not access or tamper with the simulator, the scoring infrastructure, or other teams' data.
+- You may train on materials you have the right to use, including public models and datasets, your own robot data, public simulator data, and scripted policies. If you use competition evaluation data for training, use only your own team's runs.
+- Positronic and Nebius employees may participate but cannot qualify for the final round or win prizes.
 
-## 참고: 실물 로봇 점검 결과 (11월 10–13일, 점수 미반영)
+## Physical robot tests, November 10–13
 
-11월 10일 기준 상위 10팀 제출물을 실제 Franka 팔에서 10개 과제 × 3 에피소드(에피소드당 최대 4분), RoboLab 12개 과제로 돌려본 결과가 홈페이지에 공개되어 있습니다. 시뮬레이터 검증에서는 실제 로봇으로 구분되는 정책 14쌍 중 13쌍의 순서를 시뮬레이터가 맞혔습니다.
+These tests did not count toward the competition standings. The organizers tested submissions from the top 10 teams as of November 10 on a real Franka arm. Each policy ran three episodes on each of 10 tasks, with a four-minute limit per episode. The organizers also tested the policies on 12 RoboLab tasks and published the results on the competition website.
 
----
+In the simulator validation study, physical tests showed a clear performance difference in 14 pairs of policies. The simulator agreed in **13 of those 14 pairs**.
 
-## 링크
+## Resources
 
-- 자주 묻는 질문: [FAQ.md](Docs/FAQ.md)
-- Positronic 플랫폼 조사: [POSITRONIC.md](Docs/POSITRONIC.md)
-- 모델 비교: [MODELS.md](Docs/MODELS.md)
-- 팀 OPG 전략: [STRATEGY.md](Docs/STRATEGY.md)
-- GPU 서버 실행 절차: [SETUP.md](Docs/SETUP.md)
-- 연구일지: [JOURNAL.md](Docs/JOURNAL.md)
-- OPG 논문 초안 · [시연 기반 로봇 조작에서 제어기 선택의 안정성과 과제 성과](Docs/papers/N25H/) · [PDF](Docs/papers/N25H/N25H_paper_ko.pdf)
-- 홈: <https://competition.phail.ai>
-- 시작하기: <https://competition.phail.ai/start.html>
-- 규칙: <https://competition.phail.ai/rules.html>
-- 공지: <https://competition.phail.ai/updates.html>
-- 약관: <https://competition.phail.ai/terms.html>
-- API 문서: <https://platform.positronic.ro/docs>
-- positronic 저장소: <https://github.com/Positronic-Robotics/positronic>
-- Discord: <https://discord.gg/PXvBy4NBgv>
-- 문의: competition@phail.ai
+### Team OPG research
+
+[**Controller Selection Stability and Task Outcomes in Demonstration-Based Robot Manipulation**](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.md)
+
+- [English draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Korean draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_ko.pdf) · [Data guide](Docs/papers/N25H/2026-12-15/paper/README.en.md)
+- [Research archive](Docs/papers/N25H/) · [Original Korean draft, December 14 (PDF)](Docs/papers/N25H/N25H_paper_ko.pdf)
+
+### Project documentation in Korean
+
+- [Frequently asked questions](Docs/FAQ.md)
+- [Positronic platform overview](Docs/POSITRONIC.md)
+- [Model comparison](Docs/MODELS.md)
+- [Team OPG strategy](Docs/STRATEGY.md)
+- [GPU server setup](Docs/SETUP.md)
+- [Research journal](Docs/JOURNAL.md)
+
+### Official resources
+
+- [Competition home](https://competition.phail.ai) · [Get started](https://competition.phail.ai/start.html) · [Rules](https://competition.phail.ai/rules.html) · [Updates](https://competition.phail.ai/updates.html) · [Terms](https://competition.phail.ai/terms.html)
+- [Positronic API documentation](https://platform.positronic.ro/docs) · [Positronic on GitHub](https://github.com/Positronic-Robotics/positronic)
+- [Discord](https://discord.gg/PXvBy4NBgv) · [competition@phail.ai](mailto:competition@phail.ai)
