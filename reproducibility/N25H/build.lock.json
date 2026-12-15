@@ -1,0 +1,100 @@
+{
+  "repository": "robertchoi0631/molmoact2-droid-steps5",
+  "base": "sha256:0a3d382d74ce50f563ca27a72186dc460ad6b21657e82a097875d4dd481e02e4",
+  "submission": "2f6eadb812998399",
+  "stages": [
+    {
+      "name": "parent",
+      "at": "2026-12-12T11:55:38.170536571Z",
+      "copy": "4066f1a7cdebb68211bc66c272bbc216a822f68e068a47ddd82d41003d28cd64",
+      "manifest": "sha256:087238ccc09d87ec0e8f68180ed43aeb07900a621d2b8a4ca45d0a74a8dc1e94",
+      "config": "sha256:bed23da85f7599137b944f0b4b64c77f66627434632fbcf1429c25d02155c026",
+      "layer": {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 4750307,
+        "digest": "sha256:ff86c514bb8bb91c99c98db029d8d10b4626ef9919b636978e2b8d2606a6a06a"
+      },
+      "files": [
+        {
+          "path": "opt",
+          "time": 1796520676
+        },
+        {
+          "path": "opt/molmobot",
+          "time": 1797076538
+        },
+        {
+          "path": "opt/molmobot/h3_server.py",
+          "time": 1797076538,
+          "file": "h3_server.py",
+          "sha256": "sha256:b6133dc7081174d1e80daaa035ce036de1eb73d6e99f41092e1abefa75d1a16e"
+        },
+        {
+          "path": "opt/molmobot/learned.py",
+          "time": 1797074847,
+          "file": "learned.py",
+          "sha256": "sha256:13e3ba56d69bdc8d438a85309c63897b191a71d5853ade62260835a1676f7d7c"
+        },
+        {
+          "path": "opt/molmobot/skill_queue.py",
+          "time": 1797076538,
+          "file": "skill_queue.py",
+          "sha256": "sha256:8b683b84856a541d96dd40d2b0c977c5dead51174f017cfba5e3050d8da0d401"
+        },
+        {
+          "path": "opt/molmobot/skills.npz",
+          "time": 1797076268,
+          "file": "skills.npz",
+          "sha256": "sha256:671cd74c8baa0faa2cc34de84ad8954536dca6d8351c97b50c9e8237d628a8fa"
+        },
+        {
+          "path": "opt/molmobot/vision.py",
+          "time": 1797074847,
+          "file": "vision.py",
+          "sha256": "sha256:845e170d9602f1bc350e24d95447695fdf69f0de69c8694500ff44e999951153"
+        }
+      ]
+    },
+    {
+      "name": "policy",
+      "at": "2026-12-13T15:19:01.571753732Z",
+      "copy": "c7b527a570326ab135b65dc0bc99a0468e77953893a8e8f3fa0ff33ca0e66928",
+      "manifest": "sha256:53e5c2a57ad262caa4ceaa87f9dcf229da029b26302dfe2f68b158c6b7fcccb8",
+      "config": "sha256:2ad7a84e234b5769d74a2d10991732a5831c65a5400d99361e8a04ef603e3019",
+      "layer": {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 13815135,
+        "digest": "sha256:6c8f03fc799936d14f4eadcb50ede139df877699964b71acba340a94d6656803"
+      },
+      "files": [
+        {
+          "path": "opt",
+          "time": 1796520676
+        },
+        {
+          "path": "opt/molmobot",
+          "time": 1797175141
+        },
+        {
+          "path": "opt/molmobot/extension.py",
+          "time": 1797175137,
+          "file": "extension.py",
+          "sha256": "sha256:7c10ad20946e308cbee9cc466d620fc9048c8ac10bb70ecebc7a86babce75354"
+        },
+        {
+          "path": "opt/molmobot/extensions.npz",
+          "time": 1797175138,
+          "file": "extensions.npz",
+          "sha256": "sha256:ef2ddfdd8be50ef6fd801aff841a3a96ecad800f26fee15be5f61b5ecfb330f2"
+        },
+        {
+          "path": "opt/molmobot/h3_server.py",
+          "time": 1797175137,
+          "file": "h3_server.py",
+          "sha256": "sha256:74abfe03168fa92ef19fc3af49936f51cc85008def9dbee7643f04c8905c9085"
+        }
+      ]
+    }
+  ],
+  "dockerfile": "sha256:ceaa8d321bfe2ca8ba4521b40f491fff0224ce3ff59367561ef9b172c001f8fe"
+}

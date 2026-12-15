@@ -1,0 +1,77 @@
+{
+  "order": [
+    "rebuilt",
+    "original"
+  ],
+  "pairs": [
+    {
+      "task": "FruitsMovingOrangeOrLimeTask",
+      "commands": [
+        233,
+        233
+      ],
+      "values_sha256": [
+        "e0f77c2e9a09b32b7c4eb3777dffdde3ff4d1b2ca92e78509bc29d74bd84f9ee",
+        "e0f77c2e9a09b32b7c4eb3777dffdde3ff4d1b2ca92e78509bc29d74bd84f9ee"
+      ],
+      "prefix_values": 233,
+      "prefix_values_and_times": 0,
+      "prefix_values_and_intervals": 233,
+      "first_joint_ns": [
+        133333334,
+        200000001
+      ],
+      "max_absolute_delta_ns": 66666667,
+      "idx": 41,
+      "official_score": 1.0,
+      "rebuilt_score": 1.0,
+      "original_score": 1.0
+    },
+    {
+      "task": "BBQSauceInBinTask",
+      "commands": [
+        727,
+        727
+      ],
+      "values_sha256": [
+        "118fb0164c18c20165f5476f617b67a1e632a57851ded51dd4dc821ef6fd9856",
+        "118fb0164c18c20165f5476f617b67a1e632a57851ded51dd4dc821ef6fd9856"
+      ],
+      "prefix_values": 727,
+      "prefix_values_and_times": 727,
+      "prefix_values_and_intervals": 727,
+      "first_joint_ns": [
+        133333334,
+        133333334
+      ],
+      "max_absolute_delta_ns": 0,
+      "idx": 3,
+      "official_score": 0.5,
+      "rebuilt_score": 1.0,
+      "original_score": 1.0
+    },
+    {
+      "task": "MouseOnKeyboardTask",
+      "commands": [
+        569,
+        569
+      ],
+      "values_sha256": [
+        "c847d8bb7f8c2e3e932af37b7805824c09eed53a5bfa7e9ae1edc1274f1fed25",
+        "c847d8bb7f8c2e3e932af37b7805824c09eed53a5bfa7e9ae1edc1274f1fed25"
+      ],
+      "prefix_values": 569,
+      "prefix_values_and_times": 569,
+      "prefix_values_and_intervals": 569,
+      "first_joint_ns": [
+        133333334,
+        133333334
+      ],
+      "max_absolute_delta_ns": 0,
+      "idx": 24,
+      "official_score": 0.0,
+      "rebuilt_score": 1.0,
+      "original_score": 1.0
+    }
+  ]
+}

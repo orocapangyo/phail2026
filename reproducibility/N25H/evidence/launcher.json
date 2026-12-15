@@ -1,0 +1,8 @@
+{
+  "task": "FruitsMovingOrangeOrLimeTask",
+  "image": "sha256:eaf449ce02764f4cdaff088faba429d9d63960d3bb5cae5354f914e302a471c7",
+  "score": 1.0,
+  "calls": 11,
+  "first_command_chunk_sha256": "b03a3ced95a35ee9e911e6a910e43a6f12cd118d9f12005364c0abb582a50112",
+  "max_seconds": 0.03618370834738016
+}

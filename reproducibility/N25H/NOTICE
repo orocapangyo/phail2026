@@ -1,0 +1,11 @@
+N25H reproducibility materials
+Copyright 2026 OPG contributors for their original code.
+
+The accompanying Apache License, Version 2.0 applies to the original OPG code
+in this directory. Paper text, figures, numerical results and external inputs
+are outside this code licence. Third-party terms and notices continue to apply.
+See THIRD_PARTY.md for provenance and conditions.
+
+Positronic Robotics provided the official robot data and evaluations.
+The results reported for these entries are from simulation.
+The robot evaluations in this work ran on the Positronic Robotics platform (https://positronic.ro).

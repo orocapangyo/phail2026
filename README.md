@@ -1,6 +1,6 @@
 # Physical AI Competition 2026 (PhAIL)
 
-[English research draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Team OPG's N25H method](Docs/papers/N25H/2026-12-15/WRITEUP.md) · [Reproduction results](Docs/papers/N25H/2026-12-15/evidence/README.md) · [Official competition site](https://competition.phail.ai)
+[N25H source code](reproducibility/N25H/) · [Method](reproducibility/N25H/WRITEUP.md) · [Build and run](reproducibility/N25H/INSTALL.md) · [Reproduction results](reproducibility/N25H/evidence/README.md) · [English research draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Official competition site](https://competition.phail.ai)
 
 Nebius and Positronic Robotics co-host the Physical AI Competition. Teams package robot control policies as Docker images. The organizers run the policies in simulation and publish scores on a leaderboard. Up to 10 teams advance to the final round, where their policies control a **physical Franka robot arm** using the same Docker images. Performance on the robot determines the winners.
 
@@ -9,6 +9,30 @@ Nebius and Positronic Robotics co-host the Physical AI Competition. Teams packag
 - Teams pay no evaluation fees. The organizers run all submissions on Nebius GPUs.
 
 This overview draws on the competition website, the official setup guide, and the rules as of November 28, 2026. It also notes the [December 8 changes](https://competition.phail.ai/updates#final-entries-credits-limit) to the submission limit and leaderboard. See the [rules](https://competition.phail.ai/rules.html) and [announcements](https://competition.phail.ai/updates.html) for the latest information.
+
+## Reproduce Team OPG's N25H submission
+
+N25H scored **75.9508%** on 210 Stage 2 simulation tasks. The [source package](reproducibility/N25H/) contains the policy, controller fitting code, tests, Docker build recipe and scoring client for submission `2f6eadb812998399`. The [Apache License 2.0](reproducibility/N25H/LICENSE) applies to original OPG code in that directory. See the [notice](reproducibility/N25H/NOTICE) and [terms for external inputs](reproducibility/N25H/THIRD_PARTY.md) for the scope of the license.
+
+From the repository root on Linux amd64, use CPython 3.13 to verify the package and regenerate the submitted image manifest. The first build reads about 18.6 MB from the public registry without a team login. It requires no GPU.
+
+```sh
+cd reproducibility/N25H
+sha256sum --check --quiet SHA256SUMS
+python3.13 -B -m unittest -q test_rebuild
+python3.13 -B rebuild.py
+sha256sum .work/build/manifest.json
+```
+
+The [build lock](reproducibility/N25H/build.lock.json) pins the external base image and both parameter sources. The builder checks each file before use.
+
+| Artifact | SHA-256 |
+|---|---|
+| Submitted manifest | `53e5c2a57ad262caa4ceaa87f9dcf229da029b26302dfe2f68b158c6b7fcccb8` |
+| `skills.npz` | `671cd74c8baa0faa2cc34de84ad8954536dca6d8351c97b50c9e8237d628a8fa` |
+| `extensions.npz` | `ef2ddfdd8be50ef6fd801aff841a3a96ecad800f26fee15be5f61b5ecfb330f2` |
+
+For a runnable image, follow the [Docker and simulation instructions](reproducibility/N25H/INSTALL.md). A fresh Docker build can have a different local image ID. The [verification procedure](reproducibility/N25H/evidence/README.md) checks the base layers, startup configuration and deployed files separately.
 
 ## Schedule
 

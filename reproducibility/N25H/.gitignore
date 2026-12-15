@@ -1,0 +1,13 @@
+.work/
+.venv/
+__pycache__/
+.ruff_cache/
+*.pyc
+*.npz
+*.pt
+*.safetensors
+*.parquet
+*.bin
+*.mp4
+.env
+.env.*

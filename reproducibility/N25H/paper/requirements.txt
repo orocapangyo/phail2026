@@ -1,0 +1,6 @@
+fonttools==4.69.1
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+python-docx==1.2.0
+typst==0.15.2
