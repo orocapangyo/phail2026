@@ -1,0 +1,48 @@
+{
+  "image": "sha256:2ad7a84e234b5769d74a2d10991732a5831c65a5400d99361e8a04ef603e3019",
+  "tasks": [
+    41,
+    3,
+    24
+  ],
+  "started": "2026-12-15T01:21:00+00:00",
+  "benchmark": "robolab.stage_2",
+  "seed": 0,
+  "client_sha": "0fd98faf9acf0938a1a48b2c073eea2d9fe9815050a7c044b46d4e36da61e4cd",
+  "results": [
+    {
+      "idx": 41,
+      "task": "FruitsMovingOrangeOrLimeTask",
+      "score": 1.0,
+      "progress": 1.0,
+      "calls": 11,
+      "peak_seconds": 0.03730690944939852,
+      "old_first_response_same": true,
+      "prior_local_score": 1.0
+    },
+    {
+      "idx": 3,
+      "task": "BBQSauceInBinTask",
+      "score": 1.0,
+      "progress": 1.0,
+      "calls": 41,
+      "peak_seconds": 0.006285996176302433,
+      "old_first_response_same": true,
+      "prior_local_score": 1.0
+    },
+    {
+      "idx": 24,
+      "task": "MouseOnKeyboardTask",
+      "score": 1.0,
+      "progress": 1.0,
+      "calls": 24,
+      "peak_seconds": 0.309808655641973,
+      "old_first_response_same": true,
+      "prior_local_score": 1.0
+    }
+  ],
+  "ready": "2026-12-15T01:22:05+00:00",
+  "service_state": "true false",
+  "finished": "2026-12-15T01:29:24+00:00",
+  "peak_MiB": 22366
+}

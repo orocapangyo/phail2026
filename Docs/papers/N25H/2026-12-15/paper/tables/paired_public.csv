@@ -1,0 +1,17 @@
+idx,task,public_old,public_new,official_old,official_new,first,first_len,n_A,n_B,prefix,through_s,value_only,time_only
+1,FruitsOnPlate3Task,0.3333333432674408,1.0,0.6666666865348816,0.6666666865348816,one,0,2250,1478,0,0.0,0,0
+3,BBQSauceInBinTask,0.5,1.0,0.0,0.5,same_hash,22,1089,727,360,25.066666792000003,360,360
+6,BananaThenRubiksCubeTask,0.5,1.0,0.0,1.0,one,0,675,756,0,0.0,0,0
+7,BowlInBinTask,1.0,1.0,0.0,1.0,diff_hash,20,257,261,20,1.400000007,20,20
+10,RedItemsInBinTask,0.0,1.0,0.0,1.0,diff_hash,22,798,497,0,0.0,0,20
+12,StackYellowOnRedTask,1.0,1.0,0.5,1.0,one,0,525,354,0,0.0,0,0
+22,UtensilsInMugTask,0.0,1.0,0.0,1.0,one,0,1010,686,0,0.0,0,0
+24,MouseOnKeyboardTask,0.0,1.0,0.0,0.0,diff_hash,17,755,569,17,1.200000006,17,17
+27,SpoonInMugTask,1.0,1.0,0.0,1.0,diff_hash,23,474,480,23,1.600000008,23,23
+36,FoodPacking2CansTask,0.5,1.0,0.5,0.0,one,0,2025,1617,0,0.0,0,0
+37,ThrowAwaySnacksTask,0.5,1.0,0.5,1.0,same_hash,17,1474,978,84,5.933333363,84,611
+38,FruitsGreenLimesOnPlateTask,1.0,1.0,0.0,1.0,same_hash,17,471,471,29,2.066666677,29,471
+41,FruitsMovingOrangeOrLimeTask,1.0,1.0,0.0,1.0,same_hash,27,233,233,233,16.266666748000002,233,233
+44,ReorientRedMugTask,0.0,1.0,0.5,1.0,one,0,675,665,0,0.0,0,0
+45,Stack3RubiksCubeTask,0.5,1.0,0.5,1.0,one,0,675,592,0,0.0,0,0
+46,WoodSpatulaToBowlTask,1.0,1.0,0.0,1.0,same_hash,26,506,554,335,23.400000117,335,335

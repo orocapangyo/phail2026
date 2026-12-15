@@ -1,5 +1,9 @@
 # 시연 기반 로봇 조작에서 제어기 선택의 안정성과 과제 성과
 
+**[12월 15일 개정판](2026-12-15/README.md)** · [영문 논문](2026-12-15/paper/N25H_paper_en.pdf) · [Robotica 투고 초안](2026-12-15/journals/Robotica/README.md) · [학술지 비교](2026-12-15/journals/README.md)
+
+아래는 12월 14일 초안과 당시의 검산 자료다.
+
 OPG 팀의 Physical AI Competition 2026 Stage 2 연구 논문 초안 · 2026년 12월 14일
 
 [논문 바로 읽기](N25H_paper_ko.md) · [PDF 12쪽](N25H_paper_ko.pdf) · [편집용 Word](N25H_paper_ko.docx) · [관련 논문 19편과 대회 규정](related_work_ko.md) · [BibTeX](references.bib)

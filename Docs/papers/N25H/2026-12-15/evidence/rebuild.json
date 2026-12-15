@@ -1,0 +1,18 @@
+{
+  "submitted_manifest_sha256": "53e5c2a57ad262caa4ceaa87f9dcf229da029b26302dfe2f68b158c6b7fcccb8",
+  "equal_original_layers": 2,
+  "equal_original_configs": 2,
+  "base_layers": 47,
+  "total_layers": 49,
+  "base_compressed_bytes": 40340061364,
+  "builder_input_bytes": 18598498,
+  "runtime": {
+    "extension.py": "sha256:7c10ad20946e308cbee9cc466d620fc9048c8ac10bb70ecebc7a86babce75354",
+    "extensions.npz": "sha256:ef2ddfdd8be50ef6fd801aff841a3a96ecad800f26fee15be5f61b5ecfb330f2",
+    "h3_server.py": "sha256:74abfe03168fa92ef19fc3af49936f51cc85008def9dbee7643f04c8905c9085",
+    "learned.py": "sha256:13e3ba56d69bdc8d438a85309c63897b191a71d5853ade62260835a1676f7d7c",
+    "skill_queue.py": "sha256:8b683b84856a541d96dd40d2b0c977c5dead51174f017cfba5e3050d8da0d401",
+    "skills.npz": "sha256:671cd74c8baa0faa2cc34de84ad8954536dca6d8351c97b50c9e8237d628a8fa",
+    "vision.py": "sha256:845e170d9602f1bc350e24d95447695fdf69f0de69c8694500ff44e999951153"
+  }
+}
