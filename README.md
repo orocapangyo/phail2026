@@ -1,6 +1,6 @@
 # Physical AI Competition 2026 (PhAIL)
 
-[N25H source code](reproducibility/N25H/) · [Method](reproducibility/N25H/WRITEUP.md) · [Build and run](reproducibility/N25H/INSTALL.md) · [Reproduction results](reproducibility/N25H/evidence/README.md) · [English research draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Official competition site](https://competition.phail.ai)
+[N25H source code](reproducibility/N25H/) · [Method](reproducibility/N25H/WRITEUP.md) · [Build and run](reproducibility/N25H/INSTALL.md) · [Reproduction results](reproducibility/N25H/evidence/README.md) · [Latest research draft (PDF)](Docs/papers/N25H/IEEE_Access/N25H_IEEE_Access_draft.pdf) · [Official competition site](https://competition.phail.ai)
 
 Nebius and Positronic Robotics co-host the Physical AI Competition. Teams package robot control policies as Docker images. The organizers run the policies in simulation and publish scores on a leaderboard. Up to 10 teams advance to the final round, where their policies control a **physical Franka robot arm** using the same Docker images. Performance on the robot determines the winners.
 
@@ -8,7 +8,7 @@ Nebius and Positronic Robotics co-host the Physical AI Competition. Teams packag
 - The prize pool totals **$25,000 in credits**, split between $20,000 in Nebius GPU credits and $5,000 in Positronic evaluation credits. There are no cash prizes.
 - Teams pay no evaluation fees. The organizers run all submissions on Nebius GPUs.
 
-This overview draws on the competition website, the official setup guide, and the rules as of November 28, 2026. It also notes the [December 8 changes](https://competition.phail.ai/updates#final-entries-credits-limit) to the submission limit and leaderboard. See the [rules](https://competition.phail.ai/rules.html) and [announcements](https://competition.phail.ai/updates.html) for the latest information.
+This overview draws on the competition website, the official setup guide, and the rules as of November 28, 2026. The schedule includes the [December 8 changes](https://competition.phail.ai/updates#final-entries-credits-limit) and the [December 14 finale announcement](https://competition.phail.ai/updates#final-entries-closed). See the [rules](https://competition.phail.ai/rules) and [announcements](https://competition.phail.ai/updates) for the latest information.
 
 ## Reproduce Team OPG's N25H submission
 
@@ -44,9 +44,9 @@ For a runnable image, follow the [Docker and simulation instructions](reproducib
 | November 16 | Stage 2 begins with the addition of RoboLab. |
 | November 25 | Stage 2 switches to `competition.sim_stage_2_v5` and adopts the `strict_v1` success criteria. |
 | **December 13, 23:59 UTC** | **Final entries close.** Later submissions cannot qualify for the final round. |
-| December 15–17 | Finalists compete on a physical robot. |
-| December 17 | The simulation leaderboard closes. |
-| December 18 | The organizers announce the results and publish the final simulation leaderboard. |
+| December 15–17 | Up to ten teams compete on a physical Franka robot arm. |
+| December 18 | The organizers [announce the finale winners](https://competition.phail.ai/updates#final-entries-closed). |
+| December 20, 23:59 UTC | [Open-source write-up prize](https://competition.phail.ai/rules) publication deadline, seven days after entries closed. |
 
 ## Prizes
 
@@ -229,9 +229,12 @@ In the simulator validation study, physical tests showed a clear performance dif
 
 ### Team OPG research
 
-[**Controller Selection Stability and Task Outcomes in Demonstration-Based Robot Manipulation**](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.md)
+[**Separating Controller Selection, Command Agreement, and Task Outcomes in Simulated Robot Manipulation**](Docs/papers/N25H/IEEE_Access/N25H_IEEE_Access_draft.pdf)
 
-- [English draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Korean draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_ko.pdf) · [Data guide](Docs/papers/N25H/2026-12-15/paper/README.en.md)
+The December 16 research draft compares two policies on 210 competition tasks and reports 568 additional local simulations. In 36 pairs with matching initial images, a wider brightness correction doubled the number of first responses from the auxiliary controller from 8 to 16. Both policies completed 28 of the 36 trials.
+
+- [Research draft (PDF)](Docs/papers/N25H/IEEE_Access/N25H_IEEE_Access_draft.pdf) · [Word](Docs/papers/N25H/IEEE_Access/N25H_IEEE_Access_draft.docx) · [Numerical checks and figure scripts (S1)](Docs/papers/N25H/IEEE_Access/Supplementary_File_S1.zip) · [Study notes in Korean](Docs/papers/N25H/IEEE_Access/PILOT.ko.md)
+- [December 15 technical report](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.md) · [English draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_en.pdf) · [Korean draft (PDF)](Docs/papers/N25H/2026-12-15/paper/N25H_paper_ko.pdf) · [Data guide](Docs/papers/N25H/2026-12-15/paper/README.en.md)
 - [Research archive](Docs/papers/N25H/) · [Original Korean draft, December 14 (PDF)](Docs/papers/N25H/N25H_paper_ko.pdf)
 - [Research journal in English](Docs/JOURNAL.md) · [Original Korean journal](Docs/JOURNAL.ko.md)
 
@@ -245,6 +248,6 @@ In the simulator validation study, physical tests showed a clear performance dif
 
 ### Official resources
 
-- [Competition home](https://competition.phail.ai) · [Get started](https://competition.phail.ai/start.html) · [Rules](https://competition.phail.ai/rules.html) · [Updates](https://competition.phail.ai/updates.html) · [Terms](https://competition.phail.ai/terms.html)
+- [Competition home](https://competition.phail.ai) · [Get started](https://competition.phail.ai/start.html) · [Rules](https://competition.phail.ai/rules) · [Updates](https://competition.phail.ai/updates) · [Terms](https://competition.phail.ai/terms.html)
 - [Positronic API documentation](https://platform.positronic.ro/docs) · [Positronic on GitHub](https://github.com/Positronic-Robotics/positronic)
 - [Discord](https://discord.gg/PXvBy4NBgv) · [competition@phail.ai](mailto:competition@phail.ai)

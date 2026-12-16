@@ -1,0 +1,62 @@
+{
+  "purpose": "Private author review only. Save the completed file outside the public repository.",
+  "author_order": [
+    {
+      "full_name": "",
+      "affiliation_at_time_of_work": "",
+      "city_postal_code_country": "",
+      "email": "",
+      "orcid": "",
+      "short_biography_en": "",
+      "contributions": "",
+      "conflicts": "",
+      "approved_version_sha256": ""
+    }
+  ],
+  "submitting_author": {
+    "full_name": "",
+    "orcid_linked_to_portal": false,
+    "orcid_profile_public_and_populated": false
+  },
+  "corresponding_author": {
+    "full_name": "",
+    "email": "",
+    "handles_proofs_and_publication": false
+  },
+  "support": {
+    "grants": [],
+    "compute_platform_and_competition_credits": "",
+    "funders_role": "",
+    "prize_or_other_relevant_relationships": "",
+    "apc_payer_and_agreement": ""
+  },
+  "prior_versions": [
+    {
+      "url": "https://github.com/orocapangyo/phail2026/tree/c9809b266e664b3caaf65916e1ca00e8a7adafc0/Docs/papers/N25H/2026-12-15",
+      "status_to_verify": "Public technical report and journal drafts"
+    },
+    {
+      "url": "https://github.com/orocapangyo/phail2026/tree/c5d948b7f9aa3d7279c66608e5ecf1d91c967bca/reproducibility/N25H",
+      "status_to_verify": "N25H software and build instructions"
+    },
+    {
+      "url": "https://github.com/orocapangyo/phail2026/tree/main/Docs/papers/N25H/IEEE_Access",
+      "status_to_verify": "Public draft dated 16 December 2026. Use its permanent URL when disclosing the preprint."
+    }
+  ],
+  "other_contributors": "",
+  "ai_usage_and_verification": "",
+  "permissions_and_terms_for_derived_records_and_verifier": "",
+  "authors_confirm": {
+    "author_order_and_contributions": false,
+    "all_approved_final_files": false,
+    "no_simultaneous_review": false,
+    "all_prior_versions_disclosed": false,
+    "funding_and_conflicts_disclosed": false,
+    "sources_and_references_checked": false,
+    "data_and_software_permissions_checked": false,
+    "ai_use_and_results_reviewed": false,
+    "ieee_grammar_checker_run": false,
+    "source_matches_pdf_and_portal_names": false
+  }
+}

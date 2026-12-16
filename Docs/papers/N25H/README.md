@@ -1,6 +1,12 @@
-# 시연 기반 로봇 조작에서 제어기 선택의 안정성과 과제 성과
+# 로봇 조작에서 제어기 선택과 명령, 과제 결과의 관계
 
-**[12월 15일 개정판](2026-12-15/README.md)** · [영문 논문](2026-12-15/paper/N25H_paper_en.pdf) · [Robotica 투고 초안](2026-12-15/journals/Robotica/README.md) · [학술지 비교](2026-12-15/journals/README.md)
+**현재 투고지 · IEEE Access**　[한국어 요약](IEEE_Access/README.md) · [영문 원고 PDF](IEEE_Access/N25H_IEEE_Access_draft.pdf) · [편집용 Word](IEEE_Access/N25H_IEEE_Access_draft.docx) · [공개본 ZIP](N25H_IEEE_Access_review.zip) · [추가 실험 결과](IEEE_Access/PILOT.ko.md)
+
+2026년 12월 16일 공개 초안에는 공식 210개 과제의 점수, 로컬 시뮬레이션 568회와 별도 재생 128개 경로의 분석을 담았다. 첫 영상이 같은 36쌍에서 보조 제어기의 응답은 8회에서 16회로 늘었지만, 과제 완료는 각각 28회였다. [수치와 그림 검산 자료](IEEE_Access/Supplementary_File_S1.zip) · [선행 공개본과 비교](IEEE_Access/PRIOR_WORK.ko.md)
+
+학술지에는 아직 투고하지 않았다. 저자 연락처와 원본 실행 기록은 공개본에서 제외했다.
+
+**[12월 15일 개정판](2026-12-15/README.md)** · [영문 논문](2026-12-15/paper/N25H_paper_en.pdf) · [이전 Robotica 초안](2026-12-15/journals/Robotica/README.md) · [학술지 비교](2026-12-15/journals/README.md)
 
 아래는 12월 14일 초안과 당시의 검산 자료다.
 

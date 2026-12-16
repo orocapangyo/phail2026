@@ -1,8 +1,10 @@
-# N25H 논문을 어디에 투고할까
+# N25H 투고지 결정과 학술지 비교
 
 2026년 12월 15일 한국시간 기준 · 검토용 · 투고·결제 전
 
-**Robotica의 일반 구독형 Research Article을 1순위로 추천한다.** 로봇 조작 제어, 관측 변화, 평가의 재현성이 주제이고 저자 기본 게재료가 없다. 게재까지 걸리는 시간이 가장 큰 변수다. 출판 속도와 오픈액세스가 더 중요해지면 IEEE Access를 차순위로 검토한다. 한 번에 한 곳에만 투고한다.
+**IEEE Access의 Research Article로 투고지를 결정했다.** [연구 요약](../../IEEE_Access/README.md) · [영문 검토본](../../IEEE_Access/N25H_IEEE_Access_draft.pdf) · [12월 16일 추가 실험 결과](../../IEEE_Access/PILOT.ko.md)
+
+아래 표에는 비교 당시 확인한 비용과 일정을 남겼다. Robotica용 파일은 이전 초안이다. 한 번에 한 곳에만 투고한다.
 
 [Robotica 준비 파일](Robotica/README.md) · [영문 연구본](../paper/N25H_paper_en.pdf) · [국문 연구본](../paper/N25H_paper_ko.pdf) · [논문 6편 날짜와 DOI](Robotica_dates.csv) · [연구 자료 목록](../README.md)
 
@@ -12,8 +14,8 @@
 
 | 우선순위와 공식 색인 | 이번 논문에서 강조할 부분 | 출판사 요금표 | 소요 기간과 해석 |
 |---|---|---|---|
-| 1 · [Robotica · SCIE](https://www.cambridge.org/core/journals/robotica/information/about-this-journal/abstracting-and-indexing) | [로봇 제어·센서·AI](https://www.cambridge.org/core/journals/robotica/information/author-instructions)를 다루는 전문지. 동일한 제어 명령에서도 달라지는 물체 운동과 추적 조건 | [일반 출판 APC 0원. 선택형 Gold OA 3,655달러 또는 2,610파운드](https://www.cambridge.org/core/journals/robotica/information/author-instructions/fees-and-pricing) | 2026년 온라인 출판 사례 6편의 접수→온라인 공개 중앙값 332일. 편집부의 공식 소요 기간은 미공개 |
-| 2 · [IEEE Access · SCIE](https://ieeeaccess.ieee.org/about/bibliometrics/) | [시뮬레이션을 포함하는 Research Article](https://ieeeaccess.ieee.org/authors/submission-guidelines/). 선택기 재현 실험, 보정 범위 비교와 배포 검증 | [투고 시점 기준](https://open.ieee.org/for-authors/article-processing-charges/) 2026년 2,160달러, 2027년 2,245달러 | [투고→출판 통상 4~6주](https://ieeeaccess.ieee.org/About/). 재투고·추가 실험 기간이 생길 수 있다. |
+| 1 · [IEEE Access · SCIE](https://ieeeaccess.ieee.org/about/bibliometrics/) | [시뮬레이션을 포함하는 Research Article](https://ieeeaccess.ieee.org/authors/submission-guidelines/). 제어기 선택과 실제 실행 비교, 보정 범위·장면 교체 실험 | [투고 시점 기준](https://open.ieee.org/for-authors/article-processing-charges/) 2026년 2,160달러, 2027년 2,245달러 | [투고→출판 통상 4~6주](https://ieeeaccess.ieee.org/about/rapid-peer-review/). 재투고·추가 실험 기간이 생길 수 있다. |
+| 2 · [Robotica · SCIE](https://www.cambridge.org/core/journals/robotica/information/about-this-journal/abstracting-and-indexing) | [로봇 제어·센서·AI](https://www.cambridge.org/core/journals/robotica/information/author-instructions)를 다루는 전문지. 동일한 제어 명령에서도 달라지는 물체 운동과 추적 조건 | [일반 출판 APC 0원. 선택형 Gold OA 3,655달러 또는 2,610파운드](https://www.cambridge.org/core/journals/robotica/information/author-instructions/fees-and-pricing) | 2026년 온라인 출판 사례 6편의 접수→온라인 공개 중앙값 332일. 편집부의 공식 소요 기간은 미공개 |
 | 3 · [Applied Sciences · SCIE](https://www.mdpi.com/journal/applsci/) | [Robotics and Automation 섹션](https://www.mdpi.com/journal/applsci/sections/robotics_automation). 영상 변화와 로봇 제어의 관계를 재현하는 실험 | [전면 오픈액세스 2,400스위스프랑](https://www.mdpi.com/journal/applsci/apc) | [2026년 상반기 발행 논문 중앙값](https://www.mdpi.com/journal/applsci/)은 접수→첫 판단 약 15일, 게재 승인→발행 2.9일. 중간 수정 기간이 빠져 있어 두 값을 더해 출판 일정을 예측할 수 없다. |
 
 **예산 가정**　실시간 환율과 구분하기 위해 미화 1달러당 1,400원, 스위스프랑당 1,800원을 계획용으로 적용했다. Robotica 일반형 0원, 선택형 Gold OA 약 512만 원, IEEE Access 2026년 약 302만 원 또는 2027년 약 314만 원, Applied Sciences 약 432만 원이다. 현지 세금·환전 수수료·선택적 교정·실험 비용은 제외했다. 투고 직전 해당 연도 요금표와 소속기관 지원을 재확인한다.
@@ -38,7 +40,7 @@
 
 승인 뒤 온라인 공개까지는 중앙값 40일이다. 각 구간의 중앙값은 별도로 계산했다. 게재된 표본만 포함해 게재 거절, 첫 판단까지의 시간, 게재 확률을 추정할 수 없다. 표본의 온라인 출판 범위는 약 4~14개월이다. 현재부터 원고 보완 2~4주와 표본 중앙값을 합치면 약 11~12개월을 예상할 수 있다. 이는 일정 수립용 예시다.
 
-## 투고 전 연구 보완 계획
+## 학술지 비교 당시의 연구 보완 계획
 
 1. **1주차**　저자·기여·지원 내역·AI 사용 기록·공개 권한을 확인한다. 시뮬레이션 210쌍의 합계와 420개 초기 관측의 분석 단위를 대조한다. 학습 자료와 평가 과제가 겹친다는 사실을 초록과 논의에 유지한다.
 2. **2주차**　공식 점수로 과제를 다시 고르지 않고 검증 과제·시작 배치·성공 기준을 정한다. 공개 환경에서 두 모델을 같은 배치에서 교대로 실행하고 실행 순서를 무작위화한다. 선택 유지, 명령 분기, 물체 높이, 과제 점수를 개별 지표로 기록한다.
