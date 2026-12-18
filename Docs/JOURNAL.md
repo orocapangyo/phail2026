@@ -5586,6 +5586,17 @@ The [December 15 research archive](papers/N25H/2026-12-15/README.md) contains th
 | Completed tasks | 0 |
 | Open tasks | 0 |
 
+## 2026-12-18 · Daily close
+
+<!-- daily-close:2026-12-18 -->
+
+[Daily action plan and task details (Korean)](superpowers/plans/2026-12-18-daily-actions.md)
+
+| Status | Count |
+|---|---:|
+| Completed tasks | 0 |
+| Open tasks | 0 |
+
 ---
 
 ## Entry template
